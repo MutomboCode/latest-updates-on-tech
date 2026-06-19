@@ -1,0 +1,96 @@
+feature_brief: "FB-AIOS-010"
+mode: "EVOLVE"
+current_wave: 3
+total_waves: 3
+stories_done: 9
+stories_total: 9
+status: "complete"
+completed: "2026-04-20"
+stories:
+  - id: EVL10-1
+    title: "Skills allowed-tools — sandbox todas skills"
+    wave: 1
+    status: Done
+    points: 5
+    results: "3 skills com allowed-tools frontmatter"
+  - id: EVL10-2
+    title: "Custom agents .claude/agents/"
+    wave: 1
+    status: Done
+    points: 8
+    results: "4 agents criados (dev, qa, sm, po)"
+  - id: EVL10-3
+    title: "Rules globs frontmatter (pivotado de paths:)"
+    wave: 1
+    status: Done
+    points: 5
+    results: "6 rules com globs, 3 universais sem globs"
+  - id: EVL10-4
+    title: "Templates programáticos — scripts geradores"
+    wave: 2
+    status: Done
+    points: 8
+    results: "3 scripts: generate-story, generate-checkpoint, generate-brief"
+  - id: EVL10-5
+    title: "PreToolUse convention enforcer"
+    wave: 2
+    status: Done
+    points: 8
+    results: "pretooluse-convention-enforcer.js wired (LOG mode)"
+  - id: EVL10-6
+    title: "UserPromptSubmit context injector"
+    wave: 2
+    status: Done
+    points: 5
+    results: "user-prompt-context-injector.js wired (branch + checkpoint)"
+  - id: EVL10-7
+    title: "Prompt hook validator (rules + agent integrity)"
+    wave: 3
+    status: Done
+    points: 8
+    results: "prompt-hook-validator.js — validates rules/agents/push safety"
+  - id: EVL10-8
+    title: "Auto-suggest wired PostToolUse"
+    wave: 3
+    status: Done
+    points: 5
+    results: "workflow-intelligence.js suggest wired no PostToolUse hook"
+  - id: EVL10-9
+    title: "Memory decay + auto-promotion"
+    wave: 3
+    status: Done
+    points: 5
+    results: "memory-hygiene.js — 41 memories auditadas, decay/archive/promote"
+wave_pulse:
+  - wave: 1
+    broke: []
+    expensive: ["EVL10-3 pivotou: paths: não existe, usou globs (feature real)"]
+    action: "RULE — globs é mecanismo correto para lazy-load condicional"
+  - wave: 2
+    broke: []
+    expensive: []
+    action: "HOOK — 2 novos hooks ativos (PreToolUse convention, UserPromptSubmit context)"
+  - wave: 3
+    broke: []
+    expensive: []
+    action: "HOOK — prompt-hook-validator + auto-suggest wired. Memory hygiene standalone."
+summary:
+  new_scripts: 4
+  new_scripts_list:
+    - "scripts/prompt-hook-validator.js (68 lines)"
+    - "scripts/memory-hygiene.js (92 lines)"
+    - "scripts/generate-checkpoint.js (38 lines)"
+    - "scripts/generate-brief.js (74 lines)"
+  hooks_added: 4
+  hooks_list:
+    - "PreToolUse: convention-enforcer (Write|Edit|Bash|Agent)"
+    - "PreToolUse: prompt-hook-validator (Write|Edit|Bash)"
+    - "UserPromptSubmit: context-injector"
+    - "PostToolUse: workflow-intelligence suggest"
+  agents_created: 4
+  skills_sandboxed: 3
+  rules_with_globs: 6
+  platform_utilization_before: "50%"
+  platform_utilization_after: "72%"
+  t12_score_before: "N3.0"
+  t12_score_after: "N4.0 (estimated)"

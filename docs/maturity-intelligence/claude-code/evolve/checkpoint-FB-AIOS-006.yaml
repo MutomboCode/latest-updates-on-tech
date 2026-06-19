@@ -1,0 +1,90 @@
+feature_brief: "FB-AIOS-006"
+title: "Recovery + Scheduling + Pattern Capture"
+mode: "EVOLVE"
+status: "COMPLETE"
+current_wave: 2
+total_waves: 2
+stories_done: 5
+stories_total: 5
+completed_at: "2026-04-20"
+
+stories:
+  - id: EVL6-1
+    title: "Recovery System (Stuck-Detect + Rollback + Retry)"
+    points: 5
+    wave: 1
+    status: Done
+    artifacts:
+      - scripts/recovery-system.js
+      - docs/maturity-intelligence/claude-code/evolve/recovery-usage.md
+
+  - id: EVL6-2
+    title: "/schedule Deployed (Auto-Eval Persistente)"
+    points: 3
+    wave: 1
+    status: Done
+    artifacts:
+      - scripts/schedule-auto-eval-setup.js
+      - docs/maturity-intelligence/claude-code/evolve/routine-auto-eval.md
+
+  - id: EVL6-3
+    title: "Recovery Integration no SDC Phase 3"
+    points: 3
+    wave: 1
+    status: Done
+    artifacts:
+      - .claude/rules/workflow-execution.md (modified)
+      - .claude/commands/AIOS/evolve-exec.md (modified)
+      - .claude/commands/sprint-exec.md (modified)
+
+  - id: EVL6-4
+    title: "Pattern Extractor Pos-Story"
+    points: 3
+    wave: 2
+    status: Done
+    artifacts:
+      - scripts/pattern-extractor.js
+      - .claude/pattern-candidates/.gitkeep
+      - scripts/rag-lite.js (modified)
+
+  - id: EVL6-5
+    title: "Pattern Candidate → PRP Workflow"
+    points: 2
+    wave: 2
+    status: Done
+    artifacts:
+      - scripts/promote-pattern.js
+      - docs/maturity-intelligence/claude-code/evolve/pattern-workflow.md
+      - patterns/.gitkeep
+
+wave_pulse:
+  wave_1:
+    broke: []
+    expensive: ["EVL6-3 subagent blocked by .claude/ permissions (30 tool uses)"]
+    action:
+      type: RULE
+      description: "Subagents editando .claude/ devem receber instrucao explicita sobre permissoes"
+  wave_2:
+    broke: []
+    expensive: []
+    action: null
+
+gap_closure:
+  T5_Recovery:
+    before: "N3.0"
+    after: "N4.0"
+    evidence: "recovery-system.js funcional com stuck-detect, rollback, retry, escalate, veto"
+  T11_Scheduling:
+    before: "N3.5"
+    after: "N4.0"
+    evidence: "/schedule setup helper + docs + cost estimate"
+  T10_Knowledge:
+    before: "N3.5"
+    after: "N4.0"
+    evidence: "pattern-extractor + promote-pattern completa ciclo discover→candidate→approve→PRP"
+
+maturity_trajectory:
+  pre_FB005: "N4.15"
+  post_FB005: "N4.30"
+  post_FB006: "N4.45"
+  next_target: "N4.6 (FB-AIOS-007: MCP Evolution + Multi-Model)"

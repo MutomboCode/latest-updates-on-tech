@@ -1,0 +1,113 @@
+# AI & Digital Maturity — Benchmark References by Segment
+# Research Date: 2026-03-26
+# Scout: /maturity:ai-scout
+# Sources: Gartner AI Maturity 2025, McKinsey State of AI 2025, IDC MaturityScape 2025, Stanford HAI 2025
+# 10 temas: Strategy, Cloud/Edge, Data-Driven, MLOps, Automation, Digital Twin, Cybersecurity, Customer AI, AI Governance, Innovation
+
+- segmento: "Tecnologia Global"
+  dominio: "ai"
+  referencia_publica: "Tecnologia Global"
+  scores: [5, 5, 5, 5, 5, 4, 5, 5, 5, 5]
+  fonte: "McKinsey Rewired and Running Ahead 2025 + Stanford HAI AI Index 2025"
+  justificativa: "Referencial absoluto. 45% de alta maturidade mantem projetos AI em producao 3+ anos. Gap entre lideres e laggards saltou 60%. EUA investiram US$109.1B em AI privado em 2024."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "FMCG / Bens de Consumo"
+  dominio: "ai"
+  referencia_publica: "FMCG"
+  scores: [4, 4, 4, 3, 4, 3, 3, 5, 3, 4]
+  fonte: "McKinsey Fortune or Fiction CPG 2025 + McKinsey Rewired and Running Ahead"
+  justificativa: "AI poderia adicionar ate US$660B/ano ao setor CPG ate 2030. 66% ja implantam GenAI. Excelencia em Customer-Facing AI. MLOps ainda em fase piloto."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Manufatura"
+  dominio: "ai"
+  referencia_publica: "Manufatura"
+  scores: [4, 4, 4, 4, 4, 5, 3, 3, 3, 4]
+  fonte: "IDC MaturityScape AI-Fueled Manufacturing 2025 + KPMG Global Tech Report"
+  justificativa: "Digital Twin & Simulacao nivel 5 — digital twins de planta completa com AI para manutencao preditiva. Cybersecurity gap critico (convergencia OT/IT)."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Varejo"
+  dominio: "ai"
+  referencia_publica: "Varejo"
+  scores: [4, 4, 5, 4, 4, 3, 3, 5, 3, 4]
+  fonte: "McKinsey 2025 Retail Trends + Gartner Sales Hype Cycle 2025"
+  justificativa: "Lidera em Data-Driven (5) e Customer-Facing AI (5). Clickstream analytics real-time, dynamic pricing ML, demand sensing AI-driven."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Saude / Farma"
+  dominio: "ai"
+  referencia_publica: "Saude / Farma"
+  scores: [4, 4, 4, 4, 4, 4, 4, 4, 5, 4]
+  fonte: "McKinsey How pharma is rewriting the AI playbook 2025 + Stanford HAI 2025"
+  justificativa: "Maior pontuacao em AI Governance & Ethics (5) por regulacao FDA/EMA. 85% dos lideres exploram AI agents. AI market drug discovery US$4B→US$25.7B ate 2030."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Agronegocio"
+  dominio: "ai"
+  referencia_publica: "Agronegocio"
+  scores: [3, 3, 4, 3, 4, 3, 2, 3, 2, 4]
+  fonte: "WEF Regenerative Agriculture through AI 2025 + Future Market Insights AI Agriculture 2025-2035"
+  justificativa: "CAGR 26.3% mas apenas 20% adotaram AI plenamente. Grandes fazendas (>5000 acres) lideram com 81%. AI = +25% yield, -50% perdas por pragas."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Industria Pesada"
+  dominio: "ai"
+  referencia_publica: "Industria Pesada"
+  scores: [3, 3, 4, 3, 4, 5, 3, 2, 2, 3]
+  fonte: "IDC MaturityScape AI 2025 + HG Insights AI Readiness 2025"
+  justificativa: "Digital Twin nivel 5 (simulacao de alto-forno, otimizacao de mineracao). Automacao com visao computacional. AI Governance e Customer-Facing AI gaps estruturais B2B."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Financeiro / Bancos"
+  dominio: "ai"
+  referencia_publica: "Financeiro / Bancos"
+  scores: [5, 5, 5, 5, 5, 3, 5, 5, 4, 5]
+  fonte: "McKinsey State of AI in Financial Services 2025 + HG Insights AI Readiness 2025"
+  justificativa: "Co-lider com tech. 75% dos bancos >US$100B integraram AI em 2025. MLOps maduro: credito, fraud detection, trading algoritmico. Digital Twin emergente em stress-testing."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Telecom"
+  dominio: "ai"
+  referencia_publica: "Telecom"
+  scores: [5, 5, 5, 4, 5, 4, 4, 5, 4, 5]
+  fonte: "HG Insights AI Readiness Index 2025 — Telecom supera todos os setores incluindo tech"
+  justificativa: "MAIOR maturidade AI segundo HG Insights 2025. Redes 5G/Edge nativamente orientadas a AI. GenAI ROI: 49% eficiencia de tempo, 40% eficiencia de custo."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Energia"
+  dominio: "ai"
+  referencia_publica: "Energia"
+  scores: [4, 4, 4, 3, 4, 4, 3, 3, 3, 4]
+  fonte: "McKinsey AI-enabled utility 2025 + IDC MaturityScape AI 2025"
+  justificativa: "Investimento recorde US$174B em 2026 em modernizacao digital. Utilities lideres reduzem outages em 35% e melhoram demand forecasting em 40%."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Logistica / 3PL"
+  dominio: "ai"
+  referencia_publica: "Logistica / 3PL"
+  scores: [5, 4, 5, 4, 5, 4, 3, 4, 3, 5]
+  fonte: "Gartner SC Top 25 2025 + Gartner Top SC Technology Trends 2025"
+  justificativa: "Agentic AI para decisao autonoma, Autonomous Operations (planejamento hands-off, warehousing lights-off). AI e GenAI sao TOP prioridades de investimento."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Governo / Publico"
+  dominio: "ai"
+  referencia_publica: "Governo / Publico"
+  scores: [3, 3, 3, 2, 3, 2, 4, 3, 5, 3]
+  fonte: "IDC MaturityScape AI-Fueled Public Sector 2025 + Oxford Insights Gov AI Readiness 2025"
+  justificativa: "AI Governance nivel 5 por necessidade regulatoria e escrutinio publico. MLOps e Digital Twin gaps por restricoes orcamentarias. 30% citam ma qualidade de dados como bloqueio."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"

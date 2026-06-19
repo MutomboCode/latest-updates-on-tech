@@ -1,0 +1,214 @@
+# Feature Brief — EVOLVE Mode
+# Squads /design + /brand — Absorção awesome-design-md + Correções Estruturais
+
+feature_brief:
+  id: "FB-DESIGN-001"
+  project: "squads-design-brand"
+  created_at: "2026-04-21"
+  created_by: "@pm"
+  approved_by: "@po"
+  approved_at: "2026-04-21"
+  status: "approved"
+
+  # ── CONTEXTO HERDADO ──
+  inherits_from:
+    framing_approved: "N/A — squads são parte do AIOS framework, não projeto standalone"
+    architecture: "squads/design/config.yaml + squads/brand/config.yaml"
+    prd: "N/A — melhoria de squads existentes baseada em maturity assessment"
+    reference: "https://github.com/VoltAgent/awesome-design-md (69 DESIGN.md, 62.2k stars)"
+
+  # ── PROBLEMA ──
+  problem:
+    statement: >
+      Squad /design tem 56 ghost commands (73% dos comandos apontam para tasks inexistentes),
+      não gera DESIGN.md como artefato padrão, e não tem handoff técnico com /brand.
+      Squad /brand está 100% ausente do Framing Gate v3.
+      Nenhum projeto AIOS produz Agent Prompt Guide (Seção 9 do DESIGN.md) para @dev.
+    impact: >
+      @dev não tem design system legível por AI ao implementar UI.
+      Brand identity não influencia decisões visuais no Framing.
+      73% dos comandos do /design falham silenciosamente quando invocados.
+    evidence: >
+      - Scout audit: 56 ghosts em /design (85 commands, 23 com task real)
+      - Framing Gate v3 YAML: zero menção a /brand squad
+      - awesome-design-md: 69 marcas com DESIGN.md padrão (9 seções) — AIOS não usa nenhuma
+      - Sessão de maturity assessment 2026-04-21
+
+  # ── VALOR ──
+  value:
+    business: >
+      Todo projeto que passa pelo Framing sai com design system documentado e brand identity
+      aplicada — consistência visual desde dia 1, menos retrabalho em sprints
+    user: >
+      @dev recebe Agent Prompt Guide com exemplos de componentes prontos para gerar.
+      @ux-design-expert tem DESIGN.md como input obrigatório em vez de decidir ad-hoc.
+    priority: "P2-Media"
+
+  # ── ESCOPO ──
+  scope:
+    in:
+      - "Criar template DESIGN.md (9 seções) baseado no padrão awesome-design-md"
+      - "Corrigir 56 ghost commands do /design (mapear para tasks existentes ou criar stubs)"
+      - "Adicionar /brand ao Framing Gate v3 (Phase 3.5 Brand Identity)"
+      - "Definir DESIGN.md como artefato obrigatório do Framing Gate Phase 4a"
+      - "Criar handoff brand→design: Identity Prism facetas → DESIGN.md sections"
+      - "Adicionar Agent Prompt Guide (Seção 9) como seção obrigatória"
+      - "Absorver Aesthetic Families (9 categorias) como taxonomia no /design"
+    out:
+      - "NÃO implementar 63 Design Skills do Owl-Listener (escopo futuro)"
+      - "NÃO implementar 70+ Style Skills do bergside (escopo futuro)"
+      - "NÃO criar Prompt Packs ou Remix Recipes (escopo futuro)"
+      - "NÃO mexer em hooks, status line ou infraestrutura Claude Code (escopo separado)"
+      - "NÃO reescrever agents existentes — só corrigir command mappings"
+    estimated_stories: "6-12"
+    estimated_waves: "3"
+
+  # ── WAVE PARTITIONING ──
+  waves:
+    - id: 1
+      name: "Fundação — Template + Ghost Fix"
+      goal: >
+        DESIGN.md template criado e funcional. Ghost commands corrigidos.
+        Squad /design operacional sem falhas silenciosas.
+      stories_estimate: "4"
+      stories:
+        - "Criar DESIGN-tmpl.md (9 seções) em squads/design/templates/"
+        - "Mapear 56 ghosts → corrigir (remap para ds-* existente ou criar stub task)"
+        - "Criar Aesthetic Families taxonomy (9 categorias) em squads/design/data/"
+        - "Adicionar Agent Prompt Guide (Seção 9) ao template com 5 exemplos"
+
+    - id: 2
+      name: "Integração — Framing Gate + Brand Handoff"
+      goal: >
+        /brand participando do Framing Gate v3. DESIGN.md como artefato obrigatório.
+        Handoff Identity Prism → DESIGN.md documentado.
+      stories_estimate: "4"
+      stories:
+        - "Adicionar Phase 3.5 (Brand Identity) ao framing-gate-v3.yaml"
+        - "Tornar DESIGN.md artefato obrigatório no Phase 4a do Framing Gate"
+        - "Criar handoff spec: Identity Prism 6 facetas → DESIGN.md 9 seções"
+        - "Atualizar connections em design/config.yaml e brand/config.yaml"
+
+    - id: 3
+      name: "Validação — E2E + Docs"
+      goal: >
+        Fluxo Framing completo testado com /brand + DESIGN.md.
+        Documentação atualizada.
+      stories_estimate: "3"
+      stories:
+        - "Teste E2E: Framing Gate completo gerando DESIGN.md + brand identity"
+        - "Atualizar workflow-execution.md seção Framing Gate com Phase 3.5"
+        - "Atualizar maturity-ladder com novo score /design + /brand"
+
+  # ── RISCOS ──
+  risks:
+    - risk: "Ghost fix pode quebrar agents que dependem de nomes antigos"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Manter backward compat: alias no agent apontando para novo nome"
+    - risk: "Framing Gate v3 já é complexo (9 phases) — adicionar Phase 3.5 pode tornar lento"
+      probability: "Baixa"
+      impact: "Medio"
+      mitigation: "Phase 3.5 roda em paralelo com Phase 3 (Skill Gate) — não adiciona tempo serial"
+    - risk: "DESIGN.md padrão pode não cobrir todos os stacks (React, Vue, HTML puro)"
+      probability: "Baixa"
+      impact: "Baixo"
+      mitigation: "Template é stack-agnostic (tokens, cores, tipografia) — Agent Prompt Guide é customizável"
+
+  # ── DEPENDÊNCIAS ──
+  dependencies:
+    technical:
+      - "framing-gate-v3.yaml — precisa ser editado (Phase 3.5 + Phase 4a DESIGN.md)"
+      - "workflow-execution.md — precisa atualizar documentação do Framing"
+      - "squads/design/config.yaml — adicionar task DESIGN.md generation"
+      - "squads/brand/config.yaml — adicionar connection com Framing Gate"
+    external:
+      - "Nenhuma — tudo interno ao AIOS framework"
+
+  # ── CHANGE SUMMARY (De → Para) ──
+  change_summary:
+    - area: "Squad /design — ghost commands"
+      before: "56 de 85 comandos apontam para tasks inexistentes (73% ghost rate)"
+      after: "0 ghosts — todos comandos mapeados para tasks reais ou stubs documentados"
+      risk: "medium"
+      notes: "Maior volume de mudanças — 56 remaps necessários"
+    - area: "Squad /design — DESIGN.md template"
+      before: "Nenhum template DESIGN.md existe. Design system é ad-hoc por projeto"
+      after: "Template 9 seções (padrão awesome-design-md) + Agent Prompt Guide"
+      risk: "low"
+      notes: "REUSE do padrão de 69 marcas documentadas"
+    - area: "Framing Gate v3 — /brand ausente"
+      before: "/brand squad tem ZERO participação no Framing Gate v3"
+      after: "Phase 3.5 (Brand Identity): /brand:kapferer + mark-pearson + alina-wheeler"
+      risk: "medium"
+      notes: "Adiciona fase ao workflow — roda em paralelo com Phase 3"
+    - area: "Framing Gate v3 Phase 4a — sem DESIGN.md"
+      before: "Phase 4a gera prototype mas NÃO gera DESIGN.md como artefato"
+      after: "Phase 4a gera DESIGN.md obrigatório (9 seções) + prototype"
+      risk: "low"
+      notes: "Veto: SE DESIGN.md não gerado → Phase 4a não avança"
+    - area: "Handoff brand→design"
+      before: "Nenhum spec técnico define como Identity Prism vira decisões visuais"
+      after: "Spec documentado: 6 facetas Identity Prism → 9 seções DESIGN.md"
+      risk: "low"
+      notes: "Physique→Colors, Personality→Agent Prompt Guide, Culture→Do's/Don'ts"
+    - area: "Aesthetic Families"
+      before: "Nenhuma taxonomia de estilos visuais. Escolha de estilo é subjetiva"
+      after: "9 famílias taxonômicas (Editorial Minimalism → Cult/Indie) como referência"
+      risk: "low"
+      notes: "Taxonomia informativa — não bloqueia, orienta escolha"
+
+  # ── WORKFLOW IMPACT ──
+  workflow_impact:
+    - workflow: "/framing"
+      impact: "high"
+      changes: >
+        ADICIONA Phase 3.5 (Brand Identity) entre Phase 3 e Phase 4.
+        Phase 4a passa a EXIGIR DESIGN.md como artefato obrigatório.
+        Gate 3.5: /brand:kapferer Identity Prism + mark-pearson Archetype + alina-wheeler Brand Brief.
+        ALERTA PO: impacto high — nova fase no workflow principal.
+    - workflow: "/sprint-exec"
+      impact: "none"
+      changes: "Nenhum — SDC não é afetado"
+    - workflow: "/sprint-close"
+      impact: "none"
+      changes: "Nenhum"
+    - workflow: "/kanban-exec"
+      impact: "none"
+      changes: "Nenhum"
+    - workflow: "/kanban-close"
+      impact: "none"
+      changes: "Nenhum"
+    - workflow: "/evolve-briefing"
+      impact: "none"
+      changes: "Nenhum"
+    - workflow: "/evolve-exec"
+      impact: "low"
+      changes: "Squad /design com ghost commands corrigidos pode executar melhor em evolve cycles"
+    - workflow: "/evolve-close"
+      impact: "none"
+      changes: "Nenhum"
+
+  # ── GATE ──
+  gate:
+    checklist:
+      - field: "Problema claro e evidenciado"
+        status: "OK"
+      - field: "Valor de negocio articulado"
+        status: "OK"
+      - field: "Escopo IN/OUT definido"
+        status: "OK"
+      - field: "Wave partitioning feito"
+        status: "OK"
+      - field: "Riscos documentados"
+        status: "OK"
+      - field: "Dependencias mapeadas"
+        status: "OK"
+    score: "6/6"
+    verdict: "GO"
+    notes: >
+      APROVADO pelo comitê 4/4 (Scout+PV+Kai+Morgan). ALERTA: workflow_impact high em /framing
+      — PO ciente e aprova adição de Phase 3.5 (paralela com Phase 3).
+      Veto conditions do comitê incorporadas nas stories.
+      Ghost fix quebrado em 2 stories (tier 0-1 e tier 2) conforme recomendação Scout.
+      Script validate-ghost-commands.sh adicionado como story conforme PV.

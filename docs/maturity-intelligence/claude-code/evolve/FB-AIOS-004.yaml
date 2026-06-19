@@ -1,0 +1,164 @@
+feature_brief:
+  id: "FB-AIOS-004"
+  project: "claude-code-aios"
+  created_at: "2026-04-20"
+  created_by: "@pm"
+  approved_by: "Rodrigo Conceicao (@po)"
+  approved_at: "2026-04-20"
+  status: "approved"
+
+  # ── CONTEXTO HERDADO ──
+  inherits_from:
+    previous_evolve_1: "docs/maturity-intelligence/claude-code/evolve/checkpoint-FB-AIOS-001.yaml"
+    previous_evolve_2: "docs/maturity-intelligence/claude-code/evolve/checkpoint-FB-AIOS-002.yaml"
+    previous_evolve_3: "docs/maturity-intelligence/claude-code/evolve/checkpoint-FB-AIOS-003.yaml"
+    gap_analysis: "*gap --vs aiox (sessao 2026-04-20)"
+
+  # ── ORIGEM ──
+  origin:
+    source: "Scout *gap --vs aiox — 3 gaps remanescentes apos FB-AIOS-003"
+    committee_verdict: "Committee priorizou GAP-1 + GAP-3 + GAP-4 = fechar paridade completa"
+    gap_1: "Handler Type Prompt — AIOX usa LLM single-turn gates, AIOS so tem command handlers"
+    gap_3: "PRP/Examples Directory — AIOX tem pattern repository com exemplos, AIOS nao"
+    gap_4: "RAG/LightRAG — AIOX usa retrieval augmented generation, AIOS depende de context direto"
+
+  # ── PROBLEMA ──
+  problem:
+    statement: |
+      AIOS esta a ~0.10 do AIOX (N4.6 vs N4.7 estimado) com 3 gaps concentrados:
+      1. Sem handler type prompt — hooks so executam scripts, nao podem usar LLM para decisao
+      2. Sem PRP directory — patterns e exemplos espalhados, sem repositorio consultavel
+      3. Sem RAG — knowledge base cresce mas retrieval e manual (Read file por file)
+    impact: |
+      - Hooks: sem prompt handler, decisoes complexas (ex: "esse commit e seguro?") nao podem ser automatizadas
+      - Knowledge: sem PRP, agents reinventam patterns em vez de consultar repositorio
+      - Scale: sem RAG, context window vira gargalo conforme knowledge base cresce
+    evidence:
+      - "AIOX handler type prompt: LLM gate para decisoes que regex nao resolve"
+      - "AIOX PRP directory: patterns indexados com search + relevance scoring"
+      - "AIOX RAG: LightRAG para knowledge retrieval sem carregar tudo no context"
+      - "AIOS hooks-benchmark: 367ms per call — budget para prompt handler (~2-3s)"
+      - "AIOS .claude/rules/ tem 8 files (~2k tokens cada) = ~16k tokens fixos no context"
+
+  # ── VALOR ──
+  value:
+    business: |
+      Fechar ultimos 3 gaps leva AIOS de N4.6 para N4.8+ — superando AIOX (N4.7).
+      Prompt handler habilita decisoes inteligentes em hooks.
+      PRP elimina reinvencao. RAG escala knowledge sem explodir context.
+    user: |
+      Rodrigo ganha: hooks que "pensam" antes de bloquear,
+      patterns consultaveis por qualquer agent, e knowledge retrieval instantaneo
+      sem precisar carregar 50 arquivos no context.
+    priority: "P2-Media"
+
+  # ── ESCOPO ──
+  scope:
+    in:
+      - "Prompt handler pattern: template + exemplo funcional para 1 hook"
+      - "PRP directory: structure + 5-10 patterns iniciais indexados"
+      - "RAG-lite: script que busca em .claude/rules/ e docs/ por relevancia (keyword + semantic)"
+      - "Integracao: auto-eval atualizado para checar PRP e RAG health"
+    out:
+      - "LLM provider integration real (OpenAI/Claude API call dentro de hook)"
+      - "Vector database (Pinecone, ChromaDB, etc)"
+      - "UI para PRP browsing"
+      - "RAG com embeddings reais (usa keyword search como MVP)"
+      - "Novos hooks alem do prompt handler example"
+    estimated_stories: "4"
+    estimated_waves: 2
+
+  # ── WAVE PARTITIONING ──
+  waves:
+    - id: 1
+      name: "Knowledge Infrastructure — PRP + RAG-Lite"
+      goal: "PRP directory com patterns indexados + RAG-lite keyword search sobre knowledge base"
+      stories_estimate: 3
+      deps: []
+      blocking: false
+      notes: "PRP = arquivo YAML indexando patterns. RAG-lite = script Node que busca por keyword em rules/docs."
+
+    - id: 2
+      name: "Intelligence — Prompt Handler Pattern"
+      goal: "Template + exemplo funcional de prompt handler (LLM gate simulado)"
+      stories_estimate: 1
+      deps: ["Wave 1"]
+      blocking: false
+      notes: "Prompt handler simula decisao LLM via heuristica avancada (sem API call real). Template para futuro upgrade."
+
+  # ── RISCOS ──
+  risks:
+    - risk: "RAG-lite keyword search insuficiente para queries complexas"
+      probability: "Media"
+      impact: "Baixo"
+      mitigation: "MVP keyword e suficiente; upgrade para semantic search em FB-AIOS-005"
+    - risk: "PRP directory fica desatualizado rapidamente"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Auto-eval check: PRP entries vs actual files (drift detection)"
+    - risk: "Prompt handler pattern muito lento (>3s per hook call)"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Timeout 3s hard limit; fallback para command handler se timeout"
+    - risk: "Escopo RAG cresce alem do MVP"
+      probability: "Alta"
+      impact: "Baixo"
+      mitigation: "Scope lock: keyword search only, sem embeddings, sem vector DB"
+
+  # ── DEPENDENCIAS ──
+  dependencies:
+    technical:
+      - "FB-AIOS-003 completo (auto-eval, auto-routing, hooks expanded)"
+      - ".claude/rules/*.md (knowledge base para RAG-lite)"
+      - "docs/maturity-intelligence/ (patterns source para PRP)"
+      - "hook-template-pattern.md (base para prompt handler template)"
+    external:
+      - "Nenhuma"
+
+  # ── VETO CONDITIONS (Committee) ──
+  veto_conditions:
+    - trigger: "RAG-lite que carrega TUDO no context (derrota o proposito)"
+      action: "BLOCK — deve retornar top-K results, nao full files"
+      source: "Scout"
+    - trigger: "PRP sem schema definido (YAML structure)"
+      action: "BLOCK — cada pattern entry deve ter: id, name, category, path, description, tags"
+      source: "PV"
+    - trigger: "Prompt handler com API call real sem cost control"
+      action: "BLOCK — MVP usa heuristica, nao LLM real. Template documenta upgrade path."
+      source: "Morgan"
+    - trigger: "PRP entries sem validacao (paths que nao existem)"
+      action: "BLOCK — script de validacao obrigatorio no auto-eval"
+      source: "Kai"
+
+  # ── ESTIMATIVAS ──
+  estimates:
+    stories: 4
+    points: "~10 (3+3+2+2)"
+    hours: "~6h YOLO"
+    format: "Kanban-Lite (2 waves)"
+    target_maturity: "N4.8 (de N4.6)"
+
+  # ── GATE ──
+  gate:
+    checklist:
+      - field: "Problema claro e evidenciado"
+        status: "OK"
+        notes: "3 gaps finais com evidence de *gap --vs aiox"
+      - field: "Valor de negocio articulado"
+        status: "OK"
+        notes: "N4.6→N4.8, supera AIOX, escala knowledge"
+      - field: "Escopo IN/OUT definido"
+        status: "OK"
+        notes: "4 stories IN, embeddings/vector DB/UI explicitamente OUT"
+      - field: "Wave partitioning feito"
+        status: "OK"
+        notes: "2 waves: knowledge infra + intelligence"
+      - field: "Riscos documentados"
+        status: "OK"
+        notes: "4 riscos + 4 veto conditions"
+      - field: "Dependencias mapeadas"
+        status: "OK"
+        notes: "FB-AIOS-003 como prerequisito (DONE)"
+    score: "6/6"
+    verdict: "GO"
+    notes: "Aprovado por @po em 2026-04-20"

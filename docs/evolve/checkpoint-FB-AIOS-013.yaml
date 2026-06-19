@@ -1,0 +1,61 @@
+feature_brief: "FB-AIOS-013"
+mode: "EVOLVE"
+current_wave: 2
+total_waves: 2
+stories_done: 7
+stories_total: 7
+started_at: "2026-04-27"
+status: "complete"
+
+wave_1:
+  name: "Instalação + Agent Wrapper + Framing Wiring"
+  status: "complete"
+  stories:
+    - id: "A13.1"
+      title: "Instalar Huashu Design Skill"
+      status: "Done"
+      agent: "@dev"
+    - id: "A13.2"
+      title: "Criar Agent Wrapper /design:huashu"
+      status: "Done"
+      agent: "@dev"
+    - id: "A13.3"
+      title: "Conectar Huashu no Framing Gate Phase 4a + 5.5"
+      status: "Done"
+      agent: "@dev"
+    - id: "A13.4"
+      title: "Teste E2E: Protótipo + Slides via Huashu no Framing"
+      status: "Done"
+      agent: "@qa"
+
+wave_2:
+  name: "Enriquecimento Design + Review Quality"
+  status: "complete"
+  stories:
+    - id: "A13.5"
+      title: "Absorver 20 Filosofias × 5 Escolas no premium-design"
+      status: "Done"
+      agent: "@dev"
+    - id: "A13.6"
+      title: "Integrar Crítica Radar 5-Dimensões no Design Review"
+      status: "Done"
+      agent: "@dev"
+    - id: "A13.7"
+      title: "Sprint Review HTML com Qualidade Huashu (Opcional)"
+      status: "Done"
+      agent: "@dev"
+
+wave_pulse:
+  wave_1:
+    broke: []
+    expensive: []
+    action: "RULE: Veto adicionado — Huashu *slides sem presentation-script.md bloqueado. Step 2 separado em 2a (strategy) + 2b (production)."
+    committee:
+      scout: "GO — 7/7 heurísticas PASS"
+      pedro_valerio: "RISCO → 2 fixes aplicados (veto + step separation)"
+      kai: "APROVADO — cerimônias respeitadas"
+      morgan: "PROCEED — uso pessoal/estudo, licença OK"
+  wave_2:
+    broke: []
+    expensive: []
+    action: "TASK: design-review-critique.md criado como novo quality gate do /design squad"

@@ -1,0 +1,330 @@
+feature_brief: "FB-SQUAD-001"
+title: "Squad-Chief Post-Creation Pipeline — Config v2 + Ghost Validation + Skill Registration"
+mode: "EVOLVE"
+status: "approved"
+created: "2026-04-21"
+author: "@pm (Morgan)"
+inherits_from: "squad-creator-pro (existing squad)"
+
+# ═══════════════════════════════════════════════════════════════
+# PROBLEMA
+# ═══════════════════════════════════════════════════════════════
+
+problem: |
+  Squad-chief cria agents excelentes (mind cloning, research loop) mas o pós-criação
+  é incompleto. Squads nascem sem: tier system, connections cross-squad, ownership
+  boundaries, ghost validation, skill registration, e tags.
+
+  Resultado: todo squad novo precisa de fix manual pra ficar no nível de /brand,
+  /copy ou /design. FB-DESIGN-001 e FB-DESIGN-002 gastaram ~19 stories só pra
+  trazer /design e /brand ao nível esperado.
+
+evidence:
+  - "config-tmpl.yaml usa formato 'pack:' antigo — squads maduros usam formato flat (name/version/slash_prefix)"
+  - "config-tmpl.yaml não gera tier_system — 3/3 squads maduros têm"
+  - "config-tmpl.yaml não gera connections/aios_connections — 3/3 squads maduros têm"
+  - "config-tmpl.yaml não gera ownership boundaries — /brand e /copy têm"
+  - "Nenhum step de ghost validation no wf-create-squad.yaml — FB-DESIGN-001 criou 119 stubs manualmente"
+  - "Nenhum step de skill registration — squads não ficam invocáveis via /squad-name"
+  - "qa-after-creation.md existe mas não cobre ghost check nem skill registration"
+
+# ═══════════════════════════════════════════════════════════════
+# VALOR
+# ═══════════════════════════════════════════════════════════════
+
+value: |
+  - Todo squad novo nasce completo: tier system, connections, ownership, 0 ghosts, skill registrada
+  - Elimina necessidade de FB-FIX pós-criação (economia de ~10 stories por squad)
+  - Squad-chief sobe de maturity 2.3 → ~3.5 em post-creation quality
+  - Padrão replicável: próximo squad criado já sai no nível de /brand e /design
+
+# ═══════════════════════════════════════════════════════════════
+# ESCOPO
+# ═══════════════════════════════════════════════════════════════
+
+scope:
+  in:
+    - "Atualizar config-tmpl.yaml para formato flat v2 (tier_system, connections, ownership, tags, etc.)"
+    - "Adicionar ghost validation step no workflow de criação de squad"
+    - "Adicionar skill registration step (gerar .claude/skills/{squad}.md)"
+    - "Adicionar stub creation automática para commands de agents"
+    - "Adicionar smoke test pós-criação no qa-after-creation.md"
+    - "Atualizar wf-create-squad.yaml com phase final Integration & Validation"
+  out:
+    - "NÃO modificar agents existentes (mind cloning pipeline intacto)"
+    - "NÃO retroativamente fix squads existentes (escopo de outro brief)"
+    - "NÃO criar novos workflows (apenas ADAPT existentes)"
+    - "NÃO mudar o pre-flight ou research loop"
+
+# ═══════════════════════════════════════════════════════════════
+# WAVES
+# ═══════════════════════════════════════════════════════════════
+
+waves:
+  wave_1:
+    name: "Config Template v2"
+    stories:
+      - id: "S1.1"
+        title: "Atualizar config-tmpl.yaml para formato flat v2"
+        points: 5
+        agent: "@dev"
+        description: |
+          Reescrever config-tmpl.yaml baseado no formato real de /brand + /design + /copy.
+          Incluir: name, version, slash_prefix, title, description, icon, type, entry_agent,
+          independence, tier_system (tier_0/1/2 + orchestrator), agents[], tasks[], templates[],
+          data[], checklists[], workflows[], connections[], aios_connections[], ownership{}, tags[].
+      - id: "S1.2"
+        title: "Criar orchestrator-config-tmpl.md — template de config do orchestrator"
+        points: 2
+        agent: "@dev"
+        description: |
+          Template separado pra seção orchestrator no config: entry_agent, routing rules,
+          tier routing logic. Baseado em brand-chief/copy-chief/design-chief patterns.
+
+  wave_2:
+    name: "Post-Creation Pipeline"
+    stories:
+      - id: "S2.1"
+        title: "Adicionar ghost validation step no wf-create-squad.yaml"
+        points: 3
+        agent: "@dev"
+        depends_on: ["S1.1"]
+        description: |
+          Novo step após criação de agents: rodar validate-ghost-commands.sh {squad}.
+          Se ghosts > 0: criar stubs automaticamente (mesmo padrão de FB-DESIGN-001 D1.2).
+          Veto: squad não pode ser declarado "criado" com ghosts > 0.
+      - id: "S2.2"
+        title: "Adicionar skill registration step"
+        points: 3
+        agent: "@dev"
+        depends_on: ["S1.1"]
+        description: |
+          Novo step: gerar .claude/skills/{squad-name}.md com activation block,
+          commands do orchestrator, e quick reference. Baseado no padrão de
+          .claude/skills/evolve-exec/index.md como referência.
+      - id: "S2.3"
+        title: "Adicionar stub creation automática para agent commands"
+        points: 2
+        agent: "@dev"
+        depends_on: ["S2.1"]
+        description: |
+          Após ghost check detectar commands sem task: criar stub files automaticamente
+          no squads/{squad}/tasks/ com título e placeholder. Mesmo padrão dos 119 stubs
+          criados em FB-DESIGN-001.
+      - id: "S2.4"
+        title: "Atualizar qa-after-creation.md com novos checks"
+        points: 3
+        agent: "@dev"
+        depends_on: ["S2.1", "S2.2"]
+        description: |
+          Expandir qa-after-creation.md com: ghost check (0 ghosts), skill exists,
+          config has tier_system, config has connections, config has ownership,
+          smoke test (YAML parseable). Adicionar como checks obrigatórios.
+      - id: "S2.5"
+        title: "Hook detection — detectar e criar hooks se squad precisar"
+        points: 3
+        agent: "@dev"
+        depends_on: ["S1.1"]
+        description: |
+          Step inteligente no workflow: analisar agents/tasks criados e detectar se
+          o squad precisa de hooks. Regras de detecção:
+          - Squad tem tasks de lint/format → sugerir PostEditLint hook
+          - Squad tem tasks de build/deploy → sugerir PostCommit hook
+          - Squad tem tasks de validação contínua → sugerir PostToolUse hook
+          - Squad gera arquivos em site/ → sugerir build hook
+          Se detectado: criar hooks no squads/{squad}/hooks/ com template padrão.
+          Se não detectado: skip (não forçar hooks desnecessários).
+          Output: relatório de hooks criados (ou "nenhum necessário").
+
+  wave_3:
+    name: "Infra Claude Completa"
+    stories:
+      - id: "S3.1"
+        title: "Template generator — gerar templates de domínio baseado nos agents criados"
+        points: 3
+        agent: "@dev"
+        depends_on: ["S1.1"]
+        description: |
+          Analisar agents criados e gerar templates de domínio automaticamente.
+          Regras: cada tier_0 agent → gera diagnostic template, cada tier_1 → gera
+          execution template, orchestrator → gera brief template.
+          Usa template-tmpl.yaml como base. Output em squads/{squad}/templates/.
+      - id: "S3.2"
+        title: "Workflow generator — gerar workflows padrão por squad"
+        points: 5
+        agent: "@dev"
+        depends_on: ["S1.1"]
+        description: |
+          Gerar 3 workflows padrão pra todo squad novo:
+          1. wf-{squad}-diagnostic (tier_0 agents → audit completo)
+          2. wf-{squad}-execution (tier_1+2 → pipeline de entrega)
+          3. wf-{squad}-full-audit (all tiers → assessment completo)
+          Usa workflow-tmpl.yaml como base. Output em squads/{squad}/workflows/.
+      - id: "S3.3"
+        title: "Orchestrator commands — gerar routing e help no chief"
+        points: 3
+        agent: "@dev"
+        depends_on: ["S1.2"]
+        description: |
+          Gerar bloco de commands no orchestrator agent:
+          - *tier0, *tier1, *tier2 (routing por tier)
+          - *agents (listar todos agents com role)
+          - *help (lista completa de capabilities)
+          - Commands de domínio baseados nas tasks criadas
+          Baseado no padrão de brand-chief/copy-chief/design-chief.
+      - id: "S3.4"
+        title: "Data + checklists scaffold — estrutura inicial com README"
+        points: 2
+        agent: "@dev"
+        depends_on: ["S1.1"]
+        description: |
+          Criar squads/{squad}/data/ com README.md sugerindo data files por domínio.
+          Criar squads/{squad}/checklists/ com quality-gate-checklist.md padrão
+          (baseado no quality-gate-tmpl.yaml existente).
+      - id: "S3.5"
+        title: "Rules + commands Claude — gerar .claude/ entries se squad precisar"
+        points: 3
+        agent: "@dev"
+        depends_on: ["S2.5"]
+        description: |
+          Detecção inteligente e geração de infraestrutura .claude/:
+          - Se squad tem veto conditions → gerar .claude/rules/{squad}-rules.md
+          - Se squad tem workflows complexos → gerar .claude/commands/{squad}/ com slash commands
+          - Se squad tem tasks de lint/build → gerar hooks em .claude/settings.json
+          - Se squad gera artefatos em site/ → gerar build/deploy hooks
+          Tudo condicional — só cria se detectar necessidade. Relatório final do que foi gerado.
+
+  wave_4:
+    name: "Validação E2E"
+    stories:
+      - id: "S4.1"
+        title: "Teste E2E: Criar squad fictício usando pipeline completo"
+        points: 5
+        agent: "@qa"
+        depends_on: ["S3.5", "S2.4"]
+        description: |
+          Dry-run: criar squad "test-squad" com 5 agents fictícios (2 tier_0, 2 tier_1, 1 tier_2)
+          usando pipeline completo. Verificar: config v2, ghost=0, skill registrada,
+          templates gerados, 3 workflows gerados, orchestrator com commands, data/checklists scaffold,
+          hooks/rules detectados corretamente, qa-after-creation PASS. Deletar squad após teste.
+      - id: "S4.2"
+        title: "Atualizar maturity score squad-chief pós FB-SQUAD-001"
+        points: 2
+        agent: "@dev"
+        depends_on: ["S4.1"]
+        description: "Recalcular score com pipeline completo: template v2, ghost check, skill, infra Claude, workflows, templates."
+
+# ═══════════════════════════════════════════════════════════════
+# RISCOS
+# ═══════════════════════════════════════════════════════════════
+
+risks:
+  - risk: "config-tmpl.yaml mudança quebra workflow existente de criação"
+    probability: "low"
+    impact: "medium"
+    mitigation: "Template v2 é additive — seções novas são opcionais no elicit"
+  - risk: "Ghost validation script não funciona em todos os squads"
+    probability: "low"
+    impact: "low"
+    mitigation: "Script já validado em /design e /brand — generalizar"
+  - risk: "Skill registration path pode variar entre squads"
+    probability: "medium"
+    impact: "low"
+    mitigation: "Usar padrão único: .claude/skills/{squad-name}.md"
+
+# ═══════════════════════════════════════════════════════════════
+# DEPENDÊNCIAS
+# ═══════════════════════════════════════════════════════════════
+
+dependencies:
+  - "squads/squad-creator-pro/ existente e funcional"
+  - "scripts/validate-ghost-commands.sh funcional (validado em FB-DESIGN-001)"
+  - "Squads referência (/brand, /copy, /design) para padrão de config v2"
+
+# ═══════════════════════════════════════════════════════════════
+# CHANGE SUMMARY (De → Para)
+# ═══════════════════════════════════════════════════════════════
+
+change_summary:
+  - area: "config-tmpl.yaml"
+    before: "Formato 'pack:' antigo sem tier_system, connections, ownership, tags"
+    after: "Formato flat v2 com todas seções de squads maduros"
+    risk: "medium"
+    notes: "Template principal — afeta toda criação futura"
+
+  - area: "wf-create-squad.yaml"
+    before: "Sem step de ghost validation pós-criação"
+    after: "Ghost check obrigatório + auto-stub creation + veto se ghosts > 0"
+    risk: "low"
+    notes: "Additive — novo phase no final do workflow"
+
+  - area: "Skill registration"
+    before: "Squads criados não registram .claude/skills/ — não invocáveis via slash"
+    after: "Auto-geração de .claude/skills/{squad}.md no workflow"
+    risk: "low"
+    notes: "Novo step, sem impacto em steps existentes"
+
+  - area: "qa-after-creation.md"
+    before: "QA cobre estrutura básica mas ignora ghosts, skills, config completeness"
+    after: "QA expandido: ghost=0, skill exists, config v2 compliant, YAML parseable"
+    risk: "low"
+    notes: "Additive — novos checks, nenhum removido"
+
+  - area: "Squad-chief maturity"
+    before: "Post-creation quality: 2.3/5 (forte em agents, fraco em integração)"
+    after: "Post-creation quality: ~3.5/5 (agents + config + validation + skill)"
+    risk: "low"
+    notes: "Assessment update pós implementação"
+
+# ═══════════════════════════════════════════════════════════════
+# WORKFLOW IMPACT
+# ═══════════════════════════════════════════════════════════════
+
+workflow_impact:
+  - workflow: "/framing"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/sprint-exec"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/sprint-close"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/kanban-exec"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/kanban-close"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/evolve-briefing"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/evolve-exec"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/evolve-close"
+    impact: "none"
+    changes: "nenhum"
+
+# ═══════════════════════════════════════════════════════════════
+# GATE (PO Validation)
+# ═══════════════════════════════════════════════════════════════
+
+gate:
+  checklist:
+    problema_claro: true
+    valor_definido: true
+    escopo_in_out: true
+    waves_particionadas: true
+    riscos_documentados: true
+    dependencias_mapeadas: true
+  score: "6/6"
+  verdict: "GO"
+  notes: "APROVADO — 7 gaps identificados pelo Scout, todos ADAPT (zero CREATE)"
+
+committee_approval:
+  scout: "GO — maturity 2.3→3.5, 7 gaps todos absorvíveis"
+  pedro_valerio: "GO — ghost validation é VETO condition, finalmente resolvido no workflow"
+  kai: "GO — sem impacto em cerimônias, 3 waves leves"
+  morgan: "GO — ROI alto, elimina ~10 stories de fix manual por squad futuro"
+  date: "2026-04-21"

@@ -1,0 +1,113 @@
+# Process Excellence Maturity — Benchmark References by Segment
+# Research Date: 2026-03-26
+# Scout: /maturity:process-scout
+# Sources: APQC BPM MAT, Gartner Process Mining MQ 2025, DORA Report 2024, CMMI Institute
+# 10 temas: BPM Docs, Process Mining, CI Culture, Automation, Governance, KPI Mgmt, Change Mgmt, Architecture, Compliance, Digital Innovation
+
+- segmento: "Tecnologia Global"
+  dominio: "process"
+  referencia_publica: "Tecnologia Global"
+  scores: [5, 5, 5, 5, 4, 5, 4, 5, 4, 5]
+  fonte: "DORA State of DevOps Report 2024 + APQC BPM MAT Cross-Industry"
+  justificativa: "19% em nivel Elite DevOps: deploy continuo, MTTR <1h, taxa de falha <5%. Process Mining integrado a CI/CD. Automacao >70% workflows."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "FMCG / Bens de Consumo"
+  dominio: "process"
+  referencia_publica: "FMCG"
+  scores: [4, 4, 4, 4, 4, 5, 4, 4, 3, 4]
+  fonte: "APQC BPM Maturity Benchmarks: Consumer Products 2024"
+  justificativa: "Nivel 4 BPM com processos documentados em multiplos niveis. KPI Management nivel 5 pelo uso intensivo de S&OP, IBP e paineis em tempo real."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Manufatura"
+  dominio: "process"
+  referencia_publica: "Manufatura"
+  scores: [4, 3, 5, 4, 4, 4, 3, 4, 4, 4]
+  fonte: "APQC BPM MAT Industrial Products 2024 + Lean Six Sigma LSS4.0 Framework"
+  justificativa: "CI Culture nivel 5 por Lean Manufacturing, Six Sigma e LSS4.0 (Industry 4.0 + LSS). Process Mining em consolidacao. Change Management maior gap."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Varejo"
+  dominio: "process"
+  referencia_publica: "Varejo"
+  scores: [3, 4, 3, 4, 3, 4, 3, 3, 3, 4]
+  fonte: "Gartner Digital Transformation in Retail 2024 + APQC PCF Retail v7.2.1"
+  justificativa: "57% planejam aumentar investimento em tech, mas 49% arrependem-se de compras recentes. Process Mining adocao relevante para Order-to-Cash."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Saude / Farma"
+  dominio: "process"
+  referencia_publica: "Saude / Farma"
+  scores: [4, 3, 3, 3, 5, 4, 3, 4, 5, 3]
+  fonte: "APQC BPM MAT Pharmaceutical 2025 + Pharma Times Six Sigma FDA Compliance 2024"
+  justificativa: "Governance (5) e Compliance (5) por necessidade regulatoria absoluta: FDA, ANVISA, EMA impoem Process Validation + DMAIC. Process Mining nascente."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Agronegocio"
+  dominio: "process"
+  referencia_publica: "Agronegocio"
+  scores: [3, 2, 3, 3, 2, 3, 2, 2, 3, 3]
+  fonte: "WBA Food & Agriculture Benchmark 2024 + APQC BPM MAT Agriculture"
+  justificativa: "Maturidade inicial-a-definido. Documentacao existe para rastreabilidade mas nao cobre processos administrativos. Compliance movido por certificacoes (GlobalGAP, FSSC 22000)."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Industria Pesada"
+  dominio: "process"
+  referencia_publica: "Industria Pesada"
+  scores: [3, 3, 4, 3, 4, 4, 3, 3, 4, 3]
+  fonte: "APQC BPM MAT Industrial Products + Petroleum/Chemical 2024"
+  justificativa: "CI Culture (4) por Lean, TPM e Six Sigma Black Belts dedicados. Compliance (4) por regulacao ambiental, NR, ISO 14001/45001. Change Management desafiador."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Financeiro / Bancos"
+  dominio: "process"
+  referencia_publica: "Financeiro / Bancos"
+  scores: [4, 5, 4, 5, 5, 5, 4, 5, 5, 4]
+  fonte: "APQC BPM MAT Financial Services/Banking + Fortune Business Insights Process Mining Market"
+  justificativa: "Maior maturidade agregada. BFSI detem 23.4% do mercado global de Process Mining. Process Architecture nivel 5 (BPM end-to-end). Compliance requisito de sobrevivencia."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Telecom"
+  dominio: "process"
+  referencia_publica: "Telecom"
+  scores: [4, 4, 3, 4, 4, 4, 3, 4, 4, 4]
+  fonte: "APQC BPM MAT Telecommunications + TM Forum eTOM"
+  justificativa: "Nivel 4 BPM com eTOM como framework padrao. Process Mining cresce para Order-to-Activate. Automacao forte em BSS/OSS."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Energia"
+  dominio: "process"
+  referencia_publica: "Energia"
+  scores: [4, 3, 3, 3, 4, 4, 3, 4, 5, 3]
+  fonte: "APQC BPM MAT Utility + APQC Clean Electrification Maturity Model (IBM/APQC)"
+  justificativa: "Compliance (5) por regulacao de seguranca critica (ANEEL, FERC, NRC). Process Mining e Automacao limitados por legado OT."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Logistica / 3PL"
+  dominio: "process"
+  referencia_publica: "Logistica / 3PL"
+  scores: [4, 4, 4, 4, 3, 5, 3, 4, 3, 4]
+  fonte: "APQC BPM MAT Services + Gartner Process Mining MQ 2025 SC use cases"
+  justificativa: "KPI Management nivel 5 por cultura de SLA, OTD, OTIF e custo por envio em tempo real. Process Mining forte para Order Fulfillment."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Governo / Publico"
+  dominio: "process"
+  referencia_publica: "Governo / Publico"
+  scores: [3, 2, 2, 2, 3, 3, 2, 3, 4, 2]
+  fonte: "APQC BPM MAT Government/Military + EU Digital Decade 2024 Benchmarking"
+  justificativa: "Consistentemente abaixo da media cross-industry. Compliance (4) por rigidez legal mas deriva de auditoria externa, nao cultura interna. Change Management maior gap."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"

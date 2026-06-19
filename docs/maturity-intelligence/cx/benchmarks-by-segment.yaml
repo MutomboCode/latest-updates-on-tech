@@ -1,0 +1,113 @@
+# CX & AX Maturity — Benchmark References by Segment
+# Research Date: 2026-03-26
+# Scout: /maturity:cx-scout
+# Sources: Forrester CX Index 2025, JD Power 2025, NPS Benchmarks 2025, Gartner MQ CRM 2025
+# 10 temas: VoC, Omnichannel, Journey, Personalization, CS Excellence, AX, Analytics, Loyalty, Self-Service, Governance
+
+- segmento: "Tecnologia Global"
+  dominio: "cx"
+  referencia_publica: "Tecnologia Global"
+  scores: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+  fonte: "Gartner MQ CRM CEC 2025 + XM Institute State of CX 2025"
+  justificativa: "Definem os padroes de mercado em todos os 10 temas. Apenas 16% das organizacoes atingem maturidade CX plena — tech leaders compoem esse topo. NPS medio tech B2C > 40."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "FMCG / Bens de Consumo"
+  dominio: "cx"
+  referencia_publica: "FMCG"
+  scores: [4, 3, 4, 4, 3, 3, 4, 4, 3, 4]
+  fonte: "Forrester CX Index 2025 + Ipsos CX Global Insights 2025"
+  justificativa: "CX em declinio nos EUA (25% dos brands), mas lideres mantem scores elevados em VoC, loyalty e analytics. Lidera em programas de loyalty e personalizacao."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Manufatura"
+  dominio: "cx"
+  referencia_publica: "Manufatura"
+  scores: [3, 3, 3, 3, 4, 3, 3, 3, 3, 3]
+  fonte: "JD Power 2025 APEAL + NPS Benchmarks 2025 Retently"
+  justificativa: "APEAL score 851/1000 (maior desde redesenho 2020). NPS entre 29-75 (spread 46 pts). Lideres investem em VoC estruturado (IQS da JD Power)."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Varejo"
+  dominio: "cx"
+  referencia_publica: "Varejo"
+  scores: [5, 5, 5, 5, 4, 4, 5, 5, 5, 4]
+  fonte: "Forrester CX Index 2025 + Talkdesk Retail CX 2025"
+  justificativa: "Segmento mais competitivo em CX. Elite brands (top 5% por pais). 89% retention com omnichannel vs 33% sem. NPS top performers > 70."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Saude / Farma"
+  dominio: "cx"
+  referencia_publica: "Saude / Farma"
+  scores: [4, 3, 4, 4, 5, 4, 4, 4, 4, 4]
+  fonte: "CustomerGauge NPS Healthcare 2025 + ZS Pharma CX Report 2025"
+  justificativa: "NPS medio 61 (Merren CX), top 25% >= 60. Customer service excellence e ponto alto — empatia, continuidade de cuidado. Reps com engagement efetivo = +22% NPS."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Agronegocio"
+  dominio: "cx"
+  referencia_publica: "Agronegocio"
+  scores: [2, 2, 2, 3, 3, 2, 3, 2, 2, 2]
+  fonte: "TCS Agribusiness CX Report 2025 + Farmonaut Agribusiness Trends 2025"
+  justificativa: "Maior gap de maturidade CX. 70% adotarao marketing digital ate 2025, mas journey mapping e VoC formal sao raros. AX praticamente inexistente."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Industria Pesada"
+  dominio: "cx"
+  referencia_publica: "Industria Pesada"
+  scores: [2, 2, 3, 2, 3, 2, 3, 2, 2, 2]
+  fonte: "Ipsos CX Maturity 2025 + XM Institute CX Maturity 2025"
+  justificativa: "CX entre os menos maduros globalmente. Customer service reativo (pos-venda tecnico). Journey mapping limitado a compra enterprise."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Financeiro / Bancos"
+  dominio: "cx"
+  referencia_publica: "Financeiro / Bancos"
+  scores: [5, 4, 5, 5, 5, 4, 5, 5, 5, 5]
+  fonte: "Forrester CX Index 2025 Banking + Forrester US Direct Banking Total Experience 2025"
+  justificativa: "Referencia global em CX. Elite brands globais. NPS fintech > 75 vs 30 bancos tradicionais. Analytics next-best-action, ofertas proativas. Self-service mobile maduro."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Telecom"
+  dominio: "cx"
+  referencia_publica: "Telecom"
+  scores: [4, 4, 4, 3, 3, 3, 4, 3, 4, 3]
+  fonte: "CustomerGauge Telecom NPS 2025 + Plivo Omnichannel Stats 2025"
+  justificativa: "NPS medio 31 (menor setorial), mas top performer NPS 82. 23x maior CSAT com omnichannel. Analytics avancado para churn prediction."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Energia"
+  dominio: "cx"
+  referencia_publica: "Energia"
+  scores: [3, 3, 3, 3, 3, 3, 4, 3, 4, 3]
+  fonte: "JD Power 2025 US Electric Utility Residential + Business Customer Satisfaction"
+  justificativa: "Satisfacao geral caiu para 499/1000 (menor historico). Billing digital, alertas proativos e self-service elevam satisfaction nos lideres."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Logistica / 3PL"
+  dominio: "cx"
+  referencia_publica: "Logistica / 3PL"
+  scores: [4, 3, 4, 3, 4, 3, 4, 3, 4, 3]
+  fonte: "CustomerGauge B2B NPS 2025 + Extensiv 3PL NPS Report 2025"
+  justificativa: "NPS medio +38, lideres atingindo 79-84. Journey mapping de shipment em maturidade avancada nos 3PLs digitais. Self-service via portais e EDI/API."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Governo / Publico"
+  dominio: "cx"
+  referencia_publica: "Governo / Publico"
+  scores: [3, 3, 3, 2, 3, 2, 3, 2, 3, 3]
+  fonte: "Forrester US Federal CX Index 2025"
+  justificativa: "CX medio federal superou utilities pela primeira vez, mas nao mudou desde 2022. Digital self-service avancando. Personalizacao limitada por privacidade."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"

@@ -1,0 +1,71 @@
+feature_brief: "FB-AIOS-014"
+mode: "EVOLVE"
+current_wave: 2
+total_waves: 3
+stories_done: 8
+stories_total: 13
+created_at: "2026-04-29"
+
+waves:
+  - id: 0
+    name: "Passo Zero — Fix Hook"
+    status: "done"
+    stories:
+      - id: "A14.1"
+        title: "Fix post-tool-use.js"
+        status: "Done"
+  - id: 1
+    name: "Automation — Cron Routines"
+    status: "done"
+    stories:
+      - id: "A14.2"
+        title: "PR Triage CronCreate"
+        status: "Done"
+      - id: "A14.3"
+        title: "Stale Branch CronCreate"
+        status: "Done"
+      - id: "A14.4"
+        title: "DoD/DoR + MQ Update"
+        status: "Done"
+  - id: 2
+    name: "Safety — Injection Defense"
+    status: "done"
+    stories:
+      - id: "A14.5"
+        title: "Injection Classifier Regex"
+        status: "Done"
+      - id: "A14.6"
+        title: "Canary Tokens"
+        status: "Done"
+      - id: "A14.7"
+        title: "Budget Per-Agent"
+        status: "Done"
+      - id: "A14.8"
+        title: "QA Gate + MQ Safety Update"
+        status: "Done"
+  - id: 3
+    name: "Harness — Session Mining"
+    status: "blocked"
+    dependencies: "Wave 0 + 4 semanas coleta"
+    stories: []
+    notes: "Stories a criar após 4+ semanas de coleta"
+
+wave_pulse:
+  wave_0:
+    broke: []
+    expensive: []
+    action:
+      type: HOOK
+      description: "post-tool-use.js corrigido — stdin JSON funcional, tool_name real capturado"
+  wave_1:
+    broke: ["CronCreate durable flag não persistiu — routines são session-scoped"]
+    expensive: []
+    action:
+      type: RULE
+      description: "Documentar em routines-usage.md como recriar routines após session expire"
+  wave_2:
+    broke: []
+    expensive: []
+    action:
+      type: HOOK
+      description: "3 hooks criados: injection-scan (12 patterns), canary-detector (3 tokens), budget per-agent (150K cap). Todos audit-only."

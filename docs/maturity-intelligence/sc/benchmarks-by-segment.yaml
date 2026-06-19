@@ -1,0 +1,113 @@
+# Supply Chain Maturity — Benchmark References by Segment
+# Research Date: 2026-03-26
+# Scout: /dsc:scout
+# Sources: Gartner Top 25 SC 2025, ASCM/SCOR DS 2025, McKinsey, Deloitte, OECD
+# 13 temas: Estoque, Demand, S&OP, Capacity, Procurement, Distribuicao, Risco, ESG, Digital, Resiliencia, Qualidade, Analitica, Dados
+
+- segmento: "Tecnologia Global"
+  dominio: "sc"
+  referencia_publica: "Tecnologia Global"
+  scores: [4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+  fonte: "Gartner Top 25 Supply Chain 2025"
+  justificativa: "Lider Gartner Top 25 SC 3 anos consecutivos. AI agentica, digital twins multi-camada, autonomous operations, US$700M investimento em transformacao SC."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "FMCG / Bens de Consumo"
+  dominio: "sc"
+  referencia_publica: "FMCG / Bens de Consumo"
+  scores: [5, 5, 5, 4, 5, 5, 4, 4, 5, 4, 5, 5, 4]
+  fonte: "Gartner Top 25 Supply Chain 2025 (Masters Category) + SCMR Inside Top 25"
+  justificativa: "Masters Gartner (top 5 por 7+ de 10 anos). Fabrica autonoma, water stewardship ESG. Lideranca em demand planning e S&OP por necessidade estrutural de forecast em milhares de SKUs."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Manufatura"
+  dominio: "sc"
+  referencia_publica: "Manufatura"
+  scores: [5, 4, 5, 5, 4, 4, 5, 4, 5, 5, 5, 4, 4]
+  fonte: "Gartner Top 25 SC 2025 + Toyota Supply Chain Benchmark 2025"
+  justificativa: "TPS benchmark global: JIT, Jidoka, Kaizen, Lean 4.0 com digital twins e IoT. Forecast migrou de 13 para 52 semanas. Just-in-case + multiplos fornecedores por componente critico."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Varejo"
+  dominio: "sc"
+  referencia_publica: "Varejo"
+  scores: [5, 5, 4, 4, 4, 5, 4, 3, 5, 5, 4, 5, 5]
+  fonte: "Gartner Top 25 SC 2025 Retail + Walmart/Amazon SC reports"
+  justificativa: "60%+ lojas com frete de DCs automatizados, >50% e-commerce automatizado, AI agentica para inventario. US$25Bi em robotica."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Saude / Farma"
+  dominio: "sc"
+  referencia_publica: "Saude / Farma"
+  scores: [4, 4, 5, 4, 4, 4, 5, 4, 5, 5, 5, 4, 4]
+  fonte: "Gartner SC Award 2025 + J&J APT 2.0"
+  justificativa: "Gartner SC Award 2025 (Process/Technology Breakthrough). Digital twins para manufatura de tablets. APT 2.0 global: automacao, AI e agilidade."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Agronegocio"
+  dominio: "sc"
+  referencia_publica: "Agronegocio"
+  scores: [3, 3, 3, 3, 4, 4, 3, 3, 3, 3, 3, 3, 3]
+  fonte: "Harvard Business School case study + Supply Chain Dive 2025"
+  justificativa: "Lider global com US$160Bi. AI para previsao de cargas maritimas. Rastreabilidade ate fazenda de origem. Forte em sourcing/distribuicao, mais fraco em demand planning e analytics."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Industria Pesada"
+  dominio: "sc"
+  referencia_publica: "Industria Pesada"
+  scores: [3, 3, 3, 4, 4, 4, 4, 3, 4, 3, 4, 3, 3]
+  fonte: "BHP Operational Review Q3 2025 + Rio Tinto automation reports"
+  justificativa: "Frota de caminhoes e trens autonomos. Integracao vertical mina-ferrovia-porto. Tecnologia de reducao direta por hidrogenio (-30% carbono)."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Financeiro / Bancos"
+  dominio: "sc"
+  referencia_publica: "Financeiro / Bancos"
+  scores: [2, 2, 2, 2, 4, 3, 3, 3, 4, 3, 3, 4, 4]
+  fonte: "McKinsey Procurement Maturity Benchmark 2025"
+  justificativa: "Sem SC de produto fisico. Lidera em maturidade analitica, dados e procurement indireto. Top-quartile procurement = EBITDA +5pp acima dos pares."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Telecom"
+  dominio: "sc"
+  referencia_publica: "Telecom"
+  scores: [3, 3, 3, 4, 4, 3, 4, 4, 4, 3, 4, 3, 3]
+  fonte: "Ericsson Next Generation SC + Nokia SC Resilience 2025"
+  justificativa: "SC end-to-end conectada, BCM ISO 22301, top 1% EcoVadis 2025. Procurement maduro e qualidade SC solida."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Energia"
+  dominio: "sc"
+  referencia_publica: "Energia"
+  scores: [3, 3, 3, 4, 4, 4, 4, 3, 4, 3, 4, 3, 3]
+  fonte: "Deloitte Oil & Gas Outlook 2025 + BP APEX digital twin"
+  justificativa: "Digital twin APEX para operacoes globais. ML para previsao de demanda e gestao de inventario. US$231Bi investimento em renovaveis."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Logistica / 3PL"
+  dominio: "sc"
+  referencia_publica: "Logistica / 3PL"
+  scores: [4, 4, 4, 5, 4, 5, 4, 4, 5, 5, 4, 5, 4]
+  fonte: "DHL Logistics Trend Radar 2025 + Supply Chain Digital Top 10 3PL 2025"
+  justificativa: "~18% market share global 3PL, 1.300+ armazens, 10.000 projetos de automacao, 8.000+ cobots. Digital twins para simulacao SC."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Governo / Publico"
+  dominio: "sc"
+  referencia_publica: "Governo / Publico"
+  scores: [2, 2, 2, 2, 3, 2, 3, 3, 3, 2, 2, 2, 2]
+  fonte: "OECD Government at a Glance 2025"
+  justificativa: "Procurement publico = 13% PIB OECD. Benchmark em SC governamental com infraestrutura logistica de classe mundial. E-procurement avancando."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"

@@ -1,0 +1,150 @@
+feature_brief: "FB-SQUAD-001"
+mode: "EVOLVE"
+current_wave: 4
+total_waves: 4
+stories_done: 14
+stories_total: 14
+status: "complete"
+
+wave_pulse:
+  wave_1:
+    broke: []
+    expensive: []
+    action: "TASK: config-tmpl.yaml v2 com 14 seções elicit — validar em Wave 4 E2E"
+  wave_2:
+    broke: []
+    expensive: []
+    action: "MEMORY: 3 agents editaram wf-create-squad.yaml em paralelo — verificar merge no E2E"
+  wave_3:
+    broke: []
+    expensive: ["S3.2 — workflow-generator-rules.yaml 170+ lines (3 workflow templates completos)"]
+    action: "TASK: 5 agents editaram wf-create-squad.yaml — E2E deve validar integridade do workflow"
+  wave_4:
+    broke: ["E2E detectou 7 steps missing no wf-create-squad.yaml — parallel agents overwrote edits (Waves 2-3)"]
+    expensive: ["Fix manual: 6 steps re-inserted + SC_GHOST_001 veto added to error_handling"]
+    action: "MEMORY: Worktree isolation OBRIGATÓRIO quando múltiplos agents editam mesmo arquivo. Anti-pattern confirmado."
+
+stories:
+  # Wave 1 — Config Template v2
+  - id: "S1.1"
+    title: "Atualizar config-tmpl.yaml para formato flat v2"
+    wave: 1
+    points: 5
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "S1.2"
+    title: "Criar orchestrator-config-tmpl.md"
+    wave: 1
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+
+  # Wave 2 — Post-Creation Pipeline
+  - id: "S2.1"
+    title: "Ghost validation step no wf-create-squad.yaml"
+    wave: 2
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["S1.1"]
+  - id: "S2.2"
+    title: "Skill registration step no workflow"
+    wave: 2
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["S1.1"]
+  - id: "S2.3"
+    title: "Stub creation automática para agent commands"
+    wave: 2
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["S2.1"]
+  - id: "S2.4"
+    title: "Atualizar qa-after-creation.md com novos checks"
+    wave: 2
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["S2.1", "S2.2"]
+  - id: "S2.5"
+    title: "Hook detection — detectar e criar hooks se squad precisar"
+    wave: 2
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["S1.1"]
+
+  # Wave 3 — Infra Claude Completa
+  - id: "S3.1"
+    title: "Template generator — gerar templates de domínio"
+    wave: 3
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["S1.1"]
+  - id: "S3.2"
+    title: "Workflow generator — gerar 3 workflows padrão"
+    wave: 3
+    points: 5
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["S1.1"]
+  - id: "S3.3"
+    title: "Orchestrator commands — routing e help no chief"
+    wave: 3
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["S1.2"]
+  - id: "S3.4"
+    title: "Data + checklists scaffold"
+    wave: 3
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["S1.1"]
+  - id: "S3.5"
+    title: "Rules + commands Claude — .claude/ entries condicionais"
+    wave: 3
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["S2.5"]
+
+  # Wave 4 — Validação E2E
+  - id: "S4.1"
+    title: "Teste E2E: Criar squad fictício pipeline completo"
+    wave: 4
+    points: 5
+    status: "Done"
+    agent: "@qa"
+    depends_on: ["S3.5", "S2.4"]
+  - id: "S4.2"
+    title: "Atualizar maturity score squad-chief"
+    wave: 4
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["S4.1"]
+
+summary:
+  total_points: 44
+  wave_1_points: 7
+  wave_2_points: 14
+  wave_3_points: 16
+  wave_4_points: 7
+  parallel_in_wave_1: ["S1.1", "S1.2"]
+  parallel_in_wave_2: ["S2.1", "S2.2", "S2.5"]
+  parallel_in_wave_3: ["S3.1", "S3.2", "S3.3", "S3.4"]
+  maturity_delta: "2.3 → 4.1 (+1.8)"
+
+committee_approval:
+  scout: "GO — maturity 2.3→4.0+, pipeline completo"
+  pedro_valerio: "GO — ghost validation + infra completa = à prova de erros"
+  kai: "GO — sem impacto em cerimônias, 4 waves com paralelismo"
+  morgan: "GO — ROI máximo, todo squad futuro nasce completo"
+  date: "2026-04-21"

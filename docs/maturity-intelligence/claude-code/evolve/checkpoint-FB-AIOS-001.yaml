@@ -1,0 +1,94 @@
+feature_brief: "FB-AIOS-001"
+mode: "EVOLVE"
+status: "approved"
+approved_by: "Rodrigo Conceicao (@po)"
+approved_date: "2026-04-20"
+
+current_wave: "DONE"
+total_waves: 6
+stories_done: 21
+stories_total: 21
+
+waves:
+  A:
+    status: "done"
+    date_completed: "2026-04-19"
+    cards: 8
+    stories: 0
+    notes: "Nivelamento — absorção pura em 8 workflows"
+
+  A_plus:
+    status: "done"
+    date_completed: "2026-04-19"
+    cards: 4
+    stories: 0
+    notes: "DoR/DoD fixes — V7 enforcement, exemplos, QA instrução"
+
+  B:
+    status: "done"
+    date_completed: "2026-04-20"
+    cards: 4
+    stories:
+      - EVL-B1.claude-md-token-audit
+      - EVL-B2.precompact-runner
+      - EVL-B3.doc-clear-dod-step
+      - EVL-B4.absorb-wave-b-refs
+    points: 10
+    deps: []
+
+  C:
+    status: "done"
+    date_completed: "2026-04-20"
+    cards: 4
+    stories:
+      - EVL-C1.worktree-opt-in
+      - EVL-C2.mcp-skill-tree-dynamic
+      - EVL-C3.telemetria-tool-usage
+      - EVL-C4.absorb-wave-c-refs
+    points: 13
+    deps: ["B"]
+
+  D:
+    status: "done"
+    date_completed: "2026-04-20"
+    cards: 4
+    stories:
+      - EVL-D1.post-tool-use-hooks
+      - EVL-D2.session-mining
+      - EVL-D3.master-clone-pattern
+      - EVL-D4.absorb-wave-d-refs
+    points: 10
+    deps: ["C"]
+
+  E:
+    status: "done"
+    date_completed: "2026-04-20"
+    cards: 5
+    stories:
+      - EVL-E1.synapse-context-engine
+      - EVL-E2.chase-ai-levels-mapping
+      - EVL-E3.closed-loop-governance
+      - EVL-E4.skills-system-migration
+      - EVL-E5.absorb-wave-e-refs
+    points: 13
+    deps: ["D"]
+
+  F:
+    status: "done"
+    date_completed: "2026-04-20"
+    cards: 4
+    stories:
+      - EVL-F1.brownfield-e2e
+      - EVL-F2.routines-api-pilot
+      - EVL-F3.rag-lightrag-research
+      - EVL-F4.workflow-execution-kanban-lifecycle
+    points: 10
+    deps: ["E"]
+
+totals:
+  waves_done: 7  # A + A+ + B + C + D + E + F
+  waves_remaining: 0
+  points_total: 56
+  points_done: 56
+  estimated_hours: 34
+  completion_date: "2026-04-20"

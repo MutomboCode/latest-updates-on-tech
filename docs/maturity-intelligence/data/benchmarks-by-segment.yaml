@@ -1,0 +1,113 @@
+# Data Management Maturity — Benchmark References by Segment
+# Research Date: 2026-03-26
+# Scout: /de:data-scout
+# Sources: EDM Council DCAM v3, Gartner D&A Maturity 2025, DAMA-DMBOK, Pistoia Alliance
+# 10 temas: Governance, Quality, Architecture, MDM, Metadata, Security, Integration, Lifecycle, BI, AI Readiness
+
+- segmento: "Tecnologia Global"
+  dominio: "data"
+  referencia_publica: "Tecnologia Global"
+  scores: [5, 5, 5, 4, 5, 5, 5, 4, 5, 5]
+  fonte: "Gartner D&A Maturity 2025 + EDM Council DCAM v3.1"
+  justificativa: "Apenas 4% das organizacoes globais atingem alta maturidade simultanea em data governance e AI governance — predominantemente tech. Lider em metadata automation, active lineage, AI-ready data."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "FMCG / Bens de Consumo"
+  dominio: "data"
+  referencia_publica: "FMCG"
+  scores: [3, 3, 3, 3, 3, 3, 3, 3, 4, 4]
+  fonte: "McKinsey Consumer Goods Analytics Scale-up 2025 + Gartner D&A Maturity 2025"
+  justificativa: "Desafios de dados em silos e sistemas legados. BI e analytics comercial sao pontos fortes. Governanca e arquitetura sao os gargalos."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Manufatura"
+  dominio: "data"
+  referencia_publica: "Manufatura"
+  scores: [3, 3, 3, 3, 2, 3, 3, 3, 3, 3]
+  fonte: "MDPI Data Management Maturity Model Industry 5.0 (2025) + Industry 4.0 Benchmarking 2024"
+  justificativa: "Score medio Industry 4.0 Maturity = 2.4/6, melhores atingem ~4.83/6. Metadata management e ponto mais fraco."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Varejo"
+  dominio: "data"
+  referencia_publica: "Varejo"
+  scores: [3, 3, 4, 3, 3, 4, 4, 3, 5, 5]
+  fonte: "Gartner MQ D&A Governance Platforms 2025 + Gartner D&A Maturity 2025"
+  justificativa: "BI e AI readiness em nivel 5 por hiperpersonalizacao e gestao de demanda real-time. Data governance formal e metadata ainda gaps."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Saude / Farma"
+  dominio: "data"
+  referencia_publica: "Saude / Farma"
+  scores: [4, 4, 4, 4, 4, 5, 3, 4, 4, 4]
+  fonte: "EDM Council Pharma & Life Sciences Benchmark + Pistoia Alliance FAIR Maturity Matrix 2025"
+  justificativa: "Healthcare/pharma (~74%) lidera em data governance. Security/privacy nivel 5 por FDA, EMA, HIPAA, LGPD. Gap: interoperabilidade entre sistemas clinicos legados."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Agronegocio"
+  dominio: "data"
+  referencia_publica: "Agronegocio"
+  scores: [2, 2, 3, 2, 2, 2, 2, 2, 3, 3]
+  fonte: "OECD Issues around data governance in agriculture 2025 + World Bank Digital Agriculture Playbook 2025"
+  justificativa: "Segmento com menor maturidade em data governance. Governanca fragmentada. Nao ha definicao legal de dados agricolas em muitos paises."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Industria Pesada"
+  dominio: "data"
+  referencia_publica: "Industria Pesada"
+  scores: [3, 3, 3, 3, 2, 3, 3, 3, 3, 3]
+  fonte: "Deloitte Digital Transformation in Mining 2025 + Dataversity Statistics 2025-2026"
+  justificativa: "Data management evoluindo de nice-to-have para pilar central. Finance e healthcare lideram (~78% e ~74%); heavy industry fica abaixo."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Financeiro / Bancos"
+  dominio: "data"
+  referencia_publica: "Financeiro / Bancos"
+  scores: [5, 4, 4, 4, 4, 5, 4, 4, 5, 5]
+  fonte: "EDM Council DCAM (origem no setor financeiro) + Gartner D&A Maturity 2025"
+  justificativa: "Finance lidera maturidade global de data governance (~78%). Regulacao intensa (BCBS 239, DORA, GDPR, LGPD, SOX). BI e analytics quantitativo altamente maduros."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Telecom"
+  dominio: "data"
+  referencia_publica: "Telecom"
+  scores: [4, 3, 4, 3, 3, 4, 4, 3, 4, 4]
+  fonte: "ResearchGate Organizing Data Governance Telecommunications 2025 + Gartner D&A Governance MQ 2025"
+  justificativa: "Volumes massivos de dados de rede, clientes e billing forcam maturidade acima da media. MDM fragmentado em muitas operadoras."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Energia"
+  dominio: "data"
+  referencia_publica: "Energia"
+  scores: [3, 3, 3, 3, 3, 4, 3, 3, 3, 3]
+  fonte: "EY Data governance strategy for energy 2025 + Utility Analytics Institute 2025"
+  justificativa: "Maioria dos executivos de utilities em nivel developing ou initial de data governance. Data security acima da media por infraestrutura critica."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Logistica / 3PL"
+  dominio: "data"
+  referencia_publica: "Logistica / 3PL"
+  scores: [3, 3, 4, 3, 3, 3, 4, 3, 4, 4]
+  fonte: "NTT DATA 2025 3PL Study + Gartner 5-Stage Logistics Maturity"
+  justificativa: "Shippers exigem control tower visibility e advanced analytics. Lideres atingem 99.9% order accuracy e 95%+ OTD. Governance formal e MDM ainda gaps."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Governo / Publico"
+  dominio: "data"
+  referencia_publica: "Governo / Publico"
+  scores: [3, 3, 3, 3, 4, 4, 3, 3, 3, 2]
+  fonte: "European Data Portal Open Data Maturity 2025 + OECD Digital Government Index 2026"
+  justificativa: "Metadata e data security acima da media por regulacao de privacidade e transparencia publica. AI/analytics readiness e o menor score — burocracia e cultura freiam adocao."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"

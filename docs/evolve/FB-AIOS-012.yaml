@@ -1,0 +1,274 @@
+feature_brief: "FB-AIOS-012"
+title: "Evolução Harness — CronCreate + Skill Evals + Changelog Absorption"
+mode: "EVOLVE"
+status: "approved"
+created: "2026-04-23"
+author: "@pm (Morgan)"
+inherits_from: "AIOS meta-framework (existing) · FB-AIOS-011 (Safety+Continuity completed)"
+
+# ═══════════════════════════════════════════════════════════════
+# PROBLEMA
+# ═══════════════════════════════════════════════════════════════
+
+problem: |
+  Pesquisa de evolução (Scout, 5 agents paralelos, 23/04/2026) revelou:
+
+  1. Automation & Scheduling: score 3.75 — ÚNICO tema abaixo de 4.0
+     - 50 hook scripts cobrem 13/13 eventos, MAS zero CronCreate deployed
+     - Routines documentadas (routines-usage.md) mas NUNCA executadas
+     - Comunidade já usa scheduled tasks como "fully agentic systems"
+     - Nate Herk demonstra "Morning Coffee" automation rodando 24/7
+
+  2. Harness Engineering: score 4.25 — feedback loop aberto
+     - 197 generators (templates/tasks/workflows), ZERO métricas de eficácia
+     - Anthropic lançou skill-creator evals (mar/2026): test prompts + A/B + pass rate
+     - Comunidade Superpowers plugin (106K installs) tem eval integrado
+     - AIOS não mede se skills degradam após model updates
+
+  3. Changelog Mar-Abr 2026: ~35 features GA não absorvidas
+     - Hooks novos: conditional `if`, PermissionDenied, CwdChanged/FileChanged
+     - Tools novos: Monitor (substitui polling), /ultrareview (QA cloud)
+     - Subagent improvements: 10-min stall timeout, agent frontmatter mcpServers
+     - Impacto: 6/10 temas do ladder têm features não absorvidas
+
+  Evidência: 5 pesquisas paralelas (changelog oficial, community harness, SDK+orchestration,
+  MCP ecosystem, quality gates+safety). Fontes: code.claude.com, GitHub, Skool, Medium, dev.to.
+
+impact: |
+  - Mean 4.50 estagnado — sem CronCreate, Automation nunca sobe de 3.75
+  - Sem evals, qualquer model update pode degradar 50 hooks silenciosamente
+  - Features GA não absorvidas = dívida técnica de harness acumulando
+
+evidence: |
+  - Scout assessment 23/04: Automation N3.75 (gap -1.25 vs N5.0)
+  - Skill evals: 0 tests automatizados para 50+ hooks/skills
+  - Claude Code v2.1.83→v2.1.117: 35+ features GA em 4 semanas
+  - Community benchmark: Superpowers plugin 14 skills + evals integrados
+
+# ═══════════════════════════════════════════════════════════════
+# VALOR
+# ═══════════════════════════════════════════════════════════════
+
+value:
+  business: |
+    - Automation 3.75→4.25: fecha único gap crítico, mantém posição Leader
+    - Harness 4.25→4.75: feedback loop fechado = skills que se auto-monitoram
+    - Mean 4.50→4.63: consolidação no quadrante Leader
+  user: |
+    - PR Triage automático (routine) = menos trabalho manual diário
+    - Evals = confiança que hooks não quebraram silenciosamente
+    - /ultrareview no QA = review cloud paralelo gratuito
+  priority: "P1-Alta"
+
+# ═══════════════════════════════════════════════════════════════
+# ESCOPO
+# ═══════════════════════════════════════════════════════════════
+
+scope:
+  in:
+    - "Deploy 1+ CronCreate routine (PR Triage ou Dashboard Health)"
+    - "Skill eval framework MVP (3 hooks críticos: authority-guard, secret-scan, precompact)"
+    - "Integrar /ultrareview no fluxo QA gate"
+    - "Absorver hooks novos: conditional if, PermissionDenied"
+    - "Absorver Monitor tool (substituir polling em scripts)"
+    - "Absorver subagent stall timeout (10-min)"
+    - "learned-patterns extractor (tool-usage.jsonl → memory)"
+    - "GitHub MCP install + integrar com @devops"
+    - "Atualizar magic-quadrant.html com novos scores"
+  out:
+    - "NÃO adotar Agent Teams (experimental, instável)"
+    - "NÃO migrar para Managed Agents (cloud — pricing não justifica ainda)"
+    - "NÃO implementar network sandboxing (escala não exige)"
+    - "NÃO instalar Google Workspace CLI (sem uso de Google Docs)"
+    - "NÃO refatorar CLAUDE.md para <60 linhas (rules/ já carrega lazy)"
+    - "NÃO mudar layout/design do magic-quadrant.html"
+  estimated_stories: "6-12"
+  estimated_waves: 3
+
+# ═══════════════════════════════════════════════════════════════
+# WAVE PARTITIONING
+# ═══════════════════════════════════════════════════════════════
+
+waves:
+  - id: 1
+    name: "Quick Wins — Gaps P0"
+    goal: "Fechar os 2 gaps críticos: CronCreate + Skill Evals"
+    stories_estimate: 3
+    stories:
+      - "A12.1: Deploy CronCreate routine (PR Triage weekdays 6am)"
+      - "A12.2: Skill eval framework MVP (3 hooks: authority, secret-scan, precompact)"
+      - "A12.3: Integrar /ultrareview no QA gate workflow"
+
+  - id: 2
+    name: "Changelog Absorption — Hooks + Tools"
+    goal: "Absorver features GA de mar-abr 2026 no harness"
+    stories_estimate: 4
+    stories:
+      - "A12.4: Conditional if hooks (refatorar authority-guard + secret-scan)"
+      - "A12.5: PermissionDenied hook → audit trail em hooks-audit.jsonl"
+      - "A12.6: Monitor tool adoption (substituir polling em budget-tracker, session-lock)"
+      - "A12.7: Subagent stall timeout (10-min) + agent frontmatter mcpServers"
+
+  - id: 3
+    name: "Consolidação — Memory + MCP + Scores"
+    goal: "Fechar gaps secundários e atualizar quadrante"
+    stories_estimate: 3
+    stories:
+      - "A12.8: learned-patterns extractor (tool-usage.jsonl → memory files)"
+      - "A12.9: GitHub MCP install + @devops PR triage integration"
+      - "A12.10: Recalcular scores + atualizar magic-quadrant.html"
+
+# ═══════════════════════════════════════════════════════════════
+# RISCOS
+# ═══════════════════════════════════════════════════════════════
+
+risks:
+  - risk: "CronCreate requer desktop app ligado (constraint atual)"
+    probability: "Media"
+    impact: "Alto"
+    mitigation: "Usar /schedule com cron simples; documentar requisito de desktop ativo"
+  - risk: "Skill evals podem gerar falsos positivos/negativos"
+    probability: "Media"
+    impact: "Medio"
+    mitigation: "Começar com 3 hooks conhecidos, calibrar thresholds antes de expandir"
+  - risk: "GitHub MCP adiciona ~55K tokens de overhead por sessão"
+    probability: "Alta"
+    impact: "Medio"
+    mitigation: "Usar ToolSearch on-demand (reduz 85%); só carregar quando @devops ativo"
+  - risk: "MCP security flaw (200K+ servers, 16/abr) pode afetar GitHub MCP"
+    probability: "Baixa"
+    impact: "Alto"
+    mitigation: "Monitorar advisory; usar versão oficial Anthropic/GitHub"
+  - risk: "Context window com 10 stories pode exigir /clear entre waves"
+    probability: "Alta"
+    impact: "Baixo"
+    mitigation: "Hard Stop entre waves (já padrão no /evolve-exec)"
+
+# ═══════════════════════════════════════════════════════════════
+# DEPENDÊNCIAS
+# ═══════════════════════════════════════════════════════════════
+
+dependencies:
+  technical:
+    - "Claude Code v2.1.98+ (Monitor tool, conditional hooks)"
+    - "Claude Code desktop app ativo (para CronCreate)"
+    - "GitHub MCP server (npm install)"
+    - "/ultrareview disponível (GA desde v2.1.111)"
+  external:
+    - "Nenhuma — tudo interno ao AIOS"
+
+# ═══════════════════════════════════════════════════════════════
+# CHANGE SUMMARY (De → Para)
+# ═══════════════════════════════════════════════════════════════
+
+change_summary:
+  - area: "Automation & Scheduling"
+    before: "50 hooks locais, zero CronCreate, zero routines scheduled"
+    after: "50 hooks + 1+ routine deployed (PR Triage 6am weekdays)"
+    risk: "medium"
+    notes: "Requer desktop app ativo. Routine roda remotamente na infra Anthropic."
+
+  - area: "Harness Engineering — Skill Evals"
+    before: "197 generators, zero testes automatizados de eficácia"
+    after: "3 hooks com eval suite (pass rate, tokens, A/B baseline)"
+    risk: "medium"
+    notes: "MVP com 3 hooks críticos. Expandir para todos hooks em ciclo futuro."
+
+  - area: "Quality Gates — /ultrareview"
+    before: "QA gate manual (7 checks + CodeRabbit self-healing)"
+    after: "QA gate manual + /ultrareview cloud review paralelo pré-gate"
+    risk: "low"
+    notes: "Complementar, não substitui. /ultrareview roda antes do gate manual."
+
+  - area: "Hooks — Conditional + PermissionDenied"
+    before: "Hooks genéricos matcham por tool name (regex no script)"
+    after: "Hooks com conditional if (pattern match nativo) + PermissionDenied audit"
+    risk: "low"
+    notes: "Refatoração interna. Sem mudança de comportamento visível."
+
+  - area: "Tools — Monitor adoption"
+    before: "Scripts usam polling/sleep para aguardar processos"
+    after: "Scripts usam Monitor tool para streaming de eventos"
+    risk: "low"
+    notes: "Refatoração interna. Elimina sleep loops."
+
+  - area: "Memory — learned-patterns"
+    before: "89 memory files manuais. tool-usage.jsonl acumula dados mas ninguém extrai."
+    after: "Script extrai patterns frequentes do JSONL → memory files automáticos"
+    risk: "low"
+    notes: "Primeira etapa de closed-loop memory."
+
+  - area: "MCP — GitHub integration"
+    before: "Supabase MCP + Playwright/Context7 plugins. Zero CI/CD MCP."
+    after: "GitHub MCP adicionado. @devops usa para PR triage + Actions triggers."
+    risk: "medium"
+    notes: "Token overhead mitigado por ToolSearch on-demand."
+
+  - area: "Magic Quadrant scores"
+    before: "Mean 4.50, Exec 4.65, Vision 4.35 (assessment 23/04)"
+    after: "Mean ~4.63, Exec ~4.75, Vision ~4.50 (projetado pós-implementação)"
+    risk: "low"
+    notes: "Scores recalculados com evidência real pós-implementação."
+
+# ═══════════════════════════════════════════════════════════════
+# WORKFLOW IMPACT
+# ═══════════════════════════════════════════════════════════════
+
+workflow_impact:
+  - workflow: "/framing"
+    impact: "none"
+    changes: "Nenhum — framing é para BUILD, não EVOLVE"
+
+  - workflow: "/sprint-exec"
+    impact: "medium"
+    changes: "/ultrareview como step pré-QA gate + eval results no Wave Pulse + conditional hooks no pre-flight + PR Triage overnight output como input. 3 novos inputs, não 1."
+
+  - workflow: "/sprint-close"
+    impact: "low"
+    changes: "Eval pass rate como métrica na retro. PR Triage routine gera artefato novo pra review."
+
+  - workflow: "/kanban-exec"
+    impact: "medium"
+    changes: "Mesmo que sprint-exec: /ultrareview + eval results + conditional hooks + PR Triage output."
+
+  - workflow: "/kanban-close"
+    impact: "low"
+    changes: "Eval pass rate como métrica na retro. Mesmo que sprint-close."
+
+  - workflow: "/evolve-briefing"
+    impact: "low"
+    changes: "Scout data atualizado com 21 sistemas (Ruflo auditado, GStack/Hermes como referência). Gap analysis usa dados competitivos mais precisos."
+
+  - workflow: "/evolve-exec"
+    impact: "high"
+    changes: "Wave 2 inteira (A12.4-A12.7) muda hooks/tools usados DENTRO do evolve-exec. Monitor substitui polling em scripts internos. CronCreate muda pre-flight. Conditional hooks reduzem falso-positivo."
+
+  - workflow: "/evolve-close"
+    impact: "low"
+    changes: "Eval report valida se FB moveu scores — input novo do close."
+
+  - workflow: "Bug fix (YOLO)"
+    impact: "low"
+    changes: "Conditional hooks (A12.4) afetam authority-guard no YOLO mode — menos falso-positivo."
+
+# ═══════════════════════════════════════════════════════════════
+# GATE (preenchido por @po)
+# ═══════════════════════════════════════════════════════════════
+
+gate:
+  checklist:
+    - field: "Problema claro e evidenciado"
+      status: "OK"
+    - field: "Valor de negócio articulado"
+      status: "OK"
+    - field: "Escopo IN/OUT definido"
+      status: "OK"
+    - field: "Wave partitioning feito"
+      status: "OK"
+    - field: "Riscos documentados"
+      status: "OK"
+    - field: "Dependências mapeadas"
+      status: "OK"
+  score: "6/6"
+  verdict: "GO"
+  notes: "Scout research com 5 agents paralelos evidencia gaps reais. Escopo coerente com 10 stories em 3 waves. Riscos mitigados. Aprovado por @po em 2026-04-23."

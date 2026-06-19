@@ -1,0 +1,274 @@
+# Feature Brief — AIOS Maturity Evolution: 3 Waves (Automation + Safety + Harness)
+# EVOLVE Mode — AIOS Framework Enhancement
+# Baseado em: Scout Audit v3 (21 sistemas) + Comitê 4 avaliadores
+
+feature_brief:
+  id: "FB-AIOS-014"
+  project: "aios-core"
+  created_at: "2026-04-29"
+  created_by: "@pm"
+  approved_by: "@po (Rodrigo)"
+  approved_at: "2026-04-29"
+  status: "approved"
+
+  # ── CONTEXTO HERDADO ──
+  inherits_from:
+    framing_approved: "N/A (meta-framework, sem framing formal)"
+    architecture: ".aios-core/ + .claude/rules/ + scripts/"
+    prd: "N/A (evolve do framework)"
+
+  # ── PROBLEMA ──
+  problem:
+    statement: >
+      Scout Audit v3 avaliou 21 sistemas no Magic Quadrant. AIOS lidera com 4.50 avg,
+      mas 3 temas concentram 100% dos gaps vs top 6 competidores:
+      Automation (3.75 — Hermes tem 4.75, delta -1.0),
+      Safety (4.25 — GStack tem 5.0, delta -0.75),
+      Harness (4.25 — AIOX tem 4.75, delta -0.50).
+    impact: >
+      Automation: Zero cron deployed = zero overnight agents, zero PR triage automático.
+      Safety: Sem ML injection defense = vulnerável a prompt injection via context externo.
+      Harness: Hook post-tool-use.js QUEBRADO (100% dados "unknown") = zero session mining.
+      Sem feedback loop fechado entre produção e framework.
+    evidence: >
+      Magic Quadrant v3 (site/magic-quadrant.html). Scout Audit 21 sistemas.
+      post-tool-use.js: 10.319 linhas com tool_name:"unknown" (lê env vars inexistentes).
+      CronCreate: 0 routines deployed apesar de spec em routines-usage.md.
+      Comitê 4 avaliadores: Scout(tech) + PV(processo) + Kai(cadência) + Morgan(estratégia).
+
+  # ── VALOR ──
+  value:
+    business: >
+      Fecha gaps competitivos vs Hermes/GStack/AIOX/Codex CLI.
+      AIOS sobe de 4.50 para ~4.63 avg (margem sobre #3 de 0.55 para 0.68).
+      Automation elimina trabalho manual recorrente (triagem PRs, cleanup branches).
+      Safety protege contra prompt injection em contexto externo.
+      Harness fecha loop: produção alimenta framework automaticamente.
+    user: >
+      Rodrigo recebe PRs triados pela manhã. Branches mortas limpas automaticamente.
+      Sessions acumulam dados reais para melhorar framework sem intervenção.
+      Prompt injection detectado e bloqueado antes de causar dano.
+    priority: "P1-Alta"
+
+  # ── ESCOPO ──
+  scope:
+    in:
+      - "Fix post-tool-use.js (ler stdin JSON, não env vars) — PASSO ZERO"
+      - "Wave 1: 2 CronCreate routines (PR Triage + Stale Branch)"
+      - "Wave 2: Injection classifier regex + canary tokens + budget per-agent"
+      - "Wave 3: Session mining + learned-patterns + auto-skill generator (pós coleta 4 sem)"
+      - "Atualização DoD/DoR com 6 novos checks"
+      - "5 novos artefatos obrigatórios em cerimônias"
+      - "4 novos veto conditions"
+      - "Atualização magic-quadrant.html com scores revisados"
+    out:
+      - "ML classifier WASM (GStack nível) — exige investimento desproporcional, regex suficiente por ora"
+      - "Dashboard Health como cron — incerto se remote runner tem HTTP fetch, postergar"
+      - "Webhook triggers multi-platform (Hermes 17 plat) — exige infra que não existe"
+      - "Event-sourced crash recovery (OpenHands) — AIOS já tem 4.50 em Continuity"
+    estimated_stories: "13+"
+    estimated_waves: "3"
+
+  # ── WAVE PARTITIONING ──
+  waves:
+    - id: 0
+      name: "Passo Zero — Fix Hook"
+      goal: "Corrigir post-tool-use.js para ler stdin JSON. Desbloqueia coleta de dados para Wave 3."
+      stories_estimate: 1
+      effort: "10 min"
+      blocker: true
+    - id: 1
+      name: "Automation — Cron Routines"
+      goal: "Deploy 2 CronCreate routines (PR Triage 6am + Stale Branch Mon 9am). Score 3.75→4.25."
+      stories_estimate: 4
+      effort: "1 sessão"
+      dependencies: []
+    - id: 2
+      name: "Safety — Injection Defense"
+      goal: "Classifier regex + canary tokens + budget per-agent. Score 4.25→4.50."
+      stories_estimate: 5
+      effort: "2 sessões"
+      dependencies: []
+    - id: 3
+      name: "Harness — Session Mining (4+ semanas após fix hook)"
+      goal: "Minerar tool-usage.jsonl → learned-patterns → auto-skills. Score 4.25→4.75."
+      stories_estimate: 5
+      effort: "2 sessões"
+      dependencies:
+        - "Wave 0 (fix hook) + 4 semanas de coleta de dados"
+
+  # ── RISCOS ──
+  risks:
+    - risk: "post-tool-use.js fix pode revelar que stdin JSON não contém agent context"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Verificar formato stdin antes do fix. Budget per-agent pode ficar cego."
+    - risk: "Injection classifier com falsos positivos bloqueia operações legítimas"
+      probability: "Alta"
+      impact: "Alto"
+      mitigation: "Modo audit-only por 2 sprints antes de enforcement. Log-only primeiro."
+    - risk: "Session mining gera patterns ruidosos (falsos positivos → skills inúteis)"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Threshold 3+ ocorrências validadas. Curadoria humana nos primeiros ciclos."
+    - risk: "CronCreate remote runner não tem acesso HTTP (Dashboard Health inviável)"
+      probability: "Alta"
+      impact: "Baixo"
+      mitigation: "Dashboard Health excluída do escopo. Apenas PR Triage + Stale Branch."
+    - risk: "Canary tokens podem vazar para outputs do modelo"
+      probability: "Baixa"
+      impact: "Medio"
+      mitigation: "Tokens invisíveis (zero-width chars ou UUID em comments). Detectados por hook, não pelo modelo."
+
+  # ── DEPENDENCIAS ──
+  dependencies:
+    technical:
+      - "CronCreate (/schedule) GA no Claude Code CLI — JÁ DISPONÍVEL"
+      - "PreToolUse hooks — JÁ FUNCIONAL (4 hooks existentes)"
+      - "stdin JSON em PostToolUse — PRECISA VERIFICAR formato exato"
+      - "session-budget.js como referência para stdin parsing — JÁ EXISTS"
+    external:
+      - "Anthropic remote runner capabilities para CronCreate (HTTP fetch TBD)"
+
+  # ── COMITÊ DE AVALIAÇÃO ──
+  committee:
+    members:
+      - agent: "Scout"
+        role: "Viabilidade técnica"
+        key_finding: "Wave 2 (Harness) BLOQUEADA — hook quebrado, dados 100% lixo"
+        recommendation: "Fix hook → W1 → W3 → W2"
+      - agent: "Pedro Valério"
+        role: "Impacto em processos/workflows"
+        key_finding: "Wave 3 (Safety) impacta TODOS os 9 workflows"
+        recommendation: "Blindar antes de automatizar (1→3→2)"
+      - agent: "Kai"
+        role: "Cadência e cerimônias"
+        key_finding: "+5 artefatos, +6 checks DoD/DoR, -8 action items recorrentes"
+        recommendation: "DoD/DoR update obrigatório antes de execução"
+      - agent: "Morgan"
+        role: "Estratégia e ROI"
+        key_finding: "Wave 1 ROI máximo (1 sessão = +0.50 score)"
+        recommendation: "Executar Wave 1 HOJE, FBs completos para W2/W3"
+    consensus_sequence: "Fix hook → Wave 1 (Automation) → Wave 2 (Safety) → Wave 3 (Harness)"
+
+  # ── GATE ──
+  gate:
+    checklist:
+      - field: "Problema claro e evidenciado"
+        status: "OK"
+      - field: "Valor de negocio articulado"
+        status: "OK"
+      - field: "Escopo IN/OUT definido"
+        status: "OK"
+      - field: "Wave partitioning feito"
+        status: "OK"
+      - field: "Riscos documentados"
+        status: "OK"
+      - field: "Dependencias mapeadas"
+        status: "OK"
+    score: "6/6"
+    verdict: "GO"
+    notes: >
+      ALERTA: impact=high em 3 workflows (/sprint-exec, /evolve-exec, /bug-fix).
+      PV recomenda sequência 1→3→2 (blindar antes de aprender).
+      Scout identificou bloqueante técnico: hook quebrado impede Wave 3 imediata.
+
+  # ── CHANGE SUMMARY (De → Para) ──
+  change_summary:
+    - area: "Automation / Cron Routines"
+      before: "Zero CronCreate deployed. PR triage manual. Branches stale acumulam."
+      after: "2 routines ativas: PR Triage (6am weekdays) + Stale Branch (Mon 9am). Repo higienizado automaticamente."
+      risk: "low"
+      notes: "CronCreate GA, specs já existem em routines-usage.md"
+
+    - area: "Safety / Injection Defense"
+      before: "5 secret patterns em pretooluse-secret-scan.js. Zero injection classifier. Budget global 500K sem per-agent."
+      after: "Injection classifier regex em PreToolUse. Canary tokens em context files. Budget per-agent com cap. QA Gate check #9."
+      risk: "high"
+      notes: "Falsos positivos possíveis. Modo audit-only por 2 sprints antes de enforcement."
+
+    - area: "Harness / Session Mining"
+      before: "post-tool-use.js QUEBRADO (100% unknown). Zero learned-patterns. Zero auto-skills. Feedback loop aberto."
+      after: "Hook corrigido (stdin JSON). Mining de padrões recorrentes. Auto-geração de skills (3+ ocorrências). Closed-loop."
+      risk: "medium"
+      notes: "Depende de 4+ semanas de coleta após fix do hook."
+
+    - area: "DoD / DoR"
+      before: "DoD/DoR atuais sem checks de automation, safety ou mining."
+      after: "+6 checks: branches stale limpas, PR triado, budget per-agent alocado, zero injection alerts, canary íntegros, skill revisado."
+      risk: "low"
+      notes: "Kai validou — cerimônia fica mais densa mas mais limpa."
+
+    - area: "Cerimônias / Artefatos"
+      before: "Sem routine reports, sem security scans, sem production metrics, sem learned patterns."
+      after: "+5 artefatos obrigatórios: routine-report-daily.md, security-scan-sprint{N}.json, budget report, learned-patterns.yaml, production-metrics.json."
+      risk: "low"
+      notes: "Artefatos auto-gerados, não manuais."
+
+    - area: "Veto Conditions"
+      before: "13 vetos existentes. Zero vetos de automation, injection ou budget per-agent."
+      after: "+4 vetos: Dashboard Health FAIL bloqueia Review, canary violado = HALT, budget agent excedido = BLOCK, skill <3 ocorrências = DRAFT."
+      risk: "medium"
+      notes: "PV validou — impossibilitar caminhos errados."
+
+  # ── WORKFLOW IMPACT ──
+  workflow_impact:
+    - workflow: "/framing"
+      impact: "medium"
+      changes: "Phase 0.5 Discovery ganha injection scan obrigatório em conteúdo externo. Sem mudança em gates/phases."
+    - workflow: "/sprint-exec"
+      impact: "high"
+      changes: "PR Triage pré-daily. Budget per-agent no Planning. Injection scan em todas tool calls. Skills auto na Phase 3."
+    - workflow: "/sprint-close"
+      impact: "medium"
+      changes: "Dashboard Health valida deploy. Security scan no Review HTML. Budget report na Retro. Learned-patterns na Retro."
+    - workflow: "/kanban-exec"
+      impact: "high"
+      changes: "Repo higienizado por routines. Scan universal. Patterns reutilizados entre waves."
+    - workflow: "/kanban-close"
+      impact: "low"
+      changes: "Security report no review. Patterns no brownfield check."
+    - workflow: "/evolve-briefing"
+      impact: "medium"
+      changes: "Scan obrigatório em briefs de fonte externa."
+    - workflow: "/evolve-exec"
+      impact: "high"
+      changes: "Repo limpo. Injection scan. Patterns de evolve anterior alimentam próximo ciclo. Budget per-agent."
+    - workflow: "/evolve-close"
+      impact: "low"
+      changes: "Budget consumption report na retro."
+    - workflow: "/bug-fix"
+      impact: "medium"
+      changes: "PRs hotfix rotulados por routine. Budget YOLO limitado per-agent. Injection scan."
+
+  # ── SCORE PROJETADO ──
+  score_projection:
+    current:
+      automation: 3.75
+      safety: 4.25
+      harness: 4.25
+      avg: 4.50
+      exec: 4.65
+      vision: 4.35
+    post_wave_1:
+      automation: 4.25
+      avg: 4.55
+    post_wave_2:
+      safety: 4.50
+      avg: 4.58
+    post_wave_3:
+      harness: 4.75
+      avg: 4.63
+      vision: 4.55
+    competitive_gap:
+      vs_hermes: "0.55 → 0.68"
+      vs_gstack: "0.55 → 0.68"
+      vs_codex: "0.62 → 0.75"
+
+  # ── TIMELINE ──
+  timeline:
+    wave_0: "Imediato (10 min) — fix post-tool-use.js"
+    wave_1: "Sessão seguinte (1 sessão) — 2 cron routines"
+    wave_2: "Sprint seguinte (2 sessões) — injection defense"
+    wave_3: "4+ semanas após Wave 0 (2 sessões) — session mining"
+    total: "~7 sessões ao longo de 5-6 semanas"

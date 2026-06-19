@@ -1,0 +1,233 @@
+feature_brief: "FB-DESIGN-002"
+title: "Design Squad Maturation — Exemplos + Brand Matching + /brand Ghost Check"
+mode: "EVOLVE"
+status: "approved"
+created: "2026-04-21"
+author: "@pm (Morgan)"
+inherits_from: "FB-DESIGN-001"
+
+# ═══════════════════════════════════════════════════════════════
+# PROBLEMA
+# ═══════════════════��═══════════════════════════════════════════
+
+problem: |
+  FB-DESIGN-001 absorveu ~60% do valor do awesome-design-md (formato, taxonomia, conceito).
+  Os 40% restantes são: exemplos concretos de marcas, brand matching automático,
+  e maturação do /brand squad (ghost validation + data files).
+
+  Sem exemplos reais, DESIGN-tmpl.md é template vazio — agents não têm referência
+  concreta de como preencher. Sem ghost check no /brand, temos gap de processo
+  detectado pelo comitê (PV: "precisa ghost check").
+
+evidence:
+  - "DESIGN-tmpl.md criado mas 0 exemplos importados — agents preenchem sem referência"
+  - "/brand squad sem validate-ghost-commands.sh — gap PV detectado na avaliação"
+  - "/brand com 0 data files próprios — Knowledge L2 estagnado"
+  - "Aesthetic families definidas mas sem link automático com Identity Prism"
+  - "Scout assessment: awesome-design-md absorção 60%, gap 40%"
+
+# ══════════���════════════════════════════════════════════════════
+# VALOR
+# ═══════════════════════════════════════════════════════════════
+
+value: |
+  - Agents /design terão 5 exemplos reais para referência ao preencher DESIGN.md
+  - Brand matching sugere aesthetic family automaticamente no Framing
+  - /brand squad sobe de L2.6 para L3+ (ghost check + data files)
+  - Validação prática do template DESIGN-tmpl.md com projeto-exemplo
+
+# ═══════════════════════════════════════════════════════════════
+# ESCOPO
+# ═══════════════════════════════════════════════════════════════
+
+scope:
+  in:
+    - "Importar 5 DESIGN.md de marcas referência como exemplos"
+    - "Criar task design-bootstrap.md (CLI npx getdesign)"
+    - "Brand matching: sugestão de aesthetic family baseada em Identity Prism"
+    - "Ghost validation para /brand squad"
+    - "Data files para /brand (archetypes, brand-guidelines template)"
+    - "Connection /brand → /copy squad"
+  out:
+    - "NÃO modificar DESIGN-tmpl.md (já validado em FB-DESIGN-001)"
+    - "NÃO modificar framing-gate-v3.yaml (já atualizado)"
+    - "NÃO criar novos agents"
+    - "NÃO fix Phase 7 requires bug (escopo separado)"
+
+# ═════════════════════���═════════════════════════════════════════
+# WAVES
+# ═══════════════════════════════════════════════════════════════
+
+waves:
+  wave_1:
+    name: "Exemplos + Bootstrap"
+    stories:
+      - id: "E1.1"
+        title: "Importar 5 DESIGN.md Exemplos (Linear, Vercel, Stripe, Notion, Warp)"
+        points: 3
+        agent: "@dev"
+        description: "Copiar/adaptar 5 DESIGN.md reais do awesome-design-md para squads/design/data/examples/"
+      - id: "E1.2"
+        title: "Criar Task design-bootstrap.md"
+        points: 2
+        agent: "@dev"
+        description: "Task que roda npx getdesign add {brand} como ponto de partida para DESIGN.md"
+      - id: "E1.3"
+        title: "Ghost Validation para /brand Squad"
+        points: 3
+        agent: "@dev"
+        description: "Rodar validate-ghost-commands.sh brand, criar stubs faltantes, confirmar 0 ghosts"
+
+  wave_2:
+    name: "Brand Matching + Data Files"
+    stories:
+      - id: "E2.1"
+        title: "Brand Matching: Identity Prism → Aesthetic Family Suggestion"
+        points: 5
+        agent: "@dev"
+        description: "Criar data file que mapeia Prism facets para aesthetic families — usado no Framing Phase 4a"
+      - id: "E2.2"
+        title: "Data Files /brand: Archetypes + Brand Guidelines Template"
+        points: 3
+        agent: "@dev"
+        description: "Criar brand-archetypes.yaml (12 Pearson) + brand-guidelines-tmpl.md para /brand squad"
+      - id: "E2.3"
+        title: "Connection /brand → /copy Squad"
+        points: 2
+        agent: "@dev"
+        description: "Adicionar connection brand→copy em ambos config.yaml para handoff de brand brief"
+
+  wave_3:
+    name: "Validação"
+    stories:
+      - id: "E3.1"
+        title: "Teste E2E: Preencher DESIGN.md para projeto-exemplo usando pipeline completo"
+        points: 5
+        agent: "@qa"
+        description: "Dry-run: Identity Prism → Brand Matching → DESIGN-tmpl.md preenchido com exemplos como referência"
+      - id: "E3.2"
+        title: "Atualizar Maturity Scores /design + /brand pós FB-DESIGN-002"
+        points: 2
+        agent: "@dev"
+        description: "Recalcular scores com exemplos, ghost check /brand, data files"
+
+# ═══════════════════════════════════════════════════════════════
+# RISCOS
+# ═══════════════════════════════════════════════════════════════
+
+risks:
+  - risk: "DESIGN.md exemplos ficam desatualizados vs. repo upstream"
+    probability: "medium"
+    impact: "low"
+    mitigation: "Versionamento com data de import + nota de referência upstream"
+  - risk: "Brand matching muito simplista para casos reais"
+    probability: "medium"
+    impact: "medium"
+    mitigation: "Sugestão advisory (não obrigatória) — agent pode override"
+  - risk: "/copy squad não existe ainda"
+    probability: "high"
+    impact: "low"
+    mitigation: "E2.3 cria connection stub — ativa quando /copy for criado"
+
+# ════════════════════��══════════════════════════════════════════
+# DEPENDÊNCIAS
+# ══���═════════════���══════════════════════════════════════════════
+
+dependencies:
+  - "FB-DESIGN-001 complete (DESIGN-tmpl.md, aesthetic-families, Phase 3.5, handoff spec)"
+  - "squads/design/ e squads/brand/ existem e configurados"
+  - "scripts/validate-ghost-commands.sh funcional"
+
+# ═══════════════════════════════════════════════════════════════
+# CHANGE SUMMARY (De → Para)
+# ═══════════════════════════════════════════════════════════════
+
+change_summary:
+  - area: "Design squad exemplos"
+    before: "0 exemplos de DESIGN.md real — template vazio sem referência"
+    after: "5 DESIGN.md de marcas referência em squads/design/data/examples/"
+    risk: "low"
+    notes: "Linear, Vercel, Stripe, Notion, Warp — cobre 5 aesthetic families"
+
+  - area: "/brand ghost commands"
+    before: "/brand sem ghost validation — gap de processo (PV flagged)"
+    after: "validate-ghost-commands.sh brand = 0 ghosts"
+    risk: "low"
+    notes: "Mesmo padrão de D1.2/D1.3"
+
+  - area: "/brand data files"
+    before: "0 data files em /brand — Knowledge estagnado L2"
+    after: "brand-archetypes.yaml (12 Pearson) + brand-guidelines-tmpl.md"
+    risk: "low"
+    notes: "Sobe Knowledge de L2 para L3"
+
+  - area: "Brand matching automático"
+    before: "Escolha de aesthetic family manual pelo @ux-design-expert"
+    after: "Sugestão automática baseada em Identity Prism facets"
+    risk: "medium"
+    notes: "Advisory — não obrigatório, agent pode override"
+
+  - area: "Connection /brand → /copy"
+    before: "Sem connection — brand brief não alimenta copy squad"
+    after: "Connection stub documentada em ambos config.yaml"
+    risk: "low"
+    notes: "/copy squad pode não existir ainda — stub fica pronto"
+
+  - area: "Design bootstrap task"
+    before: "Sem task para iniciar DESIGN.md de projeto novo"
+    after: "design-bootstrap.md usa npx getdesign como ponto de partida"
+    risk: "low"
+    notes: "Depende de npm/npx disponível"
+
+# ═══════════════════════════════════════════════════════════════
+# WORKFLOW IMPACT
+# ════════════════════════════════════════════════��══════════════
+
+workflow_impact:
+  - workflow: "/framing"
+    impact: "low"
+    changes: "Phase 4a terá brand matching como sugestão advisory — sem mudança estrutural"
+  - workflow: "/sprint-exec"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/sprint-close"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/kanban-exec"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/kanban-close"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/evolve-briefing"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/evolve-exec"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/evolve-close"
+    impact: "none"
+    changes: "nenhum"
+
+# ═══════════════════════════════════════════════════════════════
+# GATE (PO Validation)
+# ═══════════════════════════════════════════════════════════════
+
+gate:
+  checklist:
+    problema_claro: true
+    valor_definido: true
+    escopo_in_out: true
+    waves_particionadas: true
+    riscos_documentados: true
+    dependencias_mapeadas: true
+  score: "6/6"
+  verdict: "GO"
+  notes: "APROVADO pelo comitê 4/4 — Scout+PV+Kai+Morgan"
+
+committee_approval:
+  scout: "GO — absorve 40% restante do awesome-design-md"
+  pedro_valerio: "GO — ghost check /brand finalmente resolvido"
+  kai: "GO — 3 waves leves, sem impacto em workflows"
+  morgan: "GO — ROI alto, 8 stories, 25 pts"
+  date: "2026-04-21"

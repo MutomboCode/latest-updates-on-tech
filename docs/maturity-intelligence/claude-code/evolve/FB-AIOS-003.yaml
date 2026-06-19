@@ -1,0 +1,167 @@
+feature_brief:
+  id: "FB-AIOS-003"
+  project: "claude-code-aios"
+  created_at: "2026-04-20"
+  created_by: "@pm"
+  approved_by: "Rodrigo Conceicao (@po)"
+  approved_at: "2026-04-20"
+  status: "approved"
+
+  # ── CONTEXTO HERDADO ──
+  inherits_from:
+    previous_evolve_1: "docs/maturity-intelligence/claude-code/evolve/checkpoint-FB-AIOS-001.yaml"
+    previous_evolve_2: "docs/maturity-intelligence/claude-code/evolve/checkpoint-FB-AIOS-002.yaml"
+    gap_analysis: "*gap --vs aiox (sessao 2026-04-20)"
+    assessment: "*assess AIOS N4.45 vs AIOX N4.55"
+
+  # ── ORIGEM ──
+  origin:
+    source: "Scout *gap --vs aiox — 6 gaps identificados, 3 priorizados pelo Committee"
+    committee_verdict: "Morgan priorizou GAP-2 + GAP-5 + GAP-6 = 12pts, meta N4.7"
+    pv_priority: "GAP-2 (Auto-Routing) — master como gargalo = ponto unico de falha"
+    kai_priority: "GAP-5 (Auto-Eval) — sem cadencia de avaliacao, qualidade degrada silenciosamente"
+    scout_priority: "GAP-6 (Hook Coverage) — fechar 26.9%→50% leva Hooks de N4→N5"
+
+  # ── PROBLEMA ──
+  problem:
+    statement: |
+      AIOS esta a 0.10 do AIOX (N4.45 vs N4.55) com 3 gaps concentrados:
+      1. @aios-master como gargalo — toda request passa por ele mesmo quando specialist existe
+      2. Sem auto-eval em cadencia — degradacao de qualidade nao e detectada entre sprints
+      3. Hook coverage 26.9% — 19/26 events nao monitorados = blind spots
+    impact: |
+      - Orchestration: master desperdiça context window roteando requests triviais
+      - Harness: sem feedback loop automatico, regressoes passam despercebidas
+      - Hooks: PostCompact ausente = context degradation pos-compactacao nao tratado
+    evidence:
+      - "Scout *gap --vs aiox: 6 gaps reais identificados"
+      - "AIOX hook coverage ~58% vs AIOS 26.9%"
+      - "AIOX auto-routing elimina master como gargalo"
+      - "AIOX auto-eval roda Planner→Generator→Evaluator em cadencia"
+      - "PV: agent sem auto-routing = toda request num funil"
+      - "Kai: sem cadencia de avaliacao = debt silencioso"
+
+  # ── VALOR ──
+  value:
+    business: |
+      Fechar gap AIOX leva AIOS de N4.45 para N4.7 — par pratico com AIOX
+      e superior em QA (N5) + Workflows (N5) + MCP (N4.5).
+      Auto-routing reduz context waste. Auto-eval previne regressao.
+    user: |
+      Rodrigo ganha: requests roteadas automaticamente sem intermediario,
+      health check semanal do framework, e mais 3-5 hooks cobrindo blind spots.
+    priority: "P2-Media"
+
+  # ── ESCOPO ──
+  scope:
+    in:
+      - "Auto-routing no @aios-master (customization + whenToUse refinado)"
+      - "Auto-eval routine: hooks-benchmark + agentlint + qa health em cadencia"
+      - "3-5 hooks novos: PostCompact, UserPromptSubmit, Notification"
+      - "Atualizar veto conditions nos agents @analyst e @aios-master"
+    out:
+      - "Handler type prompt (FB-AIOS-004)"
+      - "PRP/examples directory (FB-AIOS-004)"
+      - "RAG/LightRAG implementation (FB-AIOS-004)"
+      - "Novos MCP servers"
+      - "Mudancas em workflow-execution.md (ja completo)"
+    estimated_stories: "5"
+    estimated_waves: 2
+
+  # ── WAVE PARTITIONING ──
+  waves:
+    - id: 1
+      name: "Governance + Coverage — Agent Hardening & Hooks Expansion"
+      goal: "Auto-routing no @aios-master + veto conditions + PostCompact + UserPromptSubmit + Notification hooks"
+      stories_estimate: 4
+      deps: []
+      blocking: false
+      notes: "ADAPT agents + 3 novos hooks em paralelo. Sem dependencia entre si."
+
+    - id: 2
+      name: "Harness — Auto-Eval Routine"
+      goal: "Routine semanal que roda benchmark + agentlint summary + qa health check"
+      stories_estimate: 1
+      deps: ["Wave 1"]
+      blocking: false
+      notes: "Usa CronCreate ou script manual. Output: .claude/auto-eval-report.md"
+
+  # ── RISCOS ──
+  risks:
+    - risk: "Auto-routing mal configurado ignora master quando deveria escalar"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Fallback: se nenhum specialist match, master executa (default atual)"
+    - risk: "PostCompact hook falha e corrompe estado pos-compactacao"
+      probability: "Baixa"
+      impact: "Medio"
+      mitigation: "Kill switch + graceful degradation (exit 0 on error)"
+    - risk: "Auto-eval routine gera falsos alarmes"
+      probability: "Media"
+      impact: "Baixo"
+      mitigation: "Threshold conservador: so alarma se metrica degradou >20%"
+    - risk: "UserPromptSubmit hook bloqueia prompts legitimos"
+      probability: "Baixa"
+      impact: "Alto"
+      mitigation: "LOG-ONLY mode primeiro (mesmo pattern FB-AIOS-002)"
+
+  # ── DEPENDENCIAS ──
+  dependencies:
+    technical:
+      - "FB-AIOS-002 completo (hook-template-pattern.md, kill switch, benchmark baseline)"
+      - ".claude/settings.json hooks infrastructure (ja tem 7 events)"
+      - "agent-authority.md Delegation Matrix (fonte de regras para auto-routing)"
+      - "CronCreate tool (para auto-eval routine scheduling)"
+    external:
+      - "Nenhuma"
+
+  # ── VETO CONDITIONS (Committee) ──
+  veto_conditions:
+    - trigger: "Auto-routing que ignora specialist existente sem justificativa"
+      action: "BLOCK — routing table deve cobrir todos os 14 agents"
+      source: "PV"
+    - trigger: "Hook novo deployed sem dry-run (LOG-ONLY) primeiro"
+      action: "BLOCK — pattern FB-AIOS-002 obrigatorio"
+      source: "Scout"
+    - trigger: "Auto-eval sem threshold definido (o que e 'degradacao'?)"
+      action: "BLOCK — definir baseline + threshold antes de alarmar"
+      source: "Kai"
+    - trigger: "Agent modification sem backup (git stash ou branch)"
+      action: "BLOCK — agents sao infra critica"
+      source: "PV"
+    - trigger: "Routine scheduling sem kill switch"
+      action: "BLOCK — toda automacao recorrente precisa de escape manual"
+      source: "PV"
+
+  # ── ESTIMATIVAS ──
+  estimates:
+    stories: 5
+    points: "~12 (2+2+3+3+2)"
+    hours: "~8h YOLO"
+    format: "Kanban-Lite (3 waves)"
+    target_maturity: "N4.7 (de N4.45)"
+
+  # ── GATE ──
+  gate:
+    checklist:
+      - field: "Problema claro e evidenciado"
+        status: "OK"
+        notes: "3 gaps priorizados por Committee com evidence de *gap --vs aiox"
+      - field: "Valor de negocio articulado"
+        status: "OK"
+        notes: "N4.45→N4.7, par com AIOX, elimina gargalo master"
+      - field: "Escopo IN/OUT definido"
+        status: "OK"
+        notes: "5 stories IN, 4 items deferred para FB-AIOS-004"
+      - field: "Wave partitioning feito"
+        status: "OK"
+        notes: "3 waves: governance + hooks + harness"
+      - field: "Riscos documentados"
+        status: "OK"
+        notes: "4 riscos com mitigacao + 5 veto conditions"
+      - field: "Dependencias mapeadas"
+        status: "OK"
+        notes: "FB-AIOS-002 como prerequisito (ja DONE)"
+    score: "6/6"
+    verdict: "GO"
+    notes: "Aprovado por @po — consolidado em 2 waves (W1+W2 merged)"

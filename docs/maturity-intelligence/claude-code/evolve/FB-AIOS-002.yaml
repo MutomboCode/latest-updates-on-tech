@@ -1,0 +1,224 @@
+feature_brief:
+  id: "FB-AIOS-002"
+  project: "claude-code-aios"
+  created_at: "2026-04-20"
+  created_by: "@pm"
+  approved_by: "Rodrigo Conceicao (@po)"
+  approved_at: "2026-04-20"
+  status: "approved"
+
+  # ── CONTEXTO HERDADO ──
+  inherits_from:
+    previous_evolve: "docs/maturity-intelligence/claude-code/evolve/checkpoint-FB-AIOS-001.yaml"
+    assessment: "docs/maturity-intelligence/claude-code/assessments/aios-assessment-ladder-v2-15042026.md"
+    roadmap: "docs/maturity-intelligence/claude-code/assessments/aios-roadmap-ladder-v2-15042026.md"
+    gap_analysis: "docs/maturity-intelligence/claude-code/assessments/aios-gap-analysis-ladder-v2-15042026.md"
+
+  # ── ORIGEM ──
+  origin:
+    explore_report: "Scout *explore — 26 hooks lifecycle + AgentLint analysis"
+    triple_audit: "Scout (N4.83) + Pedro Valerio (N4.53) + Kai (cerimonia)"
+    verdict: "GO COM CONDICOES — 3/3 aprovaram PreToolUse como prioridade #1"
+    key_finding: "AIOS usa 3/26 hooks (11.5%) — agent-authority.md e texto sem enforcement"
+
+  # ── PROBLEMA ──
+  problem:
+    statement: |
+      Agent-authority.md define regras de delegacao (quem pode git push, quem cria stories,
+      quem faz deploy) mas NAO existe mecanismo de enforcement. Qualquer agent pode violar
+      qualquer regra sem bloqueio. Orquestracao Master-Clone nao tem telemetria — fire and forget.
+    impact: |
+      - Seguranca: @dev pode executar git push (deveria ser exclusivo @devops)
+      - Governanca: violacoes de boundary nao sao detectadas nem logadas
+      - Observabilidade: subagents spawnam sem registro de inicio/fim/custo
+      - Continuidade: sessoes terminam sem summary, contexto perdido
+    evidence:
+      - "Scout assessment T4 Hooks: N3→N4 gap (enforcement ausente)"
+      - "PV audit: agent-authority sem PreToolUse = texto sem lei"
+      - "Explore Report: 3/26 hooks usados (11.5% cobertura)"
+      - "FB-AIOS-001 completou 21 stories mas nenhuma de hooks enforcement"
+      - "Kai: artefatos de hooks 1/7 (14%), processo zero"
+
+  # ── VALOR ──
+  value:
+    business: |
+      Hooks de enforcement transformam regras documentadas em bloqueios fisicos.
+      Reduz risco de violacao acidental, habilita auditoria automatica,
+      e fecha gap critico identificado por 3 avaliadores independentes.
+    user: |
+      Rodrigo ganha visibilidade de quem fez o que (telemetria subagent),
+      seguranca de que boundaries nao sao violados (PreToolUse guard),
+      e continuidade entre sessoes (Stop summary).
+    priority: "P1-Alta"
+
+  # ── ESCOPO ──
+  scope:
+    in:
+      - "PreToolUse hook: enforce agent-authority.md rules (handler type: prompt)"
+      - "SubagentStart/Stop hooks: telemetria de orquestracao"
+      - "Stop hook: session summary automatico"
+      - "AgentLint integration: WARNING mode (1 ciclo antes de BLOCK)"
+      - "Hook template padrao (input/output/timeout/fallback/smoke)"
+      - "Kill switch + rollback procedure"
+      - "Dry-run mode obrigatorio (LOG-ONLY antes de BLOCK)"
+      - "Benchmark latencia ANTES/DEPOIS"
+    out:
+      - "UserPromptSubmit (P3 defer — 2/3 concordaram)"
+      - "PostCompact auto-reload (defer — /clear resolve)"
+      - "Handler type HTTP (webhook — sem use case AIOS atual)"
+      - "Novos MCPs ou plugins"
+      - "Mudancas em agent-authority.md (fonte de regras, nao alvo)"
+    estimated_stories: "5"
+    estimated_waves: 4
+
+  # ── WAVE PARTITIONING ──
+  waves:
+    - id: 1
+      name: "Foundation — PreToolUse Guard"
+      goal: "Hook que enforce agent-authority.md. Handler type prompt. Dry-run LOG-ONLY."
+      stories_estimate: 1
+      deps: []
+      blocking: true
+      notes: "CRITICO — tudo depende disso. Kill switch obrigatorio."
+
+    - id: 2
+      name: "Observability — Subagent Telemetry + Session Summary"
+      goal: "SubagentStart/Stop telemetria + Stop summary automatico"
+      stories_estimate: 2
+      deps: ["Wave 1"]
+      blocking: false
+      notes: "Paralelo entre S3 e S5. Fecha gap Master-Clone cego."
+
+    - id: 3
+      name: "Governance — AgentLint WARNING"
+      goal: "AgentLint 63 rules em WARNING mode. Report por sessao. Sem BLOCK."
+      stories_estimate: 1
+      deps: ["Wave 1"]
+      blocking: false
+      notes: "1 ciclo completo em WARNING antes de promover qualquer rule para ERROR."
+
+    - id: 4
+      name: "Hardening — Promote to BLOCK + Benchmark"
+      goal: "Promover PreToolUse de LOG-ONLY para BLOCK. Benchmark latencia. AgentLint subset→ERROR."
+      stories_estimate: 1
+      deps: ["Wave 1", "Wave 2", "Wave 3"]
+      blocking: false
+      notes: "So executa apos 1 ciclo completo de dry-run validado."
+
+  # ── PRE-REQUISITOS (Condicoes do veredicto conjunto) ──
+  prerequisites:
+    - id: "PRE-1"
+      description: "Hook template padrao criado (input/output/timeout/fallback/smoke)"
+      status: "pending"
+      owner: "@dev"
+    - id: "PRE-2"
+      description: "Skill Brief handler-type-prompt para @dev (novo handler, precisa capacitacao)"
+      status: "pending"
+      owner: "@agile-coach"
+    - id: "PRE-3"
+      description: "Kill switch procedure documentado (desabilitar hook em <30s)"
+      status: "pending"
+      owner: "@devops"
+    - id: "PRE-4"
+      description: "Rollback procedure documentado (reverter hook deployment)"
+      status: "pending"
+      owner: "@devops"
+    - id: "PRE-5"
+      description: "Benchmark baseline capturado (latencia atual sem novos hooks)"
+      status: "pending"
+      owner: "@qa"
+
+  # ── RISCOS ──
+  risks:
+    - risk: "PreToolUse mal configurado bloqueia TODOS os tool calls"
+      probability: "Media"
+      impact: "Alto"
+      mitigation: "Kill switch <30s + dry-run obrigatorio + rollback procedure"
+    - risk: "Handler prompt adiciona latencia >500ms por tool call"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Benchmark ANTES/DEPOIS. VETO se >500ms/call"
+    - risk: "AgentLint false positives bloqueiam workflow legitimo"
+      probability: "Alta"
+      impact: "Medio"
+      mitigation: "1 ciclo completo em WARNING antes de ERROR. Whitelist para false positives"
+    - risk: "SubagentStart/Stop telemetria expoe dados sensiveis"
+      probability: "Baixa"
+      impact: "Alto"
+      mitigation: "Sanitizar output — sem tokens, senhas, API keys no log"
+    - risk: "Complexidade de manter hooks cresce com numero de regras"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Hook template padrao + registry de hooks ativos em settings.json"
+
+  # ── DEPENDENCIAS ──
+  dependencies:
+    technical:
+      - "Claude Code hooks API (GA — 26 events documentados)"
+      - "Handler type prompt (GA — single-turn LLM gate)"
+      - ".claude/settings.json hooks section (ja existe com 3 hooks)"
+      - "agent-authority.md como fonte de regras (nao modifica, so le)"
+    external:
+      - "AgentLint pip package (open source — verificar versao estavel)"
+
+  # ── VETO CONDITIONS (PV) ──
+  veto_conditions:
+    - trigger: "Hook deployed sem testes contra TODOS os cenarios de agent-authority.md"
+      action: "BLOCK — nao pode ir pra BLOCK mode"
+    - trigger: "Handler que bloqueia tool calls legitimos sem escape manual"
+      action: "BLOCK — kill switch obrigatorio"
+    - trigger: "Telemetria que adiciona >500ms latencia por spawn"
+      action: "BLOCK — otimizar ou remover"
+    - trigger: "AgentLint rules ativadas em ERROR sem 1 ciclo em WARNING"
+      action: "BLOCK — WARNING primeiro, sempre"
+    - trigger: "Summary que expoe dados sensiveis (tokens, senhas) no log"
+      action: "BLOCK — sanitizar antes de logar"
+    - trigger: "Benchmark nao executado antes de promover dry-run→BLOCK"
+      action: "BLOCK — Wave 4 so com benchmark"
+    - trigger: "Latencia total >500ms por tool call apos hooks"
+      action: "VETO — reverter para pre-hooks"
+
+  # ── ESTIMATIVAS ──
+  estimates:
+    stories: 5
+    points: "~18 (3+3+3+5+3)"
+    hours: "~15h YOLO"
+    format: "Kanban-Lite (4 waves)"
+    source: "Veredicto conjunto Scout (8h) + PV (12h) + Kai (15h) — adotado mais conservador"
+
+  # ── GATE ──
+  gate:
+    checklist:
+      - field: "Problema claro e evidenciado"
+        status: "OK"
+        notes: "3 avaliadores independentes confirmaram: agent-authority sem enforcement"
+      - field: "Valor de negocio articulado"
+        status: "OK"
+        notes: "Seguranca + governanca + observabilidade + continuidade"
+      - field: "Escopo IN/OUT definido"
+        status: "OK"
+        notes: "5 stories IN, 4 items OUT com justificativa"
+      - field: "Wave partitioning feito"
+        status: "OK"
+        notes: "4 waves com deps, blocking flag, e notas"
+      - field: "Riscos documentados"
+        status: "OK"
+        notes: "5 riscos com mitigacao + 7 veto conditions PV"
+      - field: "Dependencias mapeadas"
+        status: "OK"
+        notes: "4 tecnicas + 1 externa"
+    score: "6/6"
+    verdict: "GO"
+    notes: "Aprovado por Rodrigo Conceicao (@po) em 2026-04-20"
+
+# ──────────────────────────────────────────────────────────────────────
+# TRACEABILITY:
+#   - Scout Explore Report: 26 hooks, 4 handler types, top 5 absorption
+#   - Scout Assessment: N4.83 (existence of files)
+#   - PV Audit: N4.53 (execution of processes) — delta = enforcement gap
+#   - Kai Audit: 7/7 artefatos ausentes, cadencia zero
+#   - Combined Score: 6.3/10 — "Explore solido, processo precario"
+#   - Verdict: GO COM CONDICOES (7 pre-requisitos + 7 veto conditions)
+#   - FB-AIOS-001: predecessor, 21 stories DONE, fechou gaps doc/process
+#   - FB-AIOS-002: fecha gap enforcement/observability/automation
+# ──────────────────────────────────────────────────────────────────────

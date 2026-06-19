@@ -1,0 +1,206 @@
+id: FB-AIOS-007
+title: "Harness Enforcement — Hooks Replace Agent Instructions"
+project: claude-code-scout
+mode: EVOLVE
+status: draft
+created: "2026-04-20"
+author: "@pm (Morgan)"
+inherits:
+  framing: "N/A (EVOLVE mode — meta-framework, no FRAMING_APPROVED)"
+  stack: "Node.js scripts, Claude Code hooks, YAML templates"
+  squad: "maturity-assessment"
+
+# ─── PROBLEMA ───────────────────────────────────────────────────────────────
+
+problem: |
+  Agents carregam 6.103 linhas de instruções com 45 keywords de enforcement
+  (CRITICAL/VETO/MUST/NEVER/ALWAYS) que são SUGESTÕES — o agent pode ignorar.
+  VETOs em workflow-execution.md são texto, não bloqueio programático.
+  Templates são documentação copy-paste, não rendering automático.
+  CodeRabbit self-heal está DUPLICADO em dev.md (42 linhas) + qa.md (31 linhas).
+
+  Resultado: processo complexo, enforcement frágil, agents obesos.
+
+value: |
+  Mover enforcement de "agent lê regra" para "harness bloqueia".
+  Agents perdem ~40% de instruções inline → ficam menores, mais rápidos.
+  Hooks coverage sobe de 46% (13/28) para 64%+ (18/28).
+  Score maturity: N4.36 → N4.6+ (closer to N5).
+
+  Princípio Pedro Valério: "Impossibilitar > alertar > documentar."
+
+# ─── ESCOPO ─────────────────────────────────────────────────────────────────
+
+scope:
+  in:
+    - "Hook: Story Section Guard (PostEdit) — impede edição de seções não autorizadas"
+    - "Hook: CodeRabbit Self-Heal unificado (PostToolUseFailure) — single source of truth"
+    - "Hook: DoR Gate programático (UserPromptSubmit) — VETO que funciona"
+    - "Script: Template Renderer — story-template vira rendering automático"
+    - "Agent Diet — remover instruções migradas para hooks dos agent files"
+
+  out:
+    - "Novos workflows (manter os 9 existentes)"
+    - "Novos agents (manter os 14 existentes)"
+    - "Mudar AIOX/.aios-core (foco é .claude/ harness)"
+    - "Hooks para eventos não-críticos (PreGlobMatch, PostFileSearch, etc.)"
+
+# ─── WAVES ──────────────────────────────────────────────────────────────────
+
+waves:
+  - id: 1
+    name: "Hook Enforcement"
+    stories:
+      - "EVL7-1: Story Section Guard — PostEdit hook"
+      - "EVL7-2: CodeRabbit Self-Heal Unificado — PostToolUseFailure"
+      - "EVL7-3: DoR Gate Programático — UserPromptSubmit"
+    rationale: "Hooks primeiro — enforcement imediato sem depender de templates"
+
+  - id: 2
+    name: "Template Automation + Agent Diet"
+    stories:
+      - "EVL7-4: Template Renderer — story-template programático"
+      - "EVL7-5: Agent Diet — cortar instruções migradas para hooks"
+    rationale: "Templates dependem de hooks estarem prontos; diet depende de saber o que migrou"
+
+# ─── RISCOS ─────────────────────────────────────────────────────────────────
+
+risks:
+  - id: R1
+    description: "Hook PostEdit pode bloquear edições legítimas se matcher muito broad"
+    mitigation: "Matcher específico para *.story.md + LOG mode primeiro, BLOCK depois"
+    severity: medium
+
+  - id: R2
+    description: "Agent Diet pode remover instruções que hooks não cobrem"
+    mitigation: "Checklist: só remove se existe hook correspondente. Review pós-diet."
+    severity: medium
+
+  - id: R3
+    description: "DoR Gate hook pode travar workflow se lógica de validação tiver bug"
+    mitigation: "Exit 0 always (graceful degradation). Kill switch HOOK_DISABLED."
+    severity: low
+
+# ─── DEPENDÊNCIAS ───────────────────────────────────────────────────────────
+
+dependencies:
+  - "FB-AIOS-006 (Done) — recovery-system.js e pattern-extractor são base"
+  - "Hooks infrastructure (FB-AIOS-005 Done) — settings.json já tem 13 hooks"
+
+# ─── MÉTRICAS DE SUCESSO ────────────────────────────────────────────────────
+
+success_metrics:
+  - metric: "Keywords enforcement em agents"
+    before: 45
+    target: "<10"
+  - metric: "Hooks coverage"
+    before: "13/28 (46%)"
+    target: "18/28 (64%)"
+  - metric: "Linhas totais em agent files"
+    before: 6103
+    target: "<4000"
+  - metric: "Maturity score"
+    before: "4.36"
+    target: "4.6+"
+
+# ─── CHANGE SUMMARY (DE → PARA) ────────────────────────────────────────────
+
+change_summary:
+  - area: "Story section authorization"
+    before: "Texto em dev.md (linhas 224-226) + qa.md (linhas 92-94): 'ONLY update section X'. Agent pode ignorar."
+    after: "PostEdit hook valida seções tocadas. Harness bloqueia edição não autorizada antes do agent ver."
+    risk: "medium"
+    notes: "Matcher: *.story.md. LOG mode na Wave 1, BLOCK na Wave 2."
+
+  - area: "CodeRabbit self-heal"
+    before: "Duplicado em dev.md (42 linhas pseudo-code) + qa.md (31 linhas). Cada agent implementa diferente."
+    after: "Script único coderabbit-self-heal.js. PostToolUseFailure hook unificado. Config externa (max iterations, severity)."
+    risk: "low"
+    notes: "Remove 73 linhas duplicadas."
+
+  - area: "DoR Gate enforcement"
+    before: "14 VETOs escritos como texto em workflow-execution.md. Agent precisa lembrar de checar."
+    after: "UserPromptSubmit hook detecta comandos de planning/exec e valida pre-reqs programaticamente."
+    risk: "medium"
+    notes: "Graceful degradation: se hook falha, exit 0 e warning."
+
+  - area: "Story template usage"
+    before: "story-template.md é documento copy-paste. @sm copia manualmente. Variação entre stories."
+    after: "render-template.js gera story formatada: node scripts/render-template.js story {params}. Zero variação."
+    risk: "low"
+    notes: "Template loader reutilizável para outros templates."
+
+  - area: "Agent file size"
+    before: "14 agents × ~436 linhas média = 6.103 linhas. 45 keywords enforcement inline."
+    after: "Agents com ~250 linhas (persona + scope + commands + handoff). Enforcement via hooks."
+    risk: "high"
+    notes: "Checklist obrigatório: só remove instrução se hook correspondente existe e está testado."
+
+# ─── WORKFLOW IMPACT ────────────────────────────────────────────────────────
+
+workflow_impact:
+  - workflow: "/framing"
+    impact: "none"
+    changes: "Nenhum — Framing Gate não usa hooks de enforcement por story"
+
+  - workflow: "/sprint-exec"
+    impact: "medium"
+    changes: "DoR Gate hook valida pre-reqs antes de iniciar. CodeRabbit self-heal unificado no SDC Phase 3."
+
+  - workflow: "/sprint-close"
+    impact: "low"
+    changes: "Story section guard impede edição acidental de stories Done durante close."
+
+  - workflow: "/kanban-exec"
+    impact: "medium"
+    changes: "Mesmos hooks se aplicam — DoR Gate + CodeRabbit + story guard."
+
+  - workflow: "/kanban-close"
+    impact: "low"
+    changes: "Story section guard protege stories durante close."
+
+  - workflow: "/evolve-briefing"
+    impact: "none"
+    changes: "Nenhum — briefing não é afetado por hooks de story."
+
+  - workflow: "/evolve-exec"
+    impact: "medium"
+    changes: "DoR Gate hook valida stories Ready antes de execução. Template renderer garante formato."
+
+  - workflow: "/evolve-close"
+    impact: "low"
+    changes: "Story section guard ativo durante close."
+
+# ─── GATE NOTES ─────────────────────────────────────────────────────────────
+
+gate_notes: |
+  ALERTA PO: workflow_impact=medium em 3 workflows (sprint-exec, kanban-exec, evolve-exec).
+  Mitigação: todos os hooks usam graceful degradation (exit 0 se erro).
+  Kill switch global: AIOS_HOOKS_KILL=1.
+  Agent Diet é high risk — requer review pós-implementação com checklist de cobertura.
+
+# ─── VALIDAÇÃO PO ───────────────────────────────────────────────────────────
+
+po_validation:
+  checklist:
+    - item: "Problema evidenciado com dados"
+      status: "GO"
+      notes: "6.103 linhas, 45 keywords, 46% coverage — dados concretos"
+    - item: "Valor de negócio claro"
+      status: "GO"
+      notes: "Simplificar processo + subir maturity + enforcement real"
+    - item: "Escopo IN/OUT definido"
+      status: "GO"
+      notes: "5 stories, 2 waves, escopo fechado"
+    - item: "Riscos documentados com mitigação"
+      status: "GO"
+      notes: "3 riscos com mitigação: LOG mode, checklist, graceful degradation"
+    - item: "Dependencies satisfeitas"
+      status: "GO"
+      notes: "FB-005 e FB-006 Done"
+    - item: "Waves partitioned"
+      status: "GO"
+      notes: "Wave 1: hooks enforcement, Wave 2: templates + diet"
+  score: "6/6"
+  verdict: "GO"
+  status: "approved"

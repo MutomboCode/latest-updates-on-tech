@@ -1,0 +1,231 @@
+id: FB-AIOS-008
+title: "Structural Score Uplift — Absorb AIOX Gaps + Eval Hypothesis"
+project: claude-code-scout
+mode: EVOLVE
+status: draft
+created: "2026-04-20"
+author: "@pm (Morgan)"
+committee_consensus:
+  participants: ["Scout (tech)", "Pedro Valerio (processo)", "Kai (cadencia)", "Morgan (estrategia)", "Atlas (analyst)"]
+  date: "2026-04-20"
+  decisions:
+    - item: "Recovery +2 strategies (SKIP_PHASE, TRIGGER_WORKFLOW)"
+      votes: "4/5 GO"
+      caveat: "Atlas sugere aguardar dados de uso real. Implementar mas monitorar."
+    - item: "Search filters no rag-lite (type, category, date-range)"
+      votes: "5/5 GO"
+    - item: "Pattern ML pipeline completo"
+      votes: "1/5 — NO-GO (over-engineering para 11 patterns)"
+    - item: "Eval hypothesis cycle (brownfield hypothesis → verdict)"
+      votes: "5/5 GO"
+    - item: "Predictive stuck-detection (antes dos 5min)"
+      votes: "4/5 GO"
+
+inherits:
+  stack: "Node.js scripts, Claude Code hooks, YAML"
+  squad: "maturity-assessment"
+
+# ─── PROBLEMA ───────────────────────────────────────────────────────────────
+
+problem: |
+  Score estrutural AIOX (N4.5) supera AIOS (N4.0) em 3 areas:
+  1. Recovery: AIOX tem 5 strategies vs AIOS 3 (falta SKIP_PHASE, TRIGGER_WORKFLOW)
+  2. Search: AIOX tem multi-modal (keyword+semantic+filters) vs AIOS single-mode
+  3. Evaluation: AIOS não tem hypothesis cycle (propor → testar → verdict → aprender)
+
+  Temas abaixo de N5: T4 (4.5), T7 (4.75), T8 (4.0), T11 (4.0) = gap acumulado.
+  Predictive stuck-detection (T8) impacta velocity — detectar ANTES de travar.
+
+value: |
+  Fechar gap estrutural vs AIOX mantendo superioridade operacional.
+  Subir T8 (4.0→4.5), T11 (4.0→4.5), T4 (4.5→4.75).
+  Score médio: 4.48 → 4.65+ (próximo de N5 geral).
+
+  Princípio: REUSE > ADAPT > CREATE — absorver do AIOX, não reinventar.
+
+# ─── ESCOPO ─────────────────────────────────────────────────────────────────
+
+scope:
+  in:
+    - "Recovery expansion: +SKIP_PHASE +TRIGGER_WORKFLOW em recovery-system.js"
+    - "Search filters: type/category/date-range em rag-lite.js"
+    - "Predictive stuck: detectar patterns de travamento ANTES do timeout 5min"
+    - "Eval hypothesis: cycle brownfield-hypothesis → test → verdict → learn"
+    - "Hook: PostBash para test automation (coverage T4)"
+
+  out:
+    - "Pattern ML pipeline (over-engineering — rejeitado pelo comite)"
+    - "Multi-IDE support (foco é Claude Code only)"
+    - "Novos agents ou workflows"
+    - "Modificar AIOX/.aios-core diretamente"
+
+# ─── WAVES ──────────────────────────────────────────────────────────────────
+
+waves:
+  - id: 1
+    name: "Search + Recovery Expansion"
+    stories:
+      - "EVL8-1: Search Filters — rag-lite multi-modal"
+      - "EVL8-2: Recovery +2 Strategies (SKIP_PHASE + TRIGGER_WORKFLOW)"
+      - "EVL8-3: PostBash Hook — test automation gate"
+    rationale: "Search e recovery são ADAPT do AIOX — rápido de absorver"
+
+  - id: 2
+    name: "Predictive + Eval Hypothesis"
+    stories:
+      - "EVL8-4: Predictive Stuck-Detection — padrões de travamento"
+      - "EVL8-5: Eval Hypothesis Cycle — propose → test → verdict → learn"
+    rationale: "Estes são CREATE — precisam de design mais cuidadoso"
+
+# ─── RISCOS ─────────────────────────────────────────────────────────────────
+
+risks:
+  - id: R1
+    description: "Recovery SKIP_PHASE pode ignorar AC importante"
+    mitigation: "SKIP só para ACs não-críticos. AC marcado [SKIPPED] com justificativa. PO revisa."
+    severity: medium
+
+  - id: R2
+    description: "Predictive stuck pode gerar false positives"
+    mitigation: "Threshold conservador. Só WARN, nunca auto-act. Humano decide."
+    severity: medium
+
+  - id: R3
+    description: "Eval hypothesis pode criar overhead sem valor"
+    mitigation: "1 hypothesis por sprint máximo. Auto-archive após 2 sprints sem teste."
+    severity: low
+
+# ─── DEPENDÊNCIAS ───────────────────────────────────────────────────────────
+
+dependencies:
+  - "FB-AIOS-007 (Done) — hooks infrastructure, template renderer, agent diet"
+  - "FB-AIOS-006 (Done) — recovery-system.js, pattern-extractor, rag-lite v2"
+  - "scripts/recovery-system.js existe e funcional"
+  - "scripts/rag-lite.js existe com TF-IDF + fuzzy"
+
+# ─── MÉTRICAS DE SUCESSO ────────────────────────────────────────────────────
+
+success_metrics:
+  - metric: "Score estrutural AIOS"
+    before: "N4.0"
+    target: "N4.5 (empate com AIOX)"
+  - metric: "T8 Session Continuity"
+    before: "4.0"
+    target: "4.5"
+  - metric: "T11 Evaluation Systems"
+    before: "4.0"
+    target: "4.5"
+  - metric: "T4 Hooks coverage"
+    before: "16/28 (57%)"
+    target: "17/28 (61%)"
+  - metric: "Recovery strategies"
+    before: "3"
+    target: "5 (empate com AIOX)"
+  - metric: "Search modes"
+    before: "1 (TF-IDF)"
+    target: "3 (TF-IDF + filters + category)"
+  - metric: "Maturity média"
+    before: "4.48"
+    target: "4.65+"
+
+# ─── CHANGE SUMMARY (DE → PARA) ────────────────────────────────────────────
+
+change_summary:
+  - area: "Recovery system"
+    before: "3 strategies: simplify_scope, alternative_pattern, decompose_task"
+    after: "5 strategies: +SKIP_PHASE (pula AC não-crítico com justificativa) +TRIGGER_WORKFLOW (escala para workflow específico)"
+    risk: "medium"
+    notes: "SKIP marca [SKIPPED] no story file. PO deve revisar."
+
+  - area: "rag-lite search"
+    before: "Single mode: TF-IDF + fuzzy matching. Sem filtros."
+    after: "Multi-modal: TF-IDF + filters (--type=rules|patterns|agents, --category=hooks|gates, --since=7d)"
+    risk: "low"
+    notes: "Backwards compatible. Sem filtro = comportamento atual."
+
+  - area: "Stuck detection"
+    before: "Reativo: detecta APÓS 5min sem output (timeout fixo)"
+    after: "Predictivo: analisa git log frequency + tool-usage patterns. WARN antes do timeout."
+    risk: "medium"
+    notes: "Só WARN — nunca auto-act. Humano decide se intervém."
+
+  - area: "Evaluation system"
+    before: "auto-eval.js roda checks estáticos (hooks, PRP, agentlint). Sem hypothesis."
+    after: "Hypothesis cycle: propor melhoria → definir teste → executar → verdict (CONFIRMED/REJECTED) → learn"
+    risk: "low"
+    notes: "Max 1 hypothesis ativa por sprint. YAML format."
+
+  - area: "Hook coverage"
+    before: "16/28 eventos (57%). Sem PostBash para test automation."
+    after: "17/28 (61%). PostBash hook valida test results automaticamente."
+    risk: "low"
+    notes: "PostBash matcher: npm test|vitest|jest"
+
+# ─── WORKFLOW IMPACT ────────────────────────────────────────────────────────
+
+workflow_impact:
+  - workflow: "/framing"
+    impact: "none"
+    changes: "Nenhum"
+
+  - workflow: "/sprint-exec"
+    impact: "low"
+    changes: "Recovery com 2 strategies extras disponíveis no SDC Phase 3. PostBash hook valida testes."
+
+  - workflow: "/sprint-close"
+    impact: "low"
+    changes: "Eval hypothesis revisada na retro (se ativa)."
+
+  - workflow: "/kanban-exec"
+    impact: "low"
+    changes: "Mesmos recovery extras + PostBash hook."
+
+  - workflow: "/kanban-close"
+    impact: "low"
+    changes: "Eval hypothesis revisada na retro."
+
+  - workflow: "/evolve-briefing"
+    impact: "none"
+    changes: "Nenhum"
+
+  - workflow: "/evolve-exec"
+    impact: "low"
+    changes: "Recovery extras + predictive warning disponível."
+
+  - workflow: "/evolve-close"
+    impact: "low"
+    changes: "Eval hypothesis pode ser input da retro."
+
+# ─── GATE NOTES ─────────────────────────────────────────────────────────────
+
+gate_notes: |
+  Nenhum workflow com impact=high.
+  Todos impactos são LOW (features OPCIONAIS, não obrigatórias).
+  Recovery SKIP_PHASE é o único que requer revisão PO (AC marcado [SKIPPED]).
+  Comitê de 5 aprovou com consenso 4/5+ em todas as decisões GO.
+
+# ─── VALIDAÇÃO PO ───────────────────────────────────────────────────────────
+
+po_validation:
+  checklist:
+    - item: "Problema evidenciado com dados"
+      status: "GO"
+      notes: "Gap estrutural vs AIOX documentado com scores comparativos"
+    - item: "Valor de negócio claro"
+      status: "GO"
+      notes: "Fechar gap + subir 3 temas simultaneamente"
+    - item: "Escopo IN/OUT definido"
+      status: "GO"
+      notes: "5 stories, Pattern ML rejeitado (over-eng)"
+    - item: "Riscos documentados com mitigação"
+      status: "GO"
+      notes: "3 riscos medium/low, todos com mitigação clara"
+    - item: "Dependencies satisfeitas"
+      status: "GO"
+      notes: "FB-006 e FB-007 Done"
+    - item: "Waves partitioned"
+      status: "GO"
+      notes: "Wave 1: ADAPT do AIOX. Wave 2: CREATE novo."
+  score: "6/6"
+  verdict: "GO"
+  status: "approved"

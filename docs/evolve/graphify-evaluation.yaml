@@ -1,0 +1,191 @@
+# Graphify Evaluation — FB-AIOS-015 Wave 4
+# Purpose: Assess Graphify as complement to rag-lite.js
+# Created: 2026-04-30
+# Story: A15.11
+
+evaluation:
+  tool: "Graphify"
+  version: "v5 (latest stable — safishamsi/graphify)"
+  package: "graphifyy (PyPI — double-y, NOT 'graphify')"
+  repo: "https://github.com/safishamsi/graphify"
+  site: "https://graphify.net/"
+  license: "Open Source"
+  claim: "71.5x token reduction via graph representation of codebases"
+  current_tool: "rag-lite.js (TF-IDF + fuzzy search, 7 knowledge directories)"
+  relationship: "COMPLEMENT, not replacement"
+  status: "evaluation"
+
+  what_graphify_does:
+    description: >
+      Converts codebase into a queryable knowledge graph. Uses Tree-sitter AST
+      for 25 languages (JS, TS, Python, Go, Rust, etc.) + LLM-driven semantic
+      extraction. Nodes = files, functions, classes, concepts. Edges = imports,
+      calls, dependencies, semantic relationships. Supports code, docs, PDFs,
+      images, diagrams, video/audio. Graph persists across sessions.
+    key_benefit: "Navigate codebase structure with ~1.7k tokens per query vs ~123k reading raw files"
+    how_it_works:
+      - "Tree-sitter parses AST for static analysis (imports, exports, calls)"
+      - "LLM extracts semantic concepts and relationships"
+      - "NetworkX + Leiden clustering organizes into communities"
+      - "Graph stored locally — no code sent to external services"
+      - "Queries traverse graph topology instead of re-reading files"
+    invocation: "/graphify command in Claude Code (registered as skill)"
+    install: "pip install graphifyy && graphify install"
+
+  what_rag_lite_does:
+    description: >
+      Full-text keyword search across 7 AIOS knowledge directories
+      (.claude/rules, docs/maturity-intelligence, .claude/prp,
+      .aios-core/development/agents, knowledge, .claude/skills,
+      .claude/pattern-candidates). TF-IDF scoring + fuzzy matching.
+      Returns top-K results with snippets (file, line, snippet, score).
+    key_benefit: "Content-based search — finds WHERE something is discussed by keyword"
+    invocation: "node scripts/rag-lite.js 'query' [--top N] [--type TYPE]"
+    limitations:
+      - "No structural awareness — doesn't know file A imports file B"
+      - "No dependency graphs — can't trace call chains"
+      - "Keyword-based — misses semantic relationships"
+      - "Scoped to 7 directories — doesn't cover full codebase"
+
+  complementarity:
+    rag_lite_strength: "Content search — 'find all files mentioning injection defense'"
+    graphify_strength: "Structure navigation — 'show dependency tree of post-tool-use.js'"
+    together: >
+      rag-lite finds relevant files by content keywords.
+      Graphify maps their structural relationships and dependencies.
+      Combined: WHAT files matter + HOW they connect.
+    example_workflow:
+      step_1: "rag-lite.js 'hooks' → finds 5 files discussing hooks"
+      step_2: "graphify 'post-tool-use.js dependencies' → shows what calls it, what it calls"
+      step_3: "Agent gets complete picture: content + structure"
+
+  evaluation_criteria:
+    - id: "windows_compatibility"
+      description: "Works on Windows 11 without WSL"
+      weight: 30
+      status: "pending"
+      risk: "Low — PyPI package, Python 3.10+. graphify install --platform windows supported."
+      notes: >
+        Package is Python-based (pip install graphifyy). Tree-sitter has Windows wheels.
+        graphify install auto-detects platform. Windows path in %APPDATA%\Python\Scripts.
+        uv tool install graphifyy or pipx install graphifyy recommended for PATH management.
+
+    - id: "token_reduction"
+      description: "Measurable token savings vs reading full files"
+      weight: 25
+      test: "Graph 10 files, compare tokens vs Read tool"
+      status: "pending"
+      notes: >
+        Claim: ~1.7k tokens/query vs ~123k reading raw (71.5x on 52-file corpus).
+        Self-reported by author. Need to validate on AIOS codebase specifically.
+        AIOS has ~500+ files across .aios-core, .claude, docs, squads — larger test.
+
+    - id: "integration_ease"
+      description: "Can be invoked from Claude Code as /graphify skill"
+      weight: 20
+      test: "graphify install registers as Claude Code skill, /graphify works"
+      status: "pending"
+      notes: >
+        graphify install automates skill registration in Claude Code.
+        Native /graphify command — no wrapper script needed (unlike rag-lite.js).
+        Already designed for Claude Code integration (first-class citizen).
+
+    - id: "accuracy"
+      description: "Graph correctly represents AIOS structure (agents, tasks, workflows)"
+      weight: 15
+      test: "Verify 10 known relationships (imports, dependencies, agent→task mappings)"
+      status: "pending"
+      notes: >
+        AIOS is heavily YAML/MD based — not traditional code. Tree-sitter handles
+        JS/TS well but YAML/MD semantic extraction depends on LLM layer.
+        Key test: does it understand agent→task→workflow chains in .aios-core?
+
+    - id: "performance"
+      description: "Indexing and query speed acceptable"
+      weight: 10
+      test: "Index AIOS repo (<120s), query (<3s)"
+      status: "pending"
+      notes: >
+        First run builds graph (one-time cost). Subsequent queries traverse
+        cached graph. Graph persists across sessions — no re-indexing needed
+        unless files change. On-demand refresh possible.
+
+  decision_matrix:
+    if_pass:
+      - "Register /graphify as Claude Code skill (graphify install)"
+      - "Add to skill-tree level 1b in mcp-usage.md alongside rag-lite.js"
+      - "Update Synapse Context Engine L4 documentation"
+      - "Document usage patterns for agents"
+    if_fail:
+      - "Document findings and rejection reasons"
+      - "Keep rag-lite.js as sole local search mechanism"
+      - "Re-evaluate in 3 months if Graphify releases major update"
+    fallback: "rag-lite.js remains authoritative for all local content search"
+
+  risks:
+    - risk: "AIOS is YAML/MD heavy — Tree-sitter AST extraction may underperform vs code-heavy repos"
+      probability: "Medium"
+      impact: "Medium"
+      mitigation: "LLM semantic layer compensates. Test with 5 YAML-heavy queries specifically."
+
+    - risk: "Graph build uses LLM calls — token cost for initial indexing"
+      probability: "High"
+      impact: "Low"
+      mitigation: "One-time cost. Graph persists. Re-index only on significant changes."
+
+    - risk: "Python dependency in a primarily Node.js/Bash toolchain"
+      probability: "Low"
+      impact: "Low"
+      mitigation: "Python 3.10+ already available on Windows. Isolated pip install."
+
+    - risk: "/graphify skill conflicts with existing AIOS skill namespace"
+      probability: "Low"
+      impact: "Low"
+      mitigation: "graphify install manages its own skill registration. No overlap with AIOS skills."
+
+  next_steps:
+    - step: "Install Graphify"
+      command: "pip install graphifyy && graphify install"
+      effort: "10 min"
+
+    - step: "Build graph on AIOS codebase"
+      command: "/graphify (in Claude Code session)"
+      effort: "5-15 min (first run, includes LLM extraction)"
+
+    - step: "Run 5 test queries and compare with rag-lite.js"
+      effort: "30 min"
+
+    - step: "Measure token usage difference"
+      effort: "15 min"
+
+    - step: "Decide ADOPT or REJECT"
+      effort: "5 min"
+
+  test_queries:
+    - query: "What files depend on post-tool-use.js?"
+      rag_lite_can: "Find files mentioning 'post-tool-use' by keyword"
+      graphify_can: "Show actual import/call graph — who calls it, who it calls"
+
+    - query: "Show the agent activation flow from skill → agent → task"
+      rag_lite_can: "Find files containing 'agent' and 'task' keywords"
+      graphify_can: "Map structural chain: skill definition → agent YAML → task MD"
+
+    - query: "Map all hooks in .claude/settings.json and their scripts"
+      rag_lite_can: "Find files mentioning 'hooks' or 'settings'"
+      graphify_can: "Show settings.json → hook scripts → what each script touches"
+
+    - query: "What is the dependency chain for sprint-exec workflow?"
+      rag_lite_can: "Find sprint-exec skill file and related mentions"
+      graphify_can: "Map full dependency: skill → tasks → agents → templates → outputs"
+
+    - query: "Which agents have cross-squad connections?"
+      rag_lite_can: "Find files mentioning multiple squad names"
+      graphify_can: "Show agent nodes with edges crossing squad boundaries"
+
+  references:
+    - "GitHub: https://github.com/safishamsi/graphify"
+    - "Site: https://graphify.net/"
+    - "PyPI: https://pypi.org/project/graphifyy/"
+    - "Setup guide: https://clskillshub.com/blog/graphify-claude-code-integration"
+    - "Video: https://www.youtube.com/watch?v=MMz3hxzQWnw"
+    - "Memory setup (Obsidian+Graphify): https://github.com/lucasrosati/claude-code-memory-setup"

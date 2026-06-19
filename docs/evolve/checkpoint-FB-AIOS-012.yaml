@@ -1,0 +1,126 @@
+feature_brief: "FB-AIOS-012"
+mode: "EVOLVE"
+current_wave: 0
+total_waves: 3
+stories_done: 0
+stories_total: 10
+status: "ready_for_exec"
+
+wave_pulse:
+  wave_1:
+    broke: []
+    expensive: []
+    action: ""
+  wave_2:
+    broke: []
+    expensive: []
+    action: ""
+  wave_3:
+    broke: []
+    expensive: []
+    action: ""
+
+stories:
+  # Wave 1 — Quick Wins (Gaps P0)
+  - id: "A12.1"
+    title: "Deploy CronCreate Routine (PR Triage)"
+    wave: 1
+    points: 2
+    status: "Ready"
+    agent: "@devops"
+    depends_on: []
+  - id: "A12.2"
+    title: "Skill Eval Framework MVP"
+    wave: 1
+    points: 3
+    status: "Ready"
+    agent: "@dev"
+    depends_on: []
+  - id: "A12.3"
+    title: "Integrar /ultrareview no QA Gate"
+    wave: 1
+    points: 2
+    status: "Ready"
+    agent: "@dev"
+    depends_on: []
+
+  # Wave 2 — Changelog Absorption (Hooks + Tools)
+  - id: "A12.4"
+    title: "Conditional if hooks (authority-guard + secret-scan)"
+    wave: 2
+    points: 2
+    status: "Ready"
+    agent: "@dev"
+    depends_on: []
+  - id: "A12.5"
+    title: "PermissionDenied hook → audit trail"
+    wave: 2
+    points: 2
+    status: "Ready"
+    agent: "@dev"
+    depends_on: []
+  - id: "A12.6"
+    title: "Monitor tool adoption (budget-tracker + session-lock)"
+    wave: 2
+    points: 2
+    status: "Ready"
+    agent: "@dev"
+    depends_on: []
+  - id: "A12.7"
+    title: "Subagent stall timeout + agent frontmatter mcpServers"
+    wave: 2
+    points: 2
+    status: "Ready"
+    agent: "@dev"
+    depends_on: []
+
+  # Wave 3 — Consolidação (Memory + MCP + Scores)
+  - id: "A12.8"
+    title: "Learned-patterns extractor (tool-usage.jsonl → memory)"
+    wave: 3
+    points: 3
+    status: "Ready"
+    agent: "@dev"
+    depends_on: []
+  - id: "A12.9"
+    title: "GitHub MCP install + @devops PR triage integration"
+    wave: 3
+    points: 2
+    status: "Ready"
+    agent: "@devops"
+    depends_on: ["A12.1"]
+  - id: "A12.10"
+    title: "Recalcular scores + atualizar Magic Quadrant"
+    wave: 3
+    points: 2
+    status: "Ready"
+    agent: "@dev"
+    depends_on: ["A12.1", "A12.2", "A12.3", "A12.4", "A12.5", "A12.6", "A12.7", "A12.8", "A12.9"]
+
+summary:
+  total_points: 22
+  wave_1_points: 7
+  wave_2_points: 8
+  wave_3_points: 7
+  parallel_in_wave_1: ["A12.1", "A12.2", "A12.3"]
+  parallel_in_wave_2: ["A12.4", "A12.5", "A12.6", "A12.7"]
+  parallel_in_wave_3: ["A12.8", "A12.9"]
+  maturity_delta_projected: "Automation 3.75→4.25, Harness 4.25→4.75, Mean 4.50→4.63"
+
+committee_conditions:
+  - story: "A12.1"
+    source: "PV"
+    condition: "PushNotification on failure obrigatória"
+    status: "incorporated_in_dod"
+  - story: "A12.3"
+    source: "PV"
+    condition: "/ultrareview DEVE ser logged (mesmo se skipado)"
+    status: "incorporated_in_dod"
+  - story: "A12.8"
+    source: "PV"
+    condition: "Review gate: staging → validação manual → persist"
+    status: "incorporated_in_dod"
+  - story: "eval_report"
+    source: "Kai"
+    condition: "Eval report como input obrigatório do Sprint Planning"
+    status: "documented_in_brief"

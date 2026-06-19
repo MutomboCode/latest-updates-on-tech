@@ -1,0 +1,85 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Claude Code - Session-specific (generated locally)
+.claude/session-summaries/
+.claude/telemetry/
+.claude/agent-memory/
+.claude/pattern-candidates/
+.claude/hypotheses/
+.claude/prp/
+.claude/agents/
+.claude/.resume-checked
+.claude/session-budget.json
+.claude/session-lock.json
+.claude/session-log.jsonl
+.claude/subagent-telemetry.jsonl
+.claude/tool-errors.jsonl
+.claude/tool-usage.jsonl
+.claude/agentlint-report.jsonl
+.claude/dor-gate-audit.jsonl
+.claude/hooks-audit.jsonl
+.claude/auto-eval-report.md
+.claude/scheduled_tasks.lock
+
+# Project-specific (each user has their own)
+docs/stories/
+docs/SESSION-STATE.md
+docs/qa/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build artifacts
+dist/
+build/
+*.tgz
+
+# Logs
+*.log
+npm-debug.log*
+
+# Playwright captures (local)
+.playwright-mcp/
+
+# Temp
+*.tmp
+*.bak
+
+# Environment & Secrets (AIOX)
+*.key
+*.pem
+
+# Dependencies (AIOX)
+node_modules
+
+# Build & Logs (AIOX)
+logs/
+
+# AIOX Local (AIOX)
+.aiox-core/local/
+.claude/settings.local.json
+.aiox/install-log.txt
+
+# Framework Core Directories (large, framework-managed)
+.aiox-core/
+.aios-core/
+.aiox/
+.antigravity/
+.codex/
+.cursor/
+.gemini/

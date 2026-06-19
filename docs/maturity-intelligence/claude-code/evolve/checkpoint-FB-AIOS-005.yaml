@@ -1,0 +1,115 @@
+feature_brief: "FB-AIOS-005"
+mode: "EVOLVE"
+status: "done"
+approved_by: "Rodrigo Conceicao (@po)"
+approved_date: "2026-04-20"
+
+current_wave: "DONE"
+total_waves: 2
+stories_done: 5
+stories_total: 5
+
+waves:
+  1:
+    name: "Scheduling + Hooks Expansion"
+    status: "done"
+    date_completed: "2026-04-20"
+    stories:
+      - EVL5-1.routine-auto-eval
+      - EVL5-2.hook-coverage-push
+      - EVL5-3.prp-auto-validate
+    points: 7
+    deps: []
+    notes: |
+      - Routine auto-eval criada (CronCreate session + docs para /schedule persistente)
+      - 3 hook events reais adicionados: PostToolUseFailure, TaskCompleted, SessionEnd
+      - PRP auto-validate integrado no SessionStart
+      - Coverage: 10/28 → 13/28 (46.4%)
+      - Todos scripts testados: exit 0
+
+  2:
+    name: "Obsidian Knowledge Vault"
+    status: "done"
+    date_completed: "2026-04-20"
+    stories:
+      - EVL5-4.obsidian-vault-structure
+      - EVL5-5.obsidian-mcp-search
+    points: 4
+    deps: ["1"]
+    notes: |
+      - Vault Obsidian criado (repo = vault, zero duplicacao)
+      - 4 MOCs criados (principal, rules, patterns, maturity)
+      - rag-lite.js melhorado com TF-IDF + fuzzy match + 6 dirs
+      - MCP servers pesquisados e documentados como upgrade path
+      - Context7 descartado (testado, nao funciona para local)
+      - mcp-usage.md atualizado com rag-lite no skill-tree
+
+totals:
+  waves_done: 2
+  waves_remaining: 0
+  points_total: 11
+  points_done: 11
+  estimated_hours: 4
+  actual_hours: ~1
+  completion_date: "2026-04-20"
+
+auto_eval:
+  status: "HEALTHY"
+  checks: 6
+  prp_health: "11/11 valid (auto-validate on SessionStart)"
+  rag_health: "TF-IDF + fuzzy, 6 dirs, search functional"
+  hook_coverage: "13/28 (46.4%)"
+  benchmark_delta: "0.0%"
+  scheduling: "CronCreate session + /schedule docs ready"
+
+artifacts_created:
+  scripts:
+    - scripts/post-tool-failure.js
+    - scripts/task-completed.js
+    - scripts/session-end.js
+    - scripts/prp-session-validate.js
+    - scripts/rag-lite.js (modified — TF-IDF + fuzzy + 6 dirs)
+  config:
+    - .claude/settings.json (modified — +4 hook entries)
+    - .obsidian/app.json (created — vault config)
+  docs:
+    - docs/maturity-intelligence/claude-code/evolve/routine-auto-eval.md
+    - docs/maturity-intelligence/claude-code/evolve/obsidian-knowledge-setup.md
+    - docs/maturity-intelligence/claude-code/evolve/FB-AIOS-005.yaml
+    - docs/maturity-intelligence/claude-code/evolve/checkpoint-FB-AIOS-005.yaml
+  knowledge:
+    - knowledge/MOC.md
+    - knowledge/MOC-rules.md
+    - knowledge/MOC-patterns.md
+    - knowledge/MOC-maturity.md
+  stories:
+    - docs/stories/claude-code-scout/EVL5-1.routine-auto-eval.story.md
+    - docs/stories/claude-code-scout/EVL5-2.hook-coverage-push.story.md
+    - docs/stories/claude-code-scout/EVL5-3.prp-auto-validate.story.md
+    - docs/stories/claude-code-scout/EVL5-4.obsidian-vault-structure.story.md
+    - docs/stories/claude-code-scout/EVL5-5.obsidian-mcp-search.story.md
+
+gap_closure:
+  T11_scheduling: "PARTIAL — CronCreate demo + /schedule docs. N3.0→N3.5 (persistente requer /schedule real)"
+  T9_knowledge: "CLOSED — rag-lite TF-IDF + Obsidian vault + MOCs. N3.5→N4.0"
+  T4_hooks: "PARTIAL — coverage 46.4%, 3 new events. N4.0→N4.2 (falta types http/prompt/agent)"
+
+cumulative_evolve:
+  FB-AIOS-001: "21 stories — foundation (N3.8→N4.2)"
+  FB-AIOS-002: "5 stories — hooks enforcement (N4.2→N4.45)"
+  FB-AIOS-003: "5 stories — auto-routing + eval + hooks expansion (N4.45→N4.6)"
+  FB-AIOS-004: "4 stories — PRP + RAG + prompt handler (N4.6→N4.8)"
+  FB-AIOS-005: "5 stories — scheduling + hooks coverage + obsidian knowledge (N4.15→N4.3)"
+  total_stories: 40
+  total_evolve_cycles: 5
+  maturity_trajectory: "N3.8 → N4.2 → N4.45 → N4.6 → N4.8 (old) | N4.15 → N4.3 (v2 ladder)"
+
+wave_pulse:
+  wave_1:
+    broke: []
+    expensive: ["CronCreate session-only — limitacao plataforma"]
+    action: "RULE: documentar CronCreate != scheduling persistente"
+  wave_2:
+    broke: []
+    expensive: ["MCP Obsidian requer infra extra — defer"]
+    action: "SKILL: rag-lite.js como skill invocavel para agents"

@@ -1,0 +1,83 @@
+feature_brief: "FB-AIOS-004"
+mode: "EVOLVE"
+status: "approved"
+approved_by: "Rodrigo Conceicao (@po)"
+approved_date: "2026-04-20"
+
+current_wave: "DONE"
+total_waves: 2
+stories_done: 4
+stories_total: 4
+
+waves:
+  1:
+    name: "Knowledge Infrastructure — PRP + RAG-Lite"
+    status: "done"
+    date_completed: "2026-04-20"
+    stories:
+      - EVL4-1.prp-directory
+      - EVL4-2.rag-lite
+      - EVL4-3.prp-rag-integration
+    points: 8
+    deps: []
+    notes: "PRP 11 entries valid. RAG-lite keyword search functional. Auto-eval includes PRP+RAG health."
+
+  2:
+    name: "Intelligence — Prompt Handler Pattern"
+    status: "done"
+    date_completed: "2026-04-20"
+    stories:
+      - EVL4-4.prompt-handler-pattern
+    points: 2
+    deps: ["1"]
+    notes: "Template doc + example script. Heuristic scoring (10 risk patterns). Upgrade path documented."
+
+totals:
+  waves_done: 2
+  waves_remaining: 0
+  points_total: 10
+  points_done: 10
+  estimated_hours: 6
+  actual_hours: ~1
+  completion_date: "2026-04-20"
+
+auto_eval:
+  status: "HEALTHY"
+  checks: 6
+  prp_health: "11/11 valid"
+  rag_health: "Search functional"
+  hook_coverage: "10/26 (38.5%)"
+  benchmark_delta: "0.0%"
+
+artifacts_created:
+  scripts:
+    - scripts/prp-validate.js
+    - scripts/rag-lite.js
+    - scripts/prompt-handler-example.js
+  data:
+    - .claude/prp/index.yaml (11 patterns)
+    - .claude/auto-eval-report.md (6 checks)
+  docs:
+    - docs/maturity-intelligence/claude-code/evolve/prompt-handler-pattern.md
+    - docs/maturity-intelligence/claude-code/evolve/FB-AIOS-004.yaml
+    - docs/maturity-intelligence/claude-code/evolve/checkpoint-FB-AIOS-004.yaml
+  stories:
+    - docs/stories/claude-code-scout/EVL4-1.prp-directory.story.md
+    - docs/stories/claude-code-scout/EVL4-2.rag-lite.story.md
+    - docs/stories/claude-code-scout/EVL4-3.prp-rag-integration.story.md
+    - docs/stories/claude-code-scout/EVL4-4.prompt-handler-pattern.story.md
+
+gap_closure:
+  GAP-1_prompt_handler: "CLOSED — template + example + upgrade path documented"
+  GAP-3_prp_directory: "CLOSED — 11 patterns indexed, validation passing"
+  GAP-4_rag_lite: "CLOSED — keyword search across 4 directories, top-K snippets"
+  estimated_maturity: "N4.8 (from N4.6)"
+
+cumulative_evolve:
+  FB-AIOS-001: "21 stories — foundation (N3.8→N4.2)"
+  FB-AIOS-002: "5 stories — hooks enforcement (N4.2→N4.45)"
+  FB-AIOS-003: "5 stories — auto-routing + eval + hooks expansion (N4.45→N4.6)"
+  FB-AIOS-004: "4 stories — PRP + RAG + prompt handler (N4.6→N4.8)"
+  total_stories: 35
+  total_evolve_cycles: 4
+  maturity_trajectory: "N3.8 → N4.2 → N4.45 → N4.6 → N4.8"

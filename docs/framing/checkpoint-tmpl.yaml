@@ -1,0 +1,38 @@
+# Framing Gate Checkpoint Template
+# Copy this file as checkpoint-{project}.yaml when starting a new Framing Gate
+# Update at the end of each phase
+
+project: "{PROJECT_NAME}"
+mode: "FRAMING"
+current_phase: 0
+total_phases: 10
+status: "in_progress"
+
+gates_passed:
+  # Mark true as each gate is passed
+  gate_0: false    # Phase 00: Setup — project.yaml + scope
+  gate_0_5: false  # Phase 0.5: Discovery — OST + Assumption Map + Research
+  gate_1: false    # Phase 01: PRD — PRD completo + FR→OPP traceability
+  gate_2: false    # Phase 02: Architecture — Arch doc + feasibility
+  gate_3: false    # Phase 03: Squad Assessment — Capabilities + gaps
+  gate_3_5: false  # Phase 3.5: Brand Identity — Identity Prism + archetype
+  gate_4: false    # Phase 04: UX Prototype + Business Briefing
+  gate_5: false    # Phase 05: Methodology Assessment
+  gate_5_5: false  # Phase 5.5: Storytelling Presentation
+  gate_6: false    # Phase 06: PM Approval — FRAMING_APPROVED.yaml
+
+artifacts_generated: []
+  # Add paths as artifacts are created, e.g.:
+  # - "docs/discovery/research-findings.md"
+  # - "docs/prd/{project}-prd.md"
+  # - "docs/architecture/{project}-arch.md"
+  # - "docs/framing/squad-assessment.yaml"
+  # - "docs/framing/brand-identity-brief.yaml"
+  # - "docs/ux/DESIGN.md"
+  # - "docs/framing/methodology-assessment.yaml"
+  # - "site/framing-presentation.html"
+  # - "docs/framing/{project}-FRAMING_APPROVED.yaml"
+
+next_action: "Phase 00: Setup — criar project.yaml e definir scope"
+
+notes: ""

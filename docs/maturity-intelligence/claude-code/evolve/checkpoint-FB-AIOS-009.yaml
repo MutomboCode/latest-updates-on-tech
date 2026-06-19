@@ -1,0 +1,83 @@
+feature_brief: "FB-AIOS-009"
+mode: "EVOLVE"
+current_wave: 3
+total_waves: 3
+stories_done: 9
+stories_total: 9
+status: "complete"
+completed: "2026-04-20"
+stories:
+  - id: EVL9-1
+    title: "story-section-guard +status transitions"
+    wave: 1
+    status: Done
+    points: 5
+  - id: EVL9-2
+    title: "dor-gate-checker +14 VETOs"
+    wave: 1
+    status: Done
+    points: 8
+  - id: EVL9-3
+    title: "Diet Wave A (sm/po/analyst/squad-creator)"
+    wave: 2
+    status: Done
+    points: 5
+    results: "-380 lines (1228→848, -31%)"
+  - id: EVL9-4
+    title: "Diet Wave B (architect/devops/pm/aios-master)"
+    wave: 2
+    status: Done
+    points: 8
+    results: "-379 lines (1831→1452, -21%)"
+  - id: EVL9-5
+    title: "Diet Wave C (agile-coach/methodology-advisor/data-engineer/ux-design-expert)"
+    wave: 2
+    status: Done
+    points: 8
+    results: "-545 lines (2043→1498, -27%)"
+  - id: EVL9-6
+    title: "Orchestration Registry (T3)"
+    wave: 3
+    status: Done
+    points: 5
+    results: "scripts/orchestration-registry.js — 196 lines"
+  - id: EVL9-7
+    title: "IDS Verification Gate (T5)"
+    wave: 3
+    status: Done
+    points: 5
+    results: "scripts/ids-gate.js — 175 lines"
+  - id: EVL9-8
+    title: "Workflow Intelligence (T7)"
+    wave: 3
+    status: Done
+    points: 5
+    results: "scripts/workflow-intelligence.js — 140 lines"
+  - id: EVL9-9
+    title: "Ideation Engine (T9)"
+    wave: 3
+    status: Done
+    points: 3
+    results: "scripts/ideation-engine.js — 120 lines"
+wave_pulse:
+  - wave: 1
+    broke: []
+    expensive: []
+    action: "HOOK — hooks expandidos cobrem VETOs antes do diet"
+  - wave: 2
+    broke: []
+    expensive: []
+    action: "RULE — colaborações comprimidas, não removidas. Authority em agent-authority.md"
+  - wave: 3
+    broke: []
+    expensive: []
+    action: "TASK — scripts AIOX absorvidos dentro do limite 200 linhas"
+summary:
+  agent_lines_before: 5972
+  agent_lines_after: 3798
+  agent_lines_saved: 2174
+  reduction_pct: "36%"
+  new_scripts: 4
+  new_scripts_lines: 631
+  vetos_in_hooks: 17
+  status_transitions_enforced: 5

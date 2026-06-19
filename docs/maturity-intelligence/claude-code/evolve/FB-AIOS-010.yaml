@@ -1,0 +1,440 @@
+id: FB-AIOS-010
+title: "Platform Maximization — Skills, Custom Agents, Rules Lazy-Load, Modifying Hooks"
+project: claude-code-scout
+mode: EVOLVE
+status: approved
+created: "2026-04-20"
+author: "@pm (Morgan)"
+approved_by: "@po (Pax)"
+approved_at: "2026-04-20"
+
+inherits:
+  stack: "Node.js scripts, Claude Code hooks/skills/agents, YAML/MD"
+  squad: "maturity-assessment"
+  previous_briefs:
+    - "FB-AIOS-009 (Done) — Deep Diet + AIOX Gap Absorption"
+    - "FB-AIOS-008 (Done) — Structural Uplift"
+    - "FB-AIOS-007 (Done) — Hook Infrastructure + Diet"
+
+# ─── PROBLEMA ───────────────────────────────────────────────────────────────
+
+problem: |
+  AIOS usa apenas ~50% das capacidades da plataforma Claude Code:
+  - 13/25 hook events (52%)
+  - 1/4 hook types (só command — sem prompt, http, agent)
+  - 0 custom agents (.claude/agents/ — nem diretório existe)
+  - 0 modifying hooks (PreToolUse→updatedInput, UserPromptSubmit→additionalContext)
+  - Skills sem allowed-tools (qualquer skill usa qualquer tool)
+  - Rules sem paths: frontmatter (todas carregam em toda sessão = context waste)
+  - Templates manuais (não programáticos, sem wiring nos workflows)
+
+  T12 (Platform Maximization) avaliado em N3.0 — derrubou overall de 4.75 para 4.60.
+  Há 12 dimensões de platform utilization subutilizadas.
+
+impact: |
+  - Context window inflado: regras irrelevantes carregam em toda sessão (-40% possível)
+  - Skills sem guardrails: qualquer skill chama qualquer tool (zero sandboxing)
+  - Agents manuais: orquestração depende de text prompt, não de persona files pré-aprovados
+  - Enforcement regex-based: scripts/*.js usam regex frágil, prompt hooks usam LLM (inteligente)
+  - Zero feedback loop: tool-usage.jsonl acumula mas não retorna como sugestão em hooks
+
+evidence: |
+  - T12 score: AIOS 2.96, AIOX 2.04 (ambos baixos — AIOS levemente melhor)
+  - Committee consensus: 5/5 nos top 5 items, 4/5 nos items 6-9
+  - reference_claude_code_full_spec.md documenta 15+ features não utilizadas
+  - Evolve-9 fechou gaps T3/T5/T7/T9 mas T12 permanece como maior gap individual
+
+value: |
+  - T12: N3.0 → N4.5 (salto de 1.5 nível — maior ganho de um único brief)
+  - Overall maturity: 4.60 → 4.82 (ultrapassa limiar "quase-perfeito")
+  - Context savings: -40% em startup (rules lazy-load via paths:)
+  - Security: skills sandboxed com allowed-tools (princípio least privilege)
+  - Intelligence: prompt hooks substituem regex (LLM > pattern matching)
+  - Feedback loop: PostToolUse → auto-suggest fecha ciclo aprendizado
+  - Memory hygiene: decay + auto-promotion evita rot
+
+priority: "P1-Alta"
+
+# ─── ESCOPO ─────────────────────────────────────────────────────────────────
+
+scope:
+  in:
+    # Wave 1 — Quick Wins (context + sandboxing)
+    - "#1: Skills com allowed-tools — adicionar frontmatter restritivo em TODAS skills existentes"
+    - "#2: Custom agents .claude/agents/ — criar agent files para personas mais usadas"
+    - "#3: Rules com paths: frontmatter — lazy-load rules por path relevância"
+
+    # Wave 2 — Structural (enforcement + templates)
+    - "#4: Templates programáticos wired nos workflows — scripts geram stories/briefs/checkpoints"
+    - "#5: PreToolUse updatedInput — hook modifica params automaticamente (enforce naming, paths)"
+
+    # Wave 3 — Intelligence (prompt hooks + learning)
+    - "#6: Prompt hooks — LLM valida antes de tool execute (substitui regex onde fragilidade)"
+    - "#7: Auto-suggest wired como hook — PostToolUse trigger suggestion baseada em patterns"
+    - "#8: Memory decay + auto-promotion — stale detection + auto-archive"
+
+  out:
+    - "#9: Eval hypothesis via CronCreate (diferido para FB-011 — precisa de infra remota)"
+    - "#10: FileChanged hooks (diferido para FB-011 — precisa de watchPaths setup)"
+    - "Criar novos hook EVENTS (usar eventos existentes)"
+    - "Modificar core personality/voice DNA dos agents"
+    - "Alterar workflow-execution.md ou story-lifecycle.md"
+    - "Instalar MCP servers novos"
+    - "Reestruturar .claude/rules/ (apenas adicionar frontmatter)"
+
+  estimated_stories: "8-10"
+  estimated_waves: 3
+
+# ─── WAVES ──────────────────────────────────────────────────────────────────
+
+waves:
+  - id: 1
+    name: "Quick Wins — Context Savings + Sandboxing"
+    goal: "Reduzir context startup -40% e sandboxar skills"
+    stories_estimate: 3
+    items:
+      - id: "EVL10-1"
+        title: "Skills allowed-tools — sandbox todas skills existentes"
+        points: 5
+        description: |
+          Adicionar frontmatter `allowed-tools:` em cada skill .claude/skills/*.md
+          Mapear quais tools cada skill realmente precisa (audit tool-usage.jsonl).
+          Regra: skill sem allowed-tools = skill sem permissão (fail-closed).
+        acceptance_criteria:
+          - "Toda skill em .claude/skills/ tem frontmatter allowed-tools"
+          - "Nenhuma skill tem acesso a tools que não usa"
+          - "Smoke test: invocar skill, verificar tools restritos"
+
+      - id: "EVL10-2"
+        title: "Custom agents .claude/agents/ — personas pre-approved"
+        points: 8
+        description: |
+          Criar .claude/agents/ com agent definitions para top 4 personas mais ativadas.
+          Cada agent file define: name, model, allowed-tools, pre-approved permissions.
+          Subagents spawned via Agent tool herdam persona automaticamente.
+        acceptance_criteria:
+          - "Diretório .claude/agents/ criado com min 4 agent files"
+          - "Agent files seguem schema: name, model, tools, instructions"
+          - "Spawn via Agent tool carrega persona do file (não do prompt)"
+          - "Agents sandboxed: cada um só acessa tools permitidos"
+
+      - id: "EVL10-3"
+        title: "Rules paths: frontmatter — lazy-load por relevância"
+        points: 5
+        description: |
+          Adicionar `paths:` frontmatter em cada .claude/rules/*.md.
+          Rules só carregam quando working file matches path pattern.
+          Medir context savings antes/depois.
+        acceptance_criteria:
+          - "Toda rule em .claude/rules/ tem frontmatter com paths:"
+          - "Rules irrelevantes NÃO carregam em sessão (verificar via audit)"
+          - "Context startup reduzido ≥30% (medir tokens antes/depois)"
+          - "Zero regressão: workflows existentes funcionam igual"
+
+  - id: 2
+    name: "Structural — Templates + Modifying Hooks"
+    goal: "Templates geram artefatos automaticamente + hooks modificam params"
+    stories_estimate: 3
+    items:
+      - id: "EVL10-4"
+        title: "Templates programáticos — scripts geram artefatos"
+        points: 8
+        description: |
+          Converter templates estáticos (story-template.md, feature-brief-tmpl.yaml,
+          checkpoint.yaml) em scripts geradores invocáveis.
+          Wire nos workflows: /evolve-exec chama script ao criar story/checkpoint.
+          Output: artefato preenchido com contexto do projeto.
+        acceptance_criteria:
+          - "Min 3 templates convertidos para scripts geradores"
+          - "Scripts aceitam params e geram artefato completo"
+          - "Wire em pelo menos 1 workflow (/evolve-exec ou /sprint-exec)"
+          - "Output idêntico ao template manual preenchido corretamente"
+
+      - id: "EVL10-5"
+        title: "PreToolUse updatedInput — enforce naming + paths"
+        points: 8
+        description: |
+          Hook PreToolUse com script que modifica tool params ANTES da execução:
+          - Write/Edit: enforce path conventions (stories → docs/stories/, scripts → scripts/)
+          - Bash git commit: enforce conventional commits prefix
+          - Agent spawn: inject context (current story, wave, checkpoint)
+          Hook retorna {updatedInput: {...}} para modificar params silenciosamente.
+        acceptance_criteria:
+          - "Hook PreToolUse configurado em .claude/settings.json"
+          - "Script modifica Write/Edit paths para enforce conventions"
+          - "Script modifica git commit messages para enforce prefix"
+          - "Modificações invisíveis (agent não percebe, enforcement automático)"
+          - "Bypass via flag se necessário (escape hatch)"
+
+      - id: "EVL10-6"
+        title: "UserPromptSubmit additionalContext — inject projeto context"
+        points: 5
+        description: |
+          Hook UserPromptSubmit com script que injeta context adicional no prompt do user:
+          - Detecta projeto ativo (git branch, path)
+          - Injeta: current story, sprint status, last checkpoint
+          - Reduz necessidade de carregar SESSION-STATE.md manualmente.
+        acceptance_criteria:
+          - "Hook UserPromptSubmit configurado"
+          - "Script detecta projeto e injeta contexto relevante"
+          - "Context injetado aparece como additionalContext (não modifica user prompt)"
+          - "Sem overhead >500ms (performance gate)"
+
+  - id: 3
+    name: "Intelligence — Prompt Hooks + Learning Loop"
+    goal: "Enforcement inteligente via LLM + feedback loop automatizado"
+    stories_estimate: 3
+    items:
+      - id: "EVL10-7"
+        title: "Prompt hooks — LLM validates antes de execute"
+        points: 8
+        description: |
+          Hook type: prompt (LLM-based validation) em PreToolUse para operações críticas:
+          - Antes de Write em .claude/rules/: LLM verifica se mudança preserva semântica
+          - Antes de Edit em agent files: LLM verifica se persona não foi corrompida
+          - Antes de Bash git push: LLM verifica se branch/commit estão corretos
+          Substitui regex frágil por compreensão semântica.
+        acceptance_criteria:
+          - "Min 2 prompt hooks configurados em settings.json"
+          - "Prompt hook usa type: prompt (não command)"
+          - "LLM validation catches caso que regex não pegaria"
+          - "Latência <3s por validation (timeout + graceful degradation)"
+          - "False positive rate <5% em 20 operações de teste"
+
+      - id: "EVL10-8"
+        title: "Auto-suggest wired como PostToolUse hook"
+        points: 5
+        description: |
+          Integrar workflow-intelligence.js (criado em FB-009) como hook PostToolUse:
+          - Após cada tool call, consulta pattern frequency
+          - Se confiança >80%, emite sugestão (stdout log, não bloqueante)
+          - Fecha o loop: tool-usage.jsonl → patterns → suggestions
+        acceptance_criteria:
+          - "PostToolUse hook chama workflow-intelligence.js suggest"
+          - "Sugestão aparece em log (informational, nunca bloqueante)"
+          - "Confiança threshold respeitado (só sugere se >80%)"
+          - "Performance: <500ms adicional por tool call"
+
+      - id: "EVL10-9"
+        title: "Memory decay + auto-promotion — hygiene automatizada"
+        points: 5
+        description: |
+          Script que audita .claude/projects/*/memory/:
+          - Decay: memories não acessadas >30d → flag como stale
+          - Auto-archive: stale >60d → move para memory/archive/
+          - Auto-promotion: feedback memories citadas 3+ vezes → promote para rule
+          - Integra com SessionStart hook (roda 1x por sessão).
+        acceptance_criteria:
+          - "Script memory-hygiene.js criado"
+          - "Detecta memories stale (>30d sem acesso)"
+          - "Archive automático (>60d) com log"
+          - "Promotion logic: feedback→rule quando citação ≥3"
+          - "Integrado no SessionStart (ou CronCreate daily)"
+
+# ─── RISCOS ─────────────────────────────────────────────────────────────────
+
+risks:
+  - id: R1
+    description: "allowed-tools muito restritivo pode quebrar skills existentes"
+    probability: "Media"
+    impact: "Medio"
+    mitigation: "Audit tool-usage.jsonl primeiro. Mapear usage REAL antes de restringir. Smoke test cada skill."
+
+  - id: R2
+    description: "PreToolUse updatedInput pode causar efeitos colaterais inesperados"
+    probability: "Media"
+    impact: "Alto"
+    mitigation: "LOG mode primeiro (logar o que SERIA modificado). MODIFY mode após 1 semana sem surpresas."
+
+  - id: R3
+    description: "Prompt hooks adicionam latência (LLM call extra por tool use)"
+    probability: "Alta"
+    impact: "Medio"
+    mitigation: "Timeout 3s. Graceful degradation (on timeout → proceed). Só em operações CRÍTICAS (não toda tool call)."
+
+  - id: R4
+    description: "Rules lazy-load pode causar regressão se rule necessária não carrega"
+    probability: "Media"
+    impact: "Alto"
+    mitigation: "Manter rules universais sem paths: (agent-authority.md, workflow-execution.md). Só aplicar paths: em rules específicas."
+
+  - id: R5
+    description: "Custom agents podem divergir das definitions em .aios-core/agents/"
+    probability: "Baixa"
+    impact: "Medio"
+    mitigation: "Agents em .claude/agents/ são SUBSET das definitions completas. Source of truth = .aios-core/. Sync check no SessionStart."
+
+# ─── DEPENDÊNCIAS ───────────────────────────────────────────────────────────
+
+dependencies:
+  technical:
+    - "FB-AIOS-009 (Done) — workflow-intelligence.js existe para wire no hook"
+    - "tool-usage.jsonl acumulando dados (PostToolUse hook ativo)"
+    - "Skills existem em .claude/skills/ (min 5 skills para sandboxar)"
+    - "Rules existem em .claude/rules/ (7 rules para adicionar paths:)"
+    - ".claude/settings.json suporta hook types: command, prompt"
+  external:
+    - "Claude Code suportar paths: frontmatter em rules (verificar docs)"
+    - "Claude Code suportar allowed-tools em skills (verificar docs)"
+    - "Claude Code suportar type: prompt em hooks (verificar docs)"
+
+# ─── MÉTRICAS DE SUCESSO ────────────────────────────────────────────────────
+
+success_metrics:
+  - metric: "T12 Platform Maximization score"
+    before: "N3.0 (2.96/5.0)"
+    target: "N4.5 (4.5/5.0)"
+  - metric: "Overall maturity (13 temas)"
+    before: "4.60"
+    target: "4.82"
+  - metric: "Context startup tokens"
+    before: "~12,000 tokens (all rules load)"
+    target: "~7,200 tokens (-40% via lazy-load)"
+  - metric: "Skills sandboxed"
+    before: "0% (all tools allowed)"
+    target: "100% (allowed-tools em toda skill)"
+  - metric: "Hook types utilizados"
+    before: "1/4 (command only)"
+    target: "2/4 (+prompt hooks)"
+  - metric: "Modifying hooks ativos"
+    before: "0"
+    target: "3 (PreToolUse, UserPromptSubmit, PostToolUse suggest)"
+  - metric: "Custom agents em .claude/agents/"
+    before: "0"
+    target: "4+"
+  - metric: "Memory hygiene automation"
+    before: "Manual"
+    target: "Automated (decay + archive + promotion)"
+
+# ─── CHANGE SUMMARY (DE → PARA) ────────────────────────────────────────────
+
+change_summary:
+  - area: "Skills (.claude/skills/)"
+    before: "Skills sem restrição de tools — qualquer skill acessa qualquer tool"
+    after: "Toda skill com frontmatter allowed-tools — sandbox por princípio least-privilege"
+    risk: "medium"
+    notes: "Audit tool-usage.jsonl para mapear usage real antes de restringir"
+
+  - area: "Custom Agents (.claude/agents/)"
+    before: "Diretório não existe. Subagents usam prompt text para persona."
+    after: ".claude/agents/ com 4+ agent files. Subagents herdam persona + tools automaticamente."
+    risk: "medium"
+    notes: "Subset de .aios-core/agents/. Foco: top 4 mais ativados."
+
+  - area: "Rules (.claude/rules/)"
+    before: "7 rules carregam TODAS em toda sessão (~12k tokens startup)"
+    after: "Rules com paths: frontmatter. Só carregam quando file matches pattern. ~7.2k tokens."
+    risk: "high"
+    notes: "Rules universais (agent-authority, workflow-execution) SEM paths: — sempre carregam."
+
+  - area: "Templates"
+    before: "Templates estáticos (copy+paste manual pelo agent)"
+    after: "Scripts geradores: node scripts/generate-story.js {params} → artefato preenchido"
+    risk: "low"
+    notes: "Min 3 templates convertidos. Wire em workflows."
+
+  - area: "Hook pipeline (PreToolUse)"
+    before: "Nenhum hook modifica params. Enforcement reativo (PostToolUse)."
+    after: "PreToolUse modifica params ANTES da execução. Enforce naming, paths, prefixes invisívelmente."
+    risk: "high"
+    notes: "LOG mode primeiro. MODIFY mode após 1 semana validação."
+
+  - area: "Hook pipeline (UserPromptSubmit)"
+    before: "Nenhum hook injeta contexto. User carrega SESSION-STATE manualmente."
+    after: "Hook injeta projeto context automaticamente (current story, sprint, checkpoint)."
+    risk: "medium"
+    notes: "Performance gate: <500ms. Só injeta se projeto detectado."
+
+  - area: "Hook types"
+    before: "Só type: command (shell scripts). Enforcement via regex/string matching."
+    after: "+type: prompt (LLM validates). Compreensão semântica > pattern matching."
+    risk: "high"
+    notes: "Latência 3s timeout. Graceful degradation. Só operações críticas."
+
+  - area: "Learning loop (PostToolUse)"
+    before: "tool-usage.jsonl acumula dados mas nunca retorna feedback."
+    after: "PostToolUse → workflow-intelligence.js suggest → log sugestão (informational)."
+    risk: "low"
+    notes: "Nunca bloqueante. Threshold >80% confiança."
+
+  - area: "Memory system"
+    before: "Memories acumulam indefinidamente. Sem decay, sem archive, sem promotion."
+    after: "Automated: stale >30d flagged, >60d archived, feedback citada 3x → promoted to rule."
+    risk: "low"
+    notes: "Integra SessionStart. Logs toda ação."
+
+# ─── WORKFLOW IMPACT ────────────────────────────────────────────────────────
+
+workflow_impact:
+  - workflow: "/framing"
+    impact: "low"
+    changes: "Templates programáticos geram artefatos. Rules lazy-load reduz context."
+
+  - workflow: "/sprint-exec"
+    impact: "medium"
+    changes: "PreToolUse enforce conventions. UserPromptSubmit injeta sprint context. Auto-suggest ativo."
+
+  - workflow: "/sprint-close"
+    impact: "low"
+    changes: "Prompt hooks validam antes de push. Memory decay roda."
+
+  - workflow: "/kanban-exec"
+    impact: "medium"
+    changes: "Mesmo que sprint-exec: PreToolUse + UserPromptSubmit + auto-suggest."
+
+  - workflow: "/kanban-close"
+    impact: "low"
+    changes: "Memory promotion: feedback recorrente vira rule automaticamente."
+
+  - workflow: "/evolve-briefing"
+    impact: "low"
+    changes: "Template brief gerado por script. Skill sandboxed."
+
+  - workflow: "/evolve-exec"
+    impact: "medium"
+    changes: "Custom agents spawned com persona file. Templates geram stories. Context reduzido."
+
+  - workflow: "/evolve-close"
+    impact: "low"
+    changes: "Auto-suggest propõe próximo brief baseado em patterns."
+
+# ─── COMMITTEE CONSENSUS ────────────────────────────────────────────────────
+
+committee_consensus:
+  participants: ["Scout (tech)", "Pedro Valério (processo)", "Kai (cadência)", "Morgan (estratégia)", "Atlas (analyst)"]
+  date: "2026-04-20"
+  decisions:
+    - item: "#1: Skills com allowed-tools (sandbox)"
+      votes: "5/5 GO"
+      caveat: "Audit usage antes de restringir. Smoke test obrigatório."
+    - item: "#2: Custom agents .claude/agents/"
+      votes: "5/5 GO"
+      caveat: "Subset de .aios-core/agents. Top 4 apenas. Sync check."
+    - item: "#3: Rules com paths: frontmatter"
+      votes: "5/5 GO"
+      caveat: "Rules universais NUNCA ganham paths: (sempre carregam)."
+    - item: "#4: Templates programáticos"
+      votes: "5/5 GO"
+      caveat: "Wire obrigatório em workflow. Template órfão = template inútil."
+    - item: "#5: PreToolUse updatedInput"
+      votes: "5/5 GO"
+      caveat: "LOG mode 1 semana antes de MODIFY. Escape hatch obrigatório."
+    - item: "#6: Prompt hooks (LLM validates)"
+      votes: "4/5 GO"
+      caveat: "Atlas: latência concern. Timeout 3s + graceful degradation resolve."
+    - item: "#7: Auto-suggest via PostToolUse hook"
+      votes: "4/5 GO"
+      caveat: "Pedro Valério: sugere nunca impõe. Threshold 80% mínimo."
+    - item: "#8: Memory decay + auto-promotion"
+      votes: "4/5 GO"
+      caveat: "Kai: promotion para rule precisa de human approval (não full-auto)."
+
+# ─── GATE NOTES ─────────────────────────────────────────────────────────────
+
+gate_notes: |
+  3 items com workflow_impact=medium (sprint-exec, kanban-exec, evolve-exec).
+  Todos mitigados por LOG mode + graceful degradation.
+  Items #9-#10 diferidos para FB-011 (dependem de infra remota + watchPaths).
+  Committee nota: Wave 3 (Intelligence) é a mais arriscada — prompt hooks + latência.
+  Recomendação: Wave 1 pode executar independente. Wave 2 depende de Wave 1 (paths: antes de templates).
+  Wave 3 depende de Wave 2 (hooks modify antes de prompt validate).

@@ -1,0 +1,280 @@
+feature_brief:
+  id: "FB-AIOS-005"
+  project: "claude-code-aios"
+  created_at: "2026-04-20"
+  created_by: "@pm"
+  approved_by: "Rodrigo Conceicao (@po)"
+  approved_at: "2026-04-20"
+  status: "approved"
+
+  # ── CONTEXTO HERDADO ──
+  inherits_from:
+    previous_evolve_4: "docs/maturity-intelligence/claude-code/evolve/checkpoint-FB-AIOS-004.yaml"
+    ladder_v2: "squads/maturity-assessment/agents/claude-code-scout.md"
+    gap_analysis: "Assessment v2 — 13 temas, 4 gaps criticos (T11, T9, T13, T2)"
+
+  # ── ORIGEM ──
+  origin:
+    source: "Scout *assess v2 — 4 temas abaixo N4.0 identificados"
+    committee_verdict: |
+      PV: Routines (/schedule) = scheduling persistente real. ROI absurdo.
+      Kai: Auto-eval manual nao e cadencia. Scheduling persistente e pre-requisito de N5 geral.
+      Morgan: T11 (N3.0) e o gap mais discrepante. Quick win com impacto estrategico.
+      Scout: Context7 TESTADO — NAO suporta local. Obsidian MCP = alternativa viavel.
+    priorities:
+      P1: "T11 Scheduling & CI — Routine semanal auto-eval + hook coverage push"
+      P2: "T9 Knowledge — Obsidian vault + MCP server como semantic RAG local"
+      P3: "T4 Hooks — coverage push com events REAIS confirmados"
+
+  # ── VALIDACAO PRE-APROVACAO ──
+  pre_approval_tests:
+    test_1:
+      name: "Context7 suporta local files?"
+      result: "NAO — so busca docs publicas (GitHub repos, official docs)"
+      date: "2026-04-20"
+      action: "Substituido por Obsidian vault + MCP server"
+    test_2:
+      name: "Hook events ToolError/PostChat/PreChat existem?"
+      result: "NAO — nenhum dos 3 existe no Claude Code"
+      confirmed_events: "PostToolUseFailure, TaskCompleted, SessionEnd (reais, confirmados)"
+      total_events_available: 28
+      currently_using: 10
+      date: "2026-04-20"
+      action: "Substituidos por events reais confirmados"
+    test_3:
+      name: "CronCreate tem kill switch persistente?"
+      result: "CronCreate = SESSION-SCOPED (morre ao fechar terminal). CronDelete existe mas so para sessao."
+      persistent_alternative: "Routines via /schedule (cloud-based, sobrevive restart, min 1h frequencia)"
+      date: "2026-04-20"
+      action: "Usar Routines (/schedule) em vez de CronCreate para scheduling persistente"
+
+  # ── PROBLEMA ──
+  problem:
+    statement: |
+      AIOS atingiu N4.15 (regua v2, 13 temas) mas 4 temas estao abaixo de N4:
+      1. T11 Scheduling (N3.0) — Routines disponivel mas ZERO triggers deployed
+      2. T9 Knowledge (N3.5) — PRP estatico, RAG keyword-only, sem semantic search
+      3. T13 Multi-Agent (N3.5) — Sem Agent Teams, sem inter-agent protocol
+      4. T4 Hooks (N4.0) — So handler type command, 38.5% coverage (10/28 events)
+    impact: |
+      - Scheduling N3.0: auto-eval manual = degradacao nao detectada entre sessoes
+      - Knowledge N3.5: agents refazem research ja feita (sem recall semantico)
+      - Hooks N4.0: decisoes complexas impossiveis (so regex), blind spots persistem
+      - Score geral puxado para baixo por 3 temas sub-N4
+    evidence:
+      - "Routines (/schedule) disponivel mas 0 triggers criados"
+      - "Context7 TESTADO — NAO funciona para files locais (confirmado 2026-04-20)"
+      - "38.5% hook coverage (10/28 events reais confirmados)"
+      - "Handler type: apenas command (faltam http, prompt, agent)"
+      - "PRP validate passa mas sem auto-discovery de novos patterns"
+      - "Auto-eval roda manual (node scripts/auto-eval.js) — nunca scheduled"
+      - "28 events disponiveis no Claude Code, apenas 10 em uso"
+
+  # ── VALOR ──
+  value:
+    business: |
+      Subir 3 temas criticos de N3.x para N4.0+ leva score geral de N4.15 para ~N4.4.
+      Scheduling real (Routines) = harness auto-evolutivo (detecta degradacao sem humano).
+      Obsidian vault = knowledge navegavel + semantic search via MCP.
+    user: |
+      Rodrigo ganha: auto-eval rodando sozinho toda semana (cloud, sem maquina ligada),
+      knowledge base navegavel no Obsidian (graph view, backlinks, tags),
+      +8 hook events cobrindo error handling e task lifecycle.
+    priority: "P1-Alta"
+
+  # ── ESCOPO ──
+  scope:
+    in:
+      - "Routine: deploy auto-eval semanal via /schedule (cloud, persistente)"
+      - "Hook coverage push: +3 events REAIS (PostToolUseFailure, TaskCompleted, SessionEnd)"
+      - "Obsidian vault: estruturar .claude/rules + .claude/prp + docs/ como vault navegavel"
+      - "Obsidian MCP: instalar e configurar MCP server para semantic search no vault"
+      - "PRP auto-validate integrado no SessionStart hook"
+    out:
+      - "Agent Teams (requer flag experimental — defer para FB-AIOS-006)"
+      - "Vector database real (Pinecone, ChromaDB)"
+      - "Context7 para local files (TESTADO — NAO FUNCIONA)"
+      - "CronCreate para scheduling (session-scoped, nao persistente)"
+      - "Hook type http/prompt/agent (verificar disponibilidade antes)"
+      - "Budget caps programaticos (Agent SDK feature — defer)"
+      - "Inter-agent protocol formal (defer para FB-AIOS-006)"
+    estimated_stories: "5"
+    estimated_waves: 2
+
+  # ── WAVE PARTITIONING ──
+  waves:
+    - id: 1
+      name: "Scheduling + Hooks Expansion"
+      goal: "Routine auto-eval semanal + 3 novos hook events reais + PRP auto-validate"
+      stories_estimate: 3
+      deps: []
+      blocking: false
+      notes: |
+        Validado por testes pre-aprovacao:
+        - Routine via /schedule = persistente, cloud, sobrevive restart
+        - Events confirmados: PostToolUseFailure, TaskCompleted, SessionEnd
+        - Coverage sobe de 10/28 (35.7%) para 13/28 (46.4%)
+        - PRP validate no SessionStart = auto-discovery de drift
+
+    - id: 2
+      name: "Obsidian Knowledge Vault"
+      goal: "Estruturar vault Obsidian + MCP server para semantic search local"
+      stories_estimate: 2
+      deps: ["Wave 1"]
+      blocking: false
+      notes: |
+        Context7 DESCARTADO (testado, nao suporta local files).
+        Alternativa: Obsidian vault com MCP server.
+        - Vault inclui: .claude/rules/, .claude/prp/, docs/maturity-intelligence/
+        - MCP server permite busca semantica (tags, backlinks, full-text)
+        - Graph view para visualizar relacoes entre patterns/rules/agents
+        - Futuro: apresentar knowledge base para stakeholders
+
+  # ── RISCOS ──
+  risks:
+    - risk: "Routine (auto-eval semanal) consome creditos Anthropic a cada execucao"
+      probability: "Alta"
+      impact: "Baixo"
+      mitigation: "Frequencia semanal (min suportado = 1h, usamos 1x/semana). Haiku para eval = custo minimo."
+    - risk: "Obsidian MCP server nao existe ou e instavel"
+      probability: "Media"
+      impact: "Alto"
+      mitigation: "Pesquisar MCP servers disponiveis ANTES. Fallback: rag-lite.js melhorado com TF-IDF + vault como display-only."
+    - risk: "Routine nao tem acesso a todos os arquivos necessarios para auto-eval"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Routine roda no repo (git access). Verificar que auto-eval.js so precisa de arquivos no repo."
+    - risk: "Obsidian vault diverge do source of truth (.claude/rules, etc)"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Vault IS the source — mesmos arquivos .md. Nao duplicar, apenas adicionar index/MOC."
+
+  # ── DEPENDENCIAS ──
+  dependencies:
+    technical:
+      - "FB-AIOS-004 completo (PRP, RAG-lite, prompt handler, auto-eval 6 checks)"
+      - "Routines (/schedule) disponivel — cloud-based, min 1h frequencia"
+      - "scripts/auto-eval.js funcional (6 checks, HEALTHY)"
+      - "28 hook events confirmados no Claude Code (18 nao utilizados)"
+    external:
+      - "VALIDADO: Context7 NAO suporta local files (descartado)"
+      - "VALIDADO: ToolError/PostChat/PreChat NAO existem (substituidos)"
+      - "VALIDADO: CronCreate = session-scoped (substituido por Routines)"
+      - "PENDENTE: Pesquisar Obsidian MCP server disponivel e funcional"
+
+  # ── VETO CONDITIONS (Committee) ──
+  veto_conditions:
+    - trigger: "Routine criada sem forma de desativar"
+      action: "BLOCK — documentar como deletar/pausar routine ANTES de criar"
+      source: "PV"
+    - trigger: "Obsidian MCP usado sem smoke test confirmando busca funcional"
+      action: "BLOCK — smoke test obrigatorio ANTES de integrar"
+      source: "Scout"
+    - trigger: "Hook events adicionados sem confirmar existencia"
+      action: "RESOLVIDO — 3 events confirmados: PostToolUseFailure, TaskCompleted, SessionEnd"
+      source: "Scout"
+      status: "cleared"
+    - trigger: "Auto-eval scheduled sem threshold de custo"
+      action: "BLOCK — definir max acceptable cost per run antes de agendar"
+      source: "Morgan"
+    - trigger: "Vault Obsidian duplica conteudo (copia em vez de referenciar)"
+      action: "BLOCK — vault usa mesmos .md files, nao duplica. Apenas MOCs e index sao novos."
+      source: "PV"
+
+  # ── ESTIMATIVAS ──
+  estimates:
+    stories: 5
+    points: "~11 (3+2+3+2+1)"
+    hours: "~4h YOLO"
+    format: "Kanban-Lite (2 waves)"
+    target_maturity: "N4.4 (de N4.15)"
+
+  # ── CHANGE SUMMARY (DE → PARA) ──
+  change_summary:
+    - area: "Hook events configurados"
+      before: "10 events em settings.json (PreToolUse, SubagentStart/Stop, SessionStart, PreCompact, PostCompact, UserPromptSubmit, Notification, Stop, PostToolUse)"
+      after: "13 events (+PostToolUseFailure, +TaskCompleted, +SessionEnd). Coverage: 35.7% → 46.4%"
+      risk: "low"
+      notes: "Todos log-only, exit 0, nunca bloqueiam."
+
+    - area: "SessionStart hook chain"
+      before: "1 hook: claude-md-audit.js (token audit)"
+      after: "2 hooks: claude-md-audit.js + prp-session-validate.js (drift detection)"
+      risk: "low"
+      notes: "PRP validate <2s, nunca bloqueia."
+
+    - area: "Knowledge search (rag-lite.js)"
+      before: "Keyword match simples, 4 diretorios, sem TF-IDF"
+      after: "TF-IDF scoring + fuzzy match (1 char tolerancia) + 6 diretorios (+knowledge/, +skills/)"
+      risk: "low"
+      notes: "Backward compatible — mesma interface CLI."
+
+    - area: "Vault Obsidian"
+      before: "Nao existe. Knowledge dispersa em .claude/rules, docs/, .claude/prp/"
+      after: "Repo = vault Obsidian. 4 MOCs criados (principal, rules, patterns, maturity). Graph view funcional."
+      risk: "low"
+      notes: "Zero duplicacao. MOCs apenas linkam. .obsidian/ ignoravel por quem nao usa Obsidian."
+
+    - area: "Auto-eval scheduling"
+      before: "Manual (node scripts/auto-eval.js). Nunca roda sozinho."
+      after: "CronCreate session demo + documentacao /schedule para persistente. Routine doc criada."
+      risk: "low"
+      notes: "Persistente real requer /schedule (FB-AIOS-006)."
+
+  # ── WORKFLOW IMPACT ANALYSIS ──
+  workflow_impact:
+    - workflow: "/framing (Framing Gate v3)"
+      impact: "none"
+      changes: "Nenhum. Framing e para projetos novos, este brief e EVOLVE."
+    - workflow: "/sprint-exec"
+      impact: "low"
+      changes: "SessionStart hook ganha PRP auto-validate. Nao muda SDC nem QA gate. Novos hooks (PostToolUseFailure, TaskCompleted, SessionEnd) rodam passivamente — log only, nunca bloqueiam."
+    - workflow: "/sprint-close"
+      impact: "none"
+      changes: "Nenhum. Review/retro/deploy nao afetados."
+    - workflow: "/kanban-exec"
+      impact: "low"
+      changes: "Mesmo que sprint-exec: SessionStart com PRP validate. Hooks passivos adicionados."
+    - workflow: "/kanban-close"
+      impact: "none"
+      changes: "Nenhum. Close/retro/brownfield nao afetados."
+    - workflow: "/evolve-briefing"
+      impact: "low"
+      changes: "Adicionado passo obrigatorio 'Workflow Impact Analysis' ao final do fluxo (este brief ja inclui)."
+    - workflow: "/evolve-exec"
+      impact: "low"
+      changes: "Pre-flight pode consultar Obsidian vault para context. Routine de auto-eval roda independente (cloud). Nenhuma mudanca no SDC/QA/checkpoint flow."
+    - workflow: "/evolve-close"
+      impact: "none"
+      changes: "Nenhum. Review/retro/PO verdict nao afetados."
+
+  # ── GATE ──
+  gate:
+    checklist:
+      - field: "Problema claro e evidenciado"
+        status: "OK"
+        notes: "4 temas sub-N4, metrics verificaveis, riscos PRE-TESTADOS"
+      - field: "Valor de negocio articulado"
+        status: "OK"
+        notes: "N4.15→N4.4, auto-eval persistente, knowledge navegavel"
+      - field: "Escopo IN/OUT definido"
+        status: "OK"
+        notes: "5 stories IN; Context7/CronCreate/Agent Teams explicitamente OUT com justificativa"
+      - field: "Wave partitioning feito"
+        status: "OK"
+        notes: "2 waves: scheduling+hooks, obsidian knowledge"
+      - field: "Riscos documentados"
+        status: "OK"
+        notes: "4 riscos + 5 veto conditions. 3 riscos originais JA RESOLVIDOS por testes."
+      - field: "Dependencias mapeadas"
+        status: "OK"
+        notes: "FB-AIOS-004 (DONE). 3 dependencias externas VALIDADAS. 1 pendente (Obsidian MCP)."
+    score: "6/6"
+    verdict: "GO"
+    notes: |
+      Brief atualizado apos validacao pre-aprovacao (2026-04-20).
+      3 riscos criticos testados e resolvidos ANTES da aprovacao:
+      - Context7 → descartado, substituido por Obsidian vault + MCP
+      - Hook events falsos → substituidos por events reais confirmados
+      - CronCreate session-scoped → substituido por Routines (persistente)
+      Unico risco pendente: Obsidian MCP server (pesquisar disponibilidade).

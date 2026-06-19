@@ -1,0 +1,99 @@
+feature_brief: "FB-DESIGN-002"
+mode: "EVOLVE"
+current_wave: 3
+total_waves: 3
+stories_done: 8
+stories_total: 8
+status: "complete"
+
+wave_pulse:
+  wave_1:
+    broke: ["E1.3 bloqueado por Bash — fix manual"]
+    expensive: ["E1.1 — 89k tokens (5 DESIGN.md com 9 seções cada)"]
+    action: "Nada"
+  wave_2:
+    broke: []
+    expensive: []
+    action: "Nada"
+  wave_3:
+    broke: []
+    expensive: []
+    action: "MEMORY: 3/9 aesthetic families sem exemplo — próximo evolve pode cobrir"
+
+stories:
+  # Wave 1 — Exemplos + Bootstrap
+  - id: "E1.1"
+    title: "Importar 5 DESIGN.md Exemplos (Linear, Vercel, Stripe, Notion, Warp)"
+    wave: 1
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "E1.2"
+    title: "Criar Task design-bootstrap.md"
+    wave: 1
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "E1.3"
+    title: "Ghost Validation para /brand Squad"
+    wave: 1
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+
+  # Wave 2 — Brand Matching + Data Files
+  - id: "E2.1"
+    title: "Brand Matching: Identity Prism → Aesthetic Family Suggestion"
+    wave: 2
+    points: 5
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["E1.1"]
+  - id: "E2.2"
+    title: "Data Files /brand: Archetypes + Brand Guidelines Template"
+    wave: 2
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "E2.3"
+    title: "Connection /brand → /copy Squad"
+    wave: 2
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+
+  # Wave 3 — Validação
+  - id: "E3.1"
+    title: "Teste E2E: Pipeline DESIGN.md com Exemplos + Brand Matching"
+    wave: 3
+    points: 5
+    status: "Done"
+    agent: "@qa"
+    depends_on: ["E2.1", "E1.1"]
+  - id: "E3.2"
+    title: "Atualizar Maturity Scores /design + /brand pós FB-DESIGN-002"
+    wave: 3
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["E3.1"]
+
+summary:
+  total_points: 25
+  wave_1_points: 8
+  wave_2_points: 10
+  wave_3_points: 7
+  parallel_in_wave_1: ["E1.1", "E1.2", "E1.3"]
+  parallel_in_wave_2: ["E2.1", "E2.2", "E2.3"]
+
+committee_approval:
+  scout: "GO — absorve 40% restante do awesome-design-md"
+  pedro_valerio: "GO — ghost check /brand finalmente resolvido"
+  kai: "GO — 3 waves leves, sem impacto em workflows"
+  morgan: "GO — ROI alto, 8 stories, 25 pts"
+  date: "2026-04-21"

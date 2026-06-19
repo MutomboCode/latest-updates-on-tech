@@ -1,0 +1,90 @@
+feature_brief: "FB-AIOS-003"
+mode: "EVOLVE"
+status: "approved"
+approved_by: "Rodrigo Conceicao (@po)"
+approved_date: "2026-04-20"
+
+current_wave: "DONE"
+total_waves: 2
+stories_done: 5
+stories_total: 5
+
+waves:
+  1:
+    name: "Governance + Coverage — Agent Hardening & Hooks Expansion"
+    status: "done"
+    date_completed: "2026-04-20"
+    stories:
+      - EVL3-1.auto-routing-aios-master
+      - EVL3-2.veto-conditions-analyst
+      - EVL3-3.hook-postcompact
+      - EVL3-4.hooks-userprompt-notification
+    points: 11
+    deps: []
+    notes: "Auto-routing (14 agents) + veto conditions + 3 hooks (PostCompact, UserPromptSubmit, Notification)"
+
+  2:
+    name: "Harness — Auto-Eval Routine"
+    status: "done"
+    date_completed: "2026-04-20"
+    stories:
+      - EVL3-5.auto-eval-routine
+    points: 3
+    deps: ["1"]
+    notes: "Auto-eval routine: benchmark + agentlint + coverage + QA health. Status: HEALTHY."
+
+totals:
+  waves_done: 2
+  waves_remaining: 0
+  points_total: 14
+  points_done: 14
+  estimated_hours: 8
+  actual_hours: ~1.5
+  completion_date: "2026-04-20"
+
+auto_eval:
+  status: "HEALTHY"
+  benchmark_delta: "0.0%"
+  hook_coverage: "10/26 (38.5%)"
+  agentlint_errors: 0
+  threshold: "20%"
+
+hooks_deployed:
+  before: 7   # SessionStart, PreCompact, PreToolUse(2), SubagentStart, SubagentStop, Stop
+  after: 10   # + PostCompact, UserPromptSubmit, Notification
+  hook_entries_before: 13
+  hook_entries_after: 16
+  coverage: "10/26 events (38.5%) — up from 7/26 (26.9%)"
+
+agents_modified:
+  aios-master:
+    - "whenToUse: routing table for 14 specialists"
+    - "customization: 5 veto conditions + routing rule"
+  analyst:
+    - "customization: 6 veto conditions (NEVER list)"
+    - "responsibility boundaries: primary + secondary"
+    - "handoff protocol: 4 handoff triggers defined"
+
+artifacts_created:
+  scripts:
+    - scripts/postcompact-validator.js
+    - scripts/user-prompt-submit.js
+    - scripts/notification-hook.js
+    - scripts/auto-eval.js
+  reports:
+    - .claude/auto-eval-report.md
+  stories:
+    - docs/stories/claude-code-scout/EVL3-1.auto-routing-aios-master.story.md
+    - docs/stories/claude-code-scout/EVL3-2.veto-conditions-analyst.story.md
+    - docs/stories/claude-code-scout/EVL3-3.hook-postcompact.story.md
+    - docs/stories/claude-code-scout/EVL3-4.hooks-userprompt-notification.story.md
+    - docs/stories/claude-code-scout/EVL3-5.auto-eval-routine.story.md
+  docs:
+    - docs/maturity-intelligence/claude-code/evolve/FB-AIOS-003.yaml
+    - docs/maturity-intelligence/claude-code/evolve/checkpoint-FB-AIOS-003.yaml
+
+gap_closure:
+  GAP-2_auto_routing: "CLOSED — routing table in @aios-master whenToUse"
+  GAP-5_auto_eval: "CLOSED — auto-eval.js routine with 4 checks + threshold"
+  GAP-6_hook_coverage: "PARTIALLY CLOSED — 38.5% (target was 50%, +11.6pp gained)"
+  estimated_maturity: "N4.6 (from N4.45)"

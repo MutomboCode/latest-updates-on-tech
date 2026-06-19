@@ -1,0 +1,124 @@
+feature_brief: "FB-AIOS-002"
+mode: "EVOLVE"
+status: "approved"
+approved_by: "Rodrigo Conceicao (@po)"
+approved_date: "2026-04-20"
+
+current_wave: "DONE"
+total_waves: 4
+stories_done: 5
+stories_total: 5
+
+prerequisites:
+  PRE-1:
+    description: "Hook template padrao (input/output/timeout/fallback/smoke)"
+    status: "done"
+    owner: "@dev"
+    artifact: "docs/maturity-intelligence/claude-code/evolve/hook-template-pattern.md"
+  PRE-2:
+    description: "Skill Brief handler-type-prompt para @dev"
+    status: "done"
+    owner: "@dev"
+    notes: "Implemented as command handler (stdin JSON). Prompt handler deferred — command sufficient for enforcement."
+  PRE-3:
+    description: "Kill switch procedure documentado"
+    status: "done"
+    owner: "@dev"
+    artifact: "docs/maturity-intelligence/claude-code/evolve/hook-template-pattern.md#kill-switch-procedure"
+  PRE-4:
+    description: "Rollback procedure documentado"
+    status: "done"
+    owner: "@dev"
+    artifact: "docs/maturity-intelligence/claude-code/evolve/hook-template-pattern.md#rollback-procedure"
+  PRE-5:
+    description: "Benchmark baseline capturado"
+    status: "done"
+    owner: "@dev"
+    artifact: ".claude/hooks-benchmark.json"
+
+waves:
+  1:
+    name: "Foundation — PreToolUse Guard"
+    status: "done"
+    date_completed: "2026-04-20"
+    stories:
+      - HKS-1.pretooluse-authority-guard
+    points: 5
+    deps: []
+    notes: "PreToolUse hook enforcing DEVOPS_EXCLUSIVE rules. LOG-ONLY default. BLOCK via env var."
+
+  2:
+    name: "Observability — Subagent Telemetry + Session Summary"
+    status: "done"
+    date_completed: "2026-04-20"
+    stories:
+      - HKS-2.subagent-start-stop-telemetry
+      - HKS-3.stop-session-summary
+    points: 6
+    deps: ["1"]
+    notes: "SubagentStart/Stop telemetry + Stop session summary. Master-Clone no longer blind."
+
+  3:
+    name: "Governance — AgentLint WARNING"
+    status: "done"
+    date_completed: "2026-04-20"
+    stories:
+      - HKS-4.agentlint-warning-mode
+    points: 3
+    deps: ["1"]
+    notes: "AgentLint in dry-run mode (not installed). Hook ready for when package available."
+
+  4:
+    name: "Hardening — Promote to BLOCK + Benchmark"
+    status: "done"
+    date_completed: "2026-04-20"
+    stories:
+      - HKS-5.promote-block-benchmark
+    points: 3
+    deps: ["1", "2", "3"]
+    notes: "BLOCK mode implemented. Benchmark: 367ms per Bash call (PASS < 500ms)."
+
+totals:
+  waves_done: 4
+  waves_remaining: 0
+  points_total: 17
+  points_done: 17
+  estimated_hours: 15
+  actual_hours: ~2
+  completion_date: "2026-04-20"
+
+benchmark:
+  per_bash_call_avg_ms: 367
+  per_other_tool_avg_ms: 208
+  verdict: "PASS"
+  threshold: 500
+
+hooks_deployed:
+  before: 3  # SessionStart, PreCompact, PostToolUse(6 entries)
+  after: 7   # + PreToolUse, SubagentStart, SubagentStop, Stop
+  hook_entries_before: 8
+  hook_entries_after: 13
+  coverage: "7/26 events (26.9%) — up from 3/26 (11.5%)"
+
+artifacts_created:
+  scripts:
+    - scripts/pretooluse-authority-guard.js
+    - scripts/subagent-telemetry.js
+    - scripts/stop-session-summary.js
+    - scripts/agentlint-hook.js
+    - scripts/hooks-benchmark.js
+  logs:
+    - .claude/hooks-audit.jsonl
+    - .claude/subagent-telemetry.jsonl
+    - .claude/agentlint-report.jsonl
+    - .claude/session-summaries/
+    - .claude/hooks-benchmark.json
+  docs:
+    - docs/maturity-intelligence/claude-code/evolve/FB-AIOS-002.yaml
+    - docs/maturity-intelligence/claude-code/evolve/hook-template-pattern.md
+  stories:
+    - docs/stories/claude-code-scout/HKS-1.pretooluse-authority-guard.story.md
+    - docs/stories/claude-code-scout/HKS-2.subagent-start-stop-telemetry.story.md
+    - docs/stories/claude-code-scout/HKS-3.stop-session-summary.story.md
+    - docs/stories/claude-code-scout/HKS-4.agentlint-warning-mode.story.md
+    - docs/stories/claude-code-scout/HKS-5.promote-block-benchmark.story.md

@@ -1,0 +1,113 @@
+# Project Management Maturity — Benchmark References by Segment
+# Research Date: 2026-03-26
+# Scout: /maturity:pm-scout
+# Sources: PMI Pulse 2024/2025, PM Solutions Benchmark, Standish CHAOS Report, Gartner PPM MQ
+# 10 temas: Metodologia, Governance/PMO, Portfolio, Resources, Risk, Stakeholders, Analytics, Agile, Digital Tools, Knowledge
+
+- segmento: "Tecnologia Global"
+  dominio: "pm"
+  referencia_publica: "Tecnologia Global"
+  scores: [5, 5, 4, 4, 4, 4, 5, 5, 5, 4]
+  fonte: "PMI Pulse 2024 (IT sector) + Gartner MQ Adaptive PM 2024"
+  justificativa: "Adocao mais equilibrada de Agile/Hybrid/Predictive. EPMOs com governanca estrategica completa e ferramentas PPM de ponta."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "FMCG / Bens de Consumo"
+  dominio: "pm"
+  referencia_publica: "FMCG"
+  scores: [4, 4, 4, 3, 3, 4, 3, 3, 4, 3]
+  fonte: "PMI Pulse 2024 + PM Solutions Benchmark 2014"
+  justificativa: "Frameworks hibridos para inovacao de produto. Governanca PMO fortalecida por ciclos Stage-Gate. KPI analytics crescente mas nao sistematizada."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Manufatura"
+  dominio: "pm"
+  referencia_publica: "Manufatura"
+  scores: [3, 3, 3, 3, 4, 3, 3, 2, 3, 3]
+  fonte: "PM Solutions 2014 + PMI Pulse 2024 (construction/manufacturing)"
+  justificativa: "Manufatura atrasa vs servicos tecnicos e financeiros. Menor adocao agil. Gestao de risco operacional robusta (ISO 31000)."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Varejo"
+  dominio: "pm"
+  referencia_publica: "Varejo"
+  scores: [3, 3, 3, 3, 3, 4, 3, 4, 4, 2]
+  fonte: "PMI Pulse 2024 + Standish CHAOS Report 2020"
+  justificativa: "Lidera adocao hibrida para transformacao digital. PMO emergente (nivel 2-3). Gestao do conhecimento e ponto critico por alta rotatividade."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Saude / Farma"
+  dominio: "pm"
+  referencia_publica: "Saude / Farma"
+  scores: [4, 3, 4, 3, 5, 4, 4, 3, 4, 4]
+  fonte: "Healthlink Advisors PMO Maturity 2023 + PMI Pulse 2024"
+  justificativa: "Frameworks regulatorios rigorosos (GxP, ICH Q10, FDA 21 CFR) elevam maturidade em metodologia e riscos. PMO tipicamente Level III."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Agronegocio"
+  dominio: "pm"
+  referencia_publica: "Agronegocio"
+  scores: [2, 2, 2, 3, 3, 3, 2, 2, 2, 2]
+  fonte: "SpringerLink PM maturity in project-based organizations 2025"
+  justificativa: "Menor maturidade formal em PM. Gestao de projetos predominantemente informal e reativa. PMO formal e raro. Ferramentas digitais emergentes via AgTech."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Industria Pesada"
+  dominio: "pm"
+  referencia_publica: "Industria Pesada"
+  scores: [4, 4, 4, 4, 5, 3, 3, 2, 3, 3]
+  fonte: "PM Solutions 2014 (defence/petrochemical) + PMI Pulse 2024"
+  justificativa: "PM altamente estruturado por necessidade contratual e regulatoria. Gestao de riscos e tema de maior destaque. Metodologias ageis tem penetracao minima."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Financeiro / Bancos"
+  dominio: "pm"
+  referencia_publica: "Financeiro / Bancos"
+  scores: [5, 5, 5, 4, 5, 4, 5, 4, 5, 4]
+  fonte: "PMI/PwC PMO Maturity Index 2023 + PM Solutions 2014"
+  justificativa: "EPMOs estrategicos com governanca regulatoria robusta (Basel IV, DORA, IFRS 9). Portfolio management sofisticado. Analytics em tempo real."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Telecom"
+  dominio: "pm"
+  referencia_publica: "Telecom"
+  scores: [4, 4, 4, 4, 4, 3, 4, 3, 4, 3]
+  fonte: "PM Solutions Benchmark + PMI Pulse 2024"
+  justificativa: "Portfolios massivos de rollout de rede (5G, fibra) com PMOs estruturados. ~50% das telecoms atrasa em programas complexos — lideres diferenciam-se por governanca."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Energia"
+  dominio: "pm"
+  referencia_publica: "Energia"
+  scores: [4, 4, 4, 4, 5, 4, 4, 3, 4, 3]
+  fonte: "PMI Pulse 2024 + OPM3 cross-sector benchmark"
+  justificativa: "Projetos de capital de alta complexidade com rigor comparavel a industria pesada. Gestao de riscos impulsionada por HAZOP, HSE e conformidade regulatoria."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Logistica / 3PL"
+  dominio: "pm"
+  referencia_publica: "Logistica / 3PL"
+  scores: [3, 3, 3, 4, 3, 3, 3, 3, 4, 2]
+  fonte: "SpringerLink PM Maturity Transport & Logistics 2024 + PMI 2023"
+  justificativa: "PM estruturado para expansao de rede e automacao de warehouses. Capacidade de recursos e tema mais maduro (operacoes 24/7). Gestao do conhecimento e lacuna critica."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"
+
+- segmento: "Governo / Publico"
+  dominio: "pm"
+  referencia_publica: "Governo / Publico"
+  scores: [3, 2, 2, 2, 3, 3, 2, 2, 2, 2]
+  fonte: "Standish CHAOS Report 2020 + P3M3 framework"
+  justificativa: "81% dos projetos de TI publicos extrapolam prazo; custo medio 3x acima do privado. Governanca fragmentada por ciclos politicos e restricoes orcamentarias."
+  data_pesquisa: "2026-03-26"
+  status: "VALIDATED"

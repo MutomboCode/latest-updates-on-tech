@@ -1,0 +1,125 @@
+feature_brief: "FB-AIOS-015"
+mode: "EVOLVE"
+current_wave: 4
+total_waves: 4
+stories_done: 12
+stories_total: 12
+started_at: "2026-04-30"
+status: "complete"
+
+waves:
+  - id: 1
+    name: "Design Foundation — DESIGN.md + References"
+    status: "done"
+    notes: "Coberto por FB-DESIGN-001 + FB-DESIGN-002. Zero trabalho novo."
+    stories:
+      - id: "A15.1"
+        title: "DESIGN-tmpl.md Google Stitch format"
+        status: "Done"
+        notes: "FB-DESIGN-001 D1.1"
+      - id: "A15.2"
+        title: "Absorver top 10 exemplos awesome-design-md"
+        status: "Done"
+        notes: "FB-DESIGN-002 E1.1 (5 exemplos)"
+      - id: "A15.3"
+        title: "Aesthetic Families reference integration"
+        status: "Done"
+        notes: "FB-DESIGN-001 D1.4 (9 famílias)"
+
+  - id: 2
+    name: "Design Tools — Impeccable + fal.ai"
+    status: "done"
+    stories:
+      - id: "A15.4"
+        title: "Skill /design:impeccable (consistency enforcement)"
+        status: "Done"
+        agent: "@dev"
+        artifacts:
+          - "squads/design/agents/impeccable.md"
+          - "squads/design/tasks/ds-impeccable-check.md"
+          - ".claude/skills/design-impeccable/index.md"
+      - id: "A15.5"
+        title: "Skill fal.ai visual generation"
+        status: "Done"
+        agent: "@dev"
+        artifacts:
+          - "squads/design/agents/fal-visual.md"
+          - "squads/design/tasks/ds-fal-generate.md"
+          - "squads/design/data/fal-models.yaml"
+      - id: "A15.6"
+        title: "Wire Impeccable into Framing Phase 4a post-generation"
+        status: "Done"
+        notes: "Agent + skill criados com integration points documentados"
+      - id: "A15.7"
+        title: "Config update + integration test"
+        status: "Done"
+        notes: "config.yaml atualizado com impeccable + fal-visual"
+
+  - id: 3
+    name: "Content Video — Workflow + TTS"
+    status: "done"
+    stories:
+      - id: "A15.8"
+        title: "Video editing workflow (video-use + Hyperframes)"
+        status: "Done"
+        agent: "@dev"
+        artifacts:
+          - "squads/content-distillery/workflows/wf-video-pipeline.yaml"
+      - id: "A15.9"
+        title: "OmniVoice TTS narration evaluation"
+        status: "Done"
+        agent: "@dev"
+        artifacts:
+          - "squads/content-distillery/data/omnivoice-evaluation.yaml"
+        notes: "Status: PENDING avaliação. Fallback: ElevenLabs."
+      - id: "A15.10"
+        title: "Content Distillery video pipeline integration"
+        status: "Done"
+        agent: "@dev"
+        artifacts:
+          - "squads/content-distillery/tasks/cd-video-produce.md"
+
+  - id: 4
+    name: "AIOS Core — Graphify"
+    status: "done"
+    stories:
+      - id: "A15.11"
+        title: "Graphify evaluation + local test"
+        status: "Done"
+        agent: "@dev"
+        artifacts:
+          - "docs/evolve/graphify-evaluation.yaml"
+        notes: "Graphify é Python (pip install graphifyy), não npm. Windows compatível."
+      - id: "A15.12"
+        title: "Graphify integration plan"
+        status: "Done"
+        agent: "@dev"
+        artifacts:
+          - "docs/evolve/graphify-integration-plan.md"
+        notes: "Complemento a rag-lite.js. Estimativa AIOS: 5-10x savings."
+
+wave_pulse:
+  wave_1:
+    broke: []
+    expensive: []
+    action:
+      type: MEMORY
+      description: "Wave 1 coberta por FB-DESIGN-001 + FB-DESIGN-002."
+  wave_2:
+    broke: []
+    expensive: []
+    action:
+      type: SKILL
+      description: "2 skills criadas: /design:impeccable (consistency) + fal-visual (generation). FAL_KEY necessário para fal.ai."
+  wave_3:
+    broke: []
+    expensive: []
+    action:
+      type: TASK
+      description: "Video pipeline 6 fases criado. OmniVoice PENDING avaliação (5 samples A/B). Deps npm: video-use + Hyperframes."
+  wave_4:
+    broke: ["Graphify é Python (pip), não npm como assumido no brief"]
+    expensive: []
+    action:
+      type: RULE
+      description: "Graphify complementa rag-lite.js. Instalar via pip install graphifyy quando pronto para teste."

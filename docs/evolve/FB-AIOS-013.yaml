@@ -1,0 +1,182 @@
+# Feature Brief — Absorção Huashu Design no /design Squad + Framing
+# EVOLVE Mode — AIOS Framework Enhancement
+
+feature_brief:
+  id: "FB-AIOS-013"
+  project: "aios-core"
+  created_at: "2026-04-27"
+  created_by: "@pm"
+  approved_by: "@po (Rodrigo)"
+  approved_at: "2026-04-27"
+  status: "approved"
+
+  # ── CONTEXTO HERDADO ──
+  inherits_from:
+    framing_approved: "N/A (meta-framework, sem framing formal)"
+    architecture: ".aios-core/development/agents/ + squads/design/ + squads/brand/"
+    prd: "N/A (evolve do framework)"
+
+  # ── PROBLEMA ──
+  problem:
+    statement: >
+      O /design squad (16 agents) é forte em estratégia (UX, design systems, brand handoff)
+      mas fraco em PRODUÇÃO de deliverables visuais. Phase 4a do Framing gera DESIGN.md (texto)
+      mas nenhum protótipo navegável. Phase 5.5 gera estratégia de slides mas não os slides.
+      Sprint Review HTML é funcional mas não design-quality.
+    impact: >
+      PO e stakeholders recebem specs textuais em vez de protótipos clicáveis.
+      Apresentações do Framing são manuais. Reviews são funcionais mas não profissionais.
+    evidence: >
+      Huashu Design (github.com/alchaincyf/huashu-design, 8k+ stars, v2.0) preenche exatamente
+      este gap: HTML-native design engine com protótipos, slides PPTX, motion MP4.
+      20 filosofias × 5 escolas de design. Análise Scout confirmou 0% overlap com brand squad
+      e complemento direto com @ux-design-expert.
+
+  # ── VALOR ──
+  value:
+    business: >
+      Framing produz protótipos navegáveis (high-fidelity) em vez de specs textuais.
+      Stakeholders veem e interagem antes de aprovar. Slides com motion para apresentações.
+    user: >
+      PO recebe protótipos clicáveis na Phase 4a. Sprint Reviews com qualidade de produção.
+      Phase 5.5 Storytelling gera slides HTML+PPTX profissionais automaticamente.
+    priority: "P2-Media"
+
+  # ── ESCOPO ──
+  scope:
+    in:
+      - "Instalar Huashu Design skill no projeto AIOS"
+      - "Criar agent wrapper /design:huashu com ativação via skill"
+      - "Conectar na Phase 4a do Framing: após DESIGN.md → protótipo HTML"
+      - "Conectar na Phase 5.5 do Framing: slides HTML+PPTX com motion"
+      - "Absorver 20 filosofias × 5 escolas no premium-design agent"
+      - "Absorver crítica radar 5-dimensões no design-review workflow"
+    out:
+      - "NÃO muda brand squad (Phase 3.5) — Huashu consome brand-identity-brief, não produz"
+      - "NÃO substitui @ux-design-expert — Huashu é PRODUCER, @ux é STRATEGIST"
+      - "NÃO muda Brand Asset Protocol (brand squad já tem 8 steps)"
+      - "NÃO inclui licença comercial — Personal Use Only, avaliar antes de uso em clientes"
+      - "NÃO inclui Figma round-trip ou 3D/physics"
+    estimated_stories: "6-12"
+    estimated_waves: "2"
+
+  # ── WAVE PARTITIONING ──
+  waves:
+    - id: 1
+      name: "Instalação + Agent Wrapper + Framing Wiring"
+      goal: >
+        Huashu instalado, /design:huashu operacional, conectado nas Phases 4a e 5.5
+        do Framing Gate v3. Protótipo HTML gerado a partir de DESIGN.md.
+      stories_estimate: "4-5"
+    - id: 2
+      name: "Enriquecimento Design + Review Quality"
+      goal: >
+        20 filosofias absorvidas no premium-design. Crítica 5-dimensões integrada
+        no design-review. Sprint Review HTML com qualidade Huashu.
+      stories_estimate: "3-4"
+
+  # ── RISCOS ──
+  risks:
+    - risk: "Licença Personal Use Only — uso comercial em projetos de clientes"
+      probability: "Media"
+      impact: "Alto"
+      mitigation: "Contatar autor (alchaincyf) para autorização. Avaliar antes de usar em projetos Apllos."
+    - risk: "SKILL.md em chinês — agent bilíngue mas pode gerar artefatos misturando idiomas"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Agent wrapper /design:huashu força pt-BR no output via system prompt."
+    - risk: "Context window — SKILL.md tem ~3000+ linhas, consome contexto significativo"
+      probability: "Alta"
+      impact: "Medio"
+      mitigation: "Ativar Huashu apenas quando necessário (Phase 4a/5.5), não como agent persistente."
+
+  # ── DEPENDENCIAS ──
+  dependencies:
+    technical:
+      - "npx skills add alchaincyf/huashu-design — instalação da skill"
+      - "squads/design/ — wrapper agent + task files"
+      - "framing-gate-v3.yaml — wiring nas Phases 4a e 5.5"
+      - "handoff-identity-prism-to-design-md.yaml — Huashu consome output deste handoff"
+    external:
+      - "GitHub: github.com/alchaincyf/huashu-design (repo público, MIT-like com restrição comercial)"
+
+  # ── GATE ──
+  gate:
+    checklist:
+      - field: "Problema claro e evidenciado"
+        status: "OK"
+      - field: "Valor de negocio articulado"
+        status: "OK"
+      - field: "Escopo IN/OUT definido"
+        status: "OK"
+      - field: "Wave partitioning feito"
+        status: "OK"
+      - field: "Riscos documentados"
+        status: "OK"
+      - field: "Dependencias mapeadas"
+        status: "OK"
+    score: "6/6"
+    verdict: "GO"
+    notes: >
+      Análise Scout CC001-CC007 aplicada. ADAPT (75% relevância).
+      Zero overlap com brand squad. Complemento direto @ux-design-expert.
+      Risco de licença deve ser avaliado antes de uso comercial.
+
+  # ── CHANGE SUMMARY (De → Para) ──
+  change_summary:
+    - area: "Phase 4a — UX Prototype (Framing Gate v3)"
+      before: "@ux-design-expert gera DESIGN.md (9 seções texto). Sem protótipo navegável."
+      after: "@ux gera DESIGN.md → /design:huashu gera protótipo HTML interativo (iPhone bezel, clicável)."
+      risk: "medium"
+      notes: "Adiciona step, não substitui. @ux continua como strategist."
+
+    - area: "Phase 5.5 — Storytelling Presentation"
+      before: "garr-reynolds define estratégia de slides. Produção manual ou genérica."
+      after: "garr-reynolds define estratégia → /design:huashu gera slides HTML+PPTX com motion design."
+      risk: "low"
+      notes: "Complemento. garr-reynolds foca em conteúdo/narrativa, Huashu em produção visual."
+
+    - area: "Design Direction (Phase 4a — brief vago)"
+      before: "premium-design agent com filosofias genéricas."
+      after: "20 filosofias × 5 escolas (Pentagram, Locomotive, Kenya Hara, etc.) com demos visuais."
+      risk: "low"
+      notes: "Enriquecimento de referências. Não muda fluxo."
+
+    - area: "Design Critique / Review"
+      before: "design-review-orchestration com checklist básico."
+      after: "Radar 5-dimensões (Philosophy Alignment, Visual Hierarchy, Craft, Functionality, Originality)."
+      risk: "low"
+      notes: "ADAPT — merge com sistema existente, não substitui."
+
+    - area: "Sprint Review HTML"
+      before: "HTML funcional (Nocturne Premium) gerado por @qa + /design."
+      after: "Possibilidade de gerar reviews com qualidade Huashu (motion, tipografia, layout premium)."
+      risk: "low"
+      notes: "Opcional. Nocturne Premium continua como default. Huashu como upgrade on-demand."
+
+  # ── WORKFLOW IMPACT ──
+  workflow_impact:
+    - workflow: "/framing"
+      impact: "medium"
+      changes: "Phase 4a adiciona step: DESIGN.md → Huashu → protótipo HTML. Phase 5.5 adiciona producer. Artefatos P4a +1 (prototype.html). Gate 4a checklist +1 (protótipo gerado)."
+    - workflow: "/sprint-exec"
+      impact: "none"
+      changes: "Nenhum — Huashu atua no framing, não no SDC."
+    - workflow: "/sprint-close"
+      impact: "low"
+      changes: "Review HTML pode usar Huashu como producer opcional (upgrade visual)."
+    - workflow: "/kanban-exec"
+      impact: "none"
+      changes: "Nenhum."
+    - workflow: "/kanban-close"
+      impact: "none"
+      changes: "Nenhum."
+    - workflow: "/evolve-briefing"
+      impact: "none"
+      changes: "Nenhum — template de brief não muda."
+    - workflow: "/evolve-exec"
+      impact: "none"
+      changes: "Nenhum."
+    - workflow: "/evolve-close"
+      impact: "none"
+      changes: "Nenhum."

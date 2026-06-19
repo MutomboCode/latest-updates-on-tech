@@ -1,0 +1,122 @@
+feature_brief: "FB-AIOS-011"
+mode: "EVOLVE"
+current_wave: 4
+total_waves: 4
+stories_done: 11
+stories_total: 11
+status: "complete"
+
+wave_pulse:
+  wave_1:
+    broke: []
+    expensive: ["A11.2 — secret scan self-enforcing bloqueou próprios testes, precisou whitelist"]
+    action: "HOOK: monitorar falsos positivos do secret scan nas próximas waves"
+  wave_2:
+    broke: []
+    expensive: ["A11.4 — token estimation por content.length/4 (sem token count real no stdin)"]
+    action: "MEMORY: atualizar budget-tracker quando Claude Code expor token counts no hook input"
+  wave_3:
+    broke: []
+    expensive: ["A11.6 — precompact-runner.js mais pesado (git diff + file read + yaml parse)"]
+    action: "RULE: se precompact >3s em repos grandes, adicionar cache de story ativa"
+  wave_4:
+    broke: []
+    expensive: ["A11.11 — Exec/Vision hardcoded no HTML divergiam da fórmula definida no legend, corrigidos"]
+    action: "MEMORY: Exec/Vision do magic-quadrant.html devem ser recalculados pela fórmula sempre que scores mudam"
+
+stories:
+  # Wave 1 — Safety Quick Wins
+  - id: "A11.1"
+    title: "Authority guard: default LOG → BLOCK"
+    wave: 1
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "A11.2"
+    title: "Secret scan hook — detectar credentials em commits"
+    wave: 1
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "A11.3"
+    title: "Dependency audit hook — npm audit pós-install"
+    wave: 1
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+
+  # Wave 2 — Safety Budget + Session Lock
+  - id: "A11.4"
+    title: "Budget ceiling — token counter por sessão"
+    wave: 2
+    points: 5
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "A11.5"
+    title: "Session lock — impedir 2 agents no mesmo scope"
+    wave: 2
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+
+  # Wave 3 — Continuity Semantic Checkpoint
+  - id: "A11.6"
+    title: "Semantic precompact — story + AC progress + decisions"
+    wave: 3
+    points: 5
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "A11.7"
+    title: "Framing Gate checkpoint — checkpoint.yaml para /framing"
+    wave: 3
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "A11.8"
+    title: "Post-resume hook — injetar contexto do último snapshot"
+    wave: 3
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["A11.6"]
+
+  # Wave 4 — Validação E2E + Score Update
+  - id: "A11.9"
+    title: "E2E: Simular violações authority + secret scan"
+    wave: 4
+    points: 3
+    status: "Done"
+    agent: "@qa"
+    depends_on: ["A11.1", "A11.2", "A11.3"]
+  - id: "A11.10"
+    title: "E2E: Simular crash + resume com semantic checkpoint"
+    wave: 4
+    points: 3
+    status: "Done"
+    agent: "@qa"
+    depends_on: ["A11.4", "A11.5", "A11.6", "A11.8"]
+  - id: "A11.11"
+    title: "Recalcular scores Safety + Continuity no Magic Quadrant"
+    wave: 4
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["A11.9", "A11.10"]
+
+summary:
+  total_points: 37
+  wave_1_points: 7
+  wave_2_points: 8
+  wave_3_points: 11
+  wave_4_points: 8
+  parallel_in_wave_1: ["A11.1", "A11.2", "A11.3"]
+  parallel_in_wave_2: ["A11.4", "A11.5"]
+  parallel_in_wave_3: ["A11.6", "A11.7"]
+  maturity_delta: "Safety 3.5→4.0, Continuity 4.0→4.5, Mean 4.33→4.38"

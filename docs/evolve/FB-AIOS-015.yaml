@@ -1,0 +1,202 @@
+# Feature Brief — Squad Enhancement: Design + Content + AIOS Core
+# EVOLVE Mode — Baseado em 11 Videos Claude Code Playlist
+# Knowledge Base: squads/content-distillery/data/claude-code-playlist-kb.md
+
+feature_brief:
+  id: "FB-AIOS-015"
+  project: "aios-core (cross-squad)"
+  created_at: "2026-04-30"
+  created_by: "@pm"
+  approved_by: "@po (Rodrigo)"
+  approved_at: "2026-04-30"
+  status: "approved"
+  blocked_by: ""
+
+  inherits_from:
+    framing_approved: "N/A (meta-framework, sem framing formal)"
+    architecture: ".aios-core/ + squads/ + .claude/skills/"
+    prd: "N/A (evolve multi-squad)"
+
+  problem:
+    statement: >
+      Playlist de 11 vídeos Claude Code revelou 3 ferramentas novas (Graphify, Impeccable,
+      Google Stitch DESIGN.md) e 4 oportunidades de CREATE/ADAPT que melhoram squads existentes.
+      Design squad tem 4 ações de alta prioridade não exploradas. Content Distillery não tem
+      workflow de vídeo. AIOS não usa Graphify (71.5x token reduction).
+    impact: >
+      Design: DESIGN-tmpl.md desatualizado vs padrão Google Stitch (indústria adotou YAML tokens).
+      Content: Zero capacidade de edição de vídeo ou TTS automatizado.
+      AIOS: rag-lite.js é o único mecanismo de navegação — Graphify complementaria com 71.5x menos tokens.
+    evidence: >
+      11 vídeos analisados (claude-code-playlist-kb.md). 8/11 validam AIOS (REUSE).
+      3/11 trazem CREATE/ADAPT: Graphify, Impeccable, Google Stitch.
+      awesome-design-md: 69 exemplos de DESIGN.md open-source.
+      18 squads mapeados: design (17 agents, 208 tasks), content-distillery (10 agents, 16 tasks).
+
+  value:
+    business: >
+      Design squad produz UI mais consistente (Impeccable enforcement).
+      Content Distillery ganha capacidade de vídeo (novo canal).
+      AIOS ganha eficiência de contexto (Graphify 71.5x).
+      Todos os squads ganham DESIGN.md padrão indústria.
+    user: >
+      Rodrigo recebe designs consistentes automaticamente.
+      Conteúdo visual/vídeo gerado sem ferramentas externas.
+      Navegação de codebase mais rápida e barata (menos tokens).
+    priority: "P2-Media"
+
+  scope:
+    in:
+      - "Wave 1: Atualizar DESIGN-tmpl.md com formato Google Stitch (YAML tokens + prose)"
+      - "Wave 1: Absorver top 10 exemplos do awesome-design-md para reference-models"
+      - "Wave 2: Criar skill /design:impeccable (design consistency enforcement)"
+      - "Wave 2: Criar skill de geração visual via fal.ai"
+      - "Wave 3: Criar workflow de edição de vídeo (video-use + Hyperframes)"
+      - "Wave 3: Avaliar OmniVoice para narração automática"
+      - "Wave 4: Avaliar Graphify como complemento a rag-lite.js"
+    out:
+      - "Higgsfield MCP — requer avaliação de infra Docker que não existe"
+      - "HeyGen avatars — custo alto, ROI incerto"
+      - "Plan mode enforcement via hook — avaliar mas não implementar sem dados"
+      - "Edição de vídeo em batch produção — escopo do workflow é pipeline, não volume"
+    estimated_stories: "12"
+    estimated_waves: "4"
+
+  waves:
+    - id: 1
+      name: "Design Foundation — DESIGN.md + References"
+      goal: "Atualizar template DESIGN.md para padrão Google Stitch. Absorver referências."
+      stories_estimate: 3
+      effort: "1 sessão"
+      dependencies: []
+    - id: 2
+      name: "Design Tools — Impeccable + fal.ai"
+      goal: "Criar 2 skills: consistency enforcement + geração visual."
+      stories_estimate: 4
+      effort: "2 sessões"
+      dependencies: ["Wave 1 (DESIGN-tmpl atualizado)"]
+    - id: 3
+      name: "Content Video — Workflow + TTS"
+      goal: "Pipeline de edição de vídeo + narração automática para Content Distillery."
+      stories_estimate: 3
+      effort: "2 sessões"
+      dependencies: []
+    - id: 4
+      name: "AIOS Core — Graphify"
+      goal: "Avaliar e integrar Graphify como complemento a rag-lite.js."
+      stories_estimate: 2
+      effort: "1 sessão"
+      dependencies: []
+
+  risks:
+    - risk: "Impeccable pode ter conflito com huashu-design existente"
+      probability: "Media"
+      impact: "Medio"
+      mitigation: "Impeccable como layer POST-geração, huashu como layer de criação."
+    - risk: "fal.ai gateway pode ter custos não previstos"
+      probability: "Media"
+      impact: "Baixo"
+      mitigation: "Free tier primeiro. Avaliar custos antes de integrar permanentemente."
+    - risk: "OmniVoice qualidade pode ser inferior a ElevenLabs para PT-BR"
+      probability: "Media"
+      impact: "Baixo"
+      mitigation: "Teste A/B com 5 samples antes de adotar."
+    - risk: "Graphify pode não funcionar bem com codebase Windows"
+      probability: "Baixa"
+      impact: "Medio"
+      mitigation: "Teste local antes de criar skill. Fallback: manter rag-lite.js only."
+
+  dependencies:
+    technical:
+      - "FB-AIOS-014 Waves 2-3 concluídas (não bloqueia, mas prioridade menor)"
+      - "fal.ai API key configurada para Wave 2"
+      - "video-use + Hyperframes npm packages para Wave 3"
+      - "Graphify npm package para Wave 4"
+    external:
+      - "awesome-design-md repo acessível para curadoria"
+      - "OmniVoice model download (~2GB)"
+
+  change_summary:
+    - area: "Design / DESIGN-tmpl.md"
+      before: "Template customizado sem YAML front matter. Sem referência a padrão indústria."
+      after: "Formato Google Stitch: YAML design tokens + prose rationale. 69 exemplos de referência absorvidos."
+      risk: "low"
+      notes: "Google open-sourced Stitch em 21/abr/2026. Padrão já adotado por Claude Code, Cursor, Kiro."
+
+    - area: "Design / Consistency Enforcement"
+      before: "Zero enforcement automático. huashu-design gera, mas não valida consistência."
+      after: "Skill /design:impeccable como post-generation check. Enforcement automático de design system."
+      risk: "medium"
+      notes: "Impeccable complementa, não substitui huashu-design."
+
+    - area: "Design / Geração Visual"
+      before: "Geração manual ou via prompts genéricos. Sem gateway unificado de modelos."
+      after: "Skill fal.ai: brief → Claude escolhe estilo → gera designs. Sub-agents paralelos."
+      risk: "low"
+      notes: "fal.ai agrega GPT Image 2, Flux, Kling num gateway."
+
+    - area: "Content Distillery / Vídeo"
+      before: "Zero capacidade de edição de vídeo. Pipeline apenas texto/frameworks."
+      after: "Workflow: raw → brand rules → cortes → motion → legendas → render. OmniVoice para narração."
+      risk: "medium"
+      notes: "Pipeline novo, requer validação de qualidade."
+
+    - area: "AIOS / Context Navigation"
+      before: "rag-lite.js (TF-IDF + fuzzy) é único mecanismo de busca local."
+      after: "Graphify complementa com representação gráfica do codebase (71.5x menos tokens)."
+      risk: "low"
+      notes: "Graphify como complemento, não substituição."
+
+  workflow_impact:
+    - workflow: "/framing"
+      impact: "low"
+      changes: "Phase 4a ganha validation step (Impeccable) pós-geração @huashu + DESIGN-tmpl atualizado (Google Stitch)"
+    - workflow: "/sprint-exec"
+      impact: "low"
+      changes: "Skills novas disponíveis para stories de design/conteúdo"
+    - workflow: "/sprint-close"
+      impact: "none"
+      changes: "Nenhum"
+    - workflow: "/kanban-exec"
+      impact: "low"
+      changes: "Skills novas disponíveis"
+    - workflow: "/kanban-close"
+      impact: "none"
+      changes: "Nenhum"
+    - workflow: "/evolve-briefing"
+      impact: "none"
+      changes: "Nenhum"
+    - workflow: "/evolve-exec"
+      impact: "low"
+      changes: "DESIGN-tmpl atualizado impacta stories que usam /design"
+    - workflow: "/evolve-close"
+      impact: "none"
+      changes: "Nenhum"
+
+  gate:
+    checklist:
+      - field: "Problema claro e evidenciado"
+        status: "OK"
+      - field: "Valor de negocio articulado"
+        status: "OK"
+      - field: "Escopo IN/OUT definido"
+        status: "OK"
+      - field: "Wave partitioning feito"
+        status: "OK"
+      - field: "Riscos documentados"
+        status: "OK"
+      - field: "Dependencias mapeadas"
+        status: "OK"
+    score: "6/6"
+    verdict: ""
+    notes: >
+      FB-AIOS-015 é P2 — executar APÓS FB-AIOS-014 estar completo.
+      Nenhum workflow com impact=high. Seguro para execução independente.
+      Waves 3 e 4 podem rodar em paralelo (sem dependência entre si).
+
+  timeline:
+    wave_1: "Após FB-AIOS-014 concluído (1 sessão)"
+    wave_2: "Sessão seguinte (2 sessões)"
+    wave_3: "Paralelo com Wave 4 se possível (2 sessões)"
+    wave_4: "Paralelo com Wave 3 (1 sessão)"
+    total: "~6 sessões ao longo de 3-4 semanas"

@@ -1,0 +1,346 @@
+id: FB-AIOS-009
+title: "Deep Diet + AIOX Gap Absorption — Hooks, Diet 12 Agents, T3/T5/T7/T9"
+project: claude-code-scout
+mode: EVOLVE
+status: approved
+created: "2026-04-20"
+author: "@pm (Morgan)"
+committee_consensus:
+  participants: ["Scout (tech)", "Pedro Valerio (processo)", "Kai (cadencia)", "Morgan (estrategia)", "Atlas (analyst)"]
+  date: "2026-04-20"
+  decisions:
+    - item: "Expand story-section-guard com status transitions enforcement"
+      votes: "5/5 GO"
+      caveat: "Nenhum"
+    - item: "Expand dor-gate-checker absorvendo 14 VETOs dos workflows"
+      votes: "5/5 GO"
+      caveat: "Nenhum"
+    - item: "Diet 12 agents restantes (remover enforcement coberto por hooks)"
+      votes: "5/5 GO"
+      caveat: "Nenhum"
+    - item: "Meta: se hook enforce, texto SAI dos agents"
+      votes: "5/5 GO"
+      caveat: "Princípio unânime — hooks são lei, agents são executores"
+    - item: "Absorb T3: orchestration-registry.js (wave-executor + parallel-monitor pattern)"
+      votes: "5/5 GO"
+      caveat: "Max 200 linhas. Extrair pattern essencial dos 31 modules AIOX, não portar."
+    - item: "Absorb T5: ids-gate.js (circuit-breaker + G4/G5 inline)"
+      votes: "4/5 GO"
+      caveat: "Atlas: G5 soft-block pode gerar falso positivo em prototyping. LOG mode primeiro."
+    - item: "Absorb T7: workflow-intelligence.js (learning registry + auto-suggest)"
+      votes: "5/5 GO"
+      caveat: "Sugere, nunca impõe. Dados de tool-usage.jsonl alimentam."
+    - item: "Absorb T9: ideation-engine.js (structured brainstorm + rag-lite)"
+      votes: "4/5 GO"
+      caveat: "Pedro Valério: só se tem veto conditions claras. Kai: OK se não infla ceremony."
+
+inherits:
+  stack: "Node.js scripts, Claude Code hooks, YAML"
+  squad: "maturity-assessment"
+
+# ─── PROBLEMA ───────────────────────────────────────────────────────────────
+
+problem: |
+  Após FB-007 (diet @dev + @qa) e FB-008 (structural uplift), 12 agents
+  ainda carregam ~5,102 linhas com enforcement hardcoded redundante:
+
+  1. story-section-guard.js valida seções mas NÃO valida status transitions
+  2. dor-gate-checker.js valida planning/exec mas NÃO absorve 14 VETOs espalhados
+  3. 12 agents (sm, po, architect, devops, agile-coach, analyst, methodology-advisor,
+     data-engineer, ux-design-expert, squad-creator, aios-master, pm) mantêm
+     texto de enforcement que hooks já cobrem ou podem cobrir
+
+  Padrão detectado: agents repetem regras que existem em .claude/rules/*.md
+  e scripts/*.js — duplicação gera divergência e infla context window.
+
+value: |
+  - Reduzir 5,102 → ~3,500 linhas nos 12 agents (-31%)
+  - Centralizar enforcement: hook enforce, agent executa
+  - Liberar ~1,600 tokens de context window por agent activation
+  - Fechar 4 gaps estruturais vs AIOX: T3 (+0.25), T5 (+0.25), T7 (+0.25), T9 (+0.25)
+  - Score estrutural: 4.61 → 4.8+ (ultrapassar AIOX definitivamente)
+  - Princípio: REUSE hooks existentes > duplicar em texto
+  - Princípio AIOX: ADAPT patterns (não portar código) — max 200 linhas/script
+
+# ─── ESCOPO ─────────────────────────────────────────────────────────────────
+
+scope:
+  in:
+    - "Expand story-section-guard.js: +status transition validation (Draft→Ready→InProgress→InReview→Done)"
+    - "Expand dor-gate-checker.js: absorver 14 VETOs de workflow-execution.md + agile-coach"
+    - "Diet @sm (273 linhas → ~190): remover enforcement coberto por hooks"
+    - "Diet @po (321 → ~220): remover duplicação de checklist rules"
+    - "Diet @architect (460 → ~320): remover enforcement coberto por rules/"
+    - "Diet @devops (498 → ~350): remover duplicação de git authority"
+    - "Diet @agile-coach (588 → ~400): remover VETOs migrados para dor-gate"
+    - "Diet @analyst (306 → ~210): remover enforcement redundante"
+    - "Diet @methodology-advisor (493 → ~340): remover rules hardcoded"
+    - "Diet @data-engineer (481 → ~330): remover enforcement coberto"
+    - "Diet @ux-design-expert (481 → ~330): remover enforcement coberto"
+    - "Diet @squad-creator (328 → ~230): remover duplicações"
+    - "Diet @aios-master (478 → ~330): remover enforcement delegado a hooks"
+    - "Diet @pm (395 → ~270): remover duplicação de workflow rules"
+
+    - "Absorb T3: Orchestration registry — wave-executor + parallel-monitor pattern em script AIOS"
+    - "Absorb T5: IDS verification gates — circuit-breaker + gate validation no hook pipeline"
+    - "Absorb T7: Workflow intelligence — learning registry (pattern frequency → auto-suggest)"
+    - "Absorb T9: Ideation engine — structured brainstorm prompts integrados ao rag-lite"
+
+  out:
+    - "Criar novos hook EVENTS (apenas expandir existentes + criar scripts)"
+    - "Modificar workflow-execution.md ou outros .claude/rules/"
+    - "Alterar funcionalidade dos agents (só remover texto redundante)"
+    - "Tocar em @dev ou @qa (já dietados no FB-007)"
+    - "Modificar tasks ou templates"
+    - "Recriar AIOX inteiro (REUSE > ADAPT > CREATE — absorver padrões, não copiar)"
+
+# ─── WAVES ──────────────────────────────────────────────────────────────────
+
+waves:
+  - id: 1
+    name: "Hook Expansion — Absorver VETOs"
+    stories:
+      - "EVL9-1: story-section-guard +status transitions (Draft→Ready→InProgress→InReview→Done)"
+      - "EVL9-2: dor-gate-checker +14 VETOs absorption (ceremony sequence, sprint gate, brownfield)"
+    rationale: "Hooks devem cobrir ANTES de remover texto dos agents. Ordem: enforce primeiro, diet depois."
+
+  - id: 2
+    name: "Agent Deep Diet — 12 Agents"
+    stories:
+      - "EVL9-3: Diet Wave A — @sm + @po + @analyst + @squad-creator (4 menores)"
+      - "EVL9-4: Diet Wave B — @architect + @devops + @pm + @aios-master (4 médios)"
+      - "EVL9-5: Diet Wave C — @agile-coach + @methodology-advisor + @data-engineer + @ux-design-expert (4 maiores)"
+    rationale: "Agrupar por tamanho. Menores primeiro = quick wins + validar padrão. Maiores por último = mais texto para remover."
+
+  - id: 3
+    name: "AIOX Gap Absorption — T3, T5, T7, T9"
+    stories:
+      - "EVL9-6: Orchestration Registry (T3) — scripts/orchestration-registry.js com wave-executor pattern + parallel-monitor + task routing"
+      - "EVL9-7: IDS Verification Gates (T5) — scripts/ids-gate.js com circuit-breaker + G4/G5 gates inline no hook pipeline"
+      - "EVL9-8: Workflow Intelligence (T7) — scripts/workflow-intelligence.js com learning registry (pattern frequency tracking → auto-suggest next action)"
+      - "EVL9-9: Ideation Engine (T9) — scripts/ideation-engine.js com structured brainstorm prompts integrados ao rag-lite search"
+    rationale: "REUSE > ADAPT > CREATE. Absorver padrões do AIOX (31 modules orchestration, IDS gates, workflow learning, ideation) como scripts leves no AIOS. Não copiar — extrair essência."
+
+# ─── RISCOS ─────────────────────────────────────────────────────────────────
+
+risks:
+  - id: R1
+    description: "Diet excessivo pode remover contexto útil para agent behavior"
+    mitigation: "Regra: só remover ENFORCEMENT text (vetos, blocks, rules). NUNCA remover persona, voice DNA, thinking DNA, ou scope."
+    severity: medium
+
+  - id: R2
+    description: "Hook expansion pode criar false positives em status transitions"
+    mitigation: "LOG mode primeiro (exit 0). BLOCK mode só após 1 sprint sem false positives."
+    severity: medium
+
+  - id: R3
+    description: "14 VETOs no dor-gate podem ser over-eager"
+    mitigation: "Threshold: só VETOs com 'ABSOLUTO' ou 'BLOQUEIO' migram. Advisory stays in docs."
+    severity: low
+
+  - id: R4
+    description: "Absorção AIOX pode virar over-engineering (31 modules → 1 script)"
+    mitigation: "ADAPT: extrair pattern essencial, não portar código. Max 200 linhas por script. Se > 200 → split."
+    severity: medium
+
+  - id: R5
+    description: "IDS gates podem adicionar latência aos hooks"
+    mitigation: "Circuit-breaker com timeout 2s. On timeout → warn-and-proceed (graceful degradation)."
+    severity: low
+
+# ─── DEPENDÊNCIAS ───────────────────────────────────────────────────────────
+
+dependencies:
+  - "FB-AIOS-007 (Done) — hooks infrastructure, story-section-guard, dor-gate-checker, agent diet pattern"
+  - "FB-AIOS-008 (Done) — recovery expansion, search filters, predictive stuck, eval hypothesis"
+  - "scripts/story-section-guard.js existe e funcional (seções por role)"
+  - "scripts/dor-gate-checker.js existe e funcional (planning/exec detection)"
+  - ".claude/rules/workflow-execution.md contém VETOs documentados"
+  - ".claude/rules/story-lifecycle.md contém status transitions"
+
+# ─── MÉTRICAS DE SUCESSO ────────────────────────────────────────────────────
+
+success_metrics:
+  - metric: "Total agent lines (12 remaining)"
+    before: "5,102"
+    target: "~3,500 (-31%)"
+  - metric: "VETOs enforced by hooks"
+    before: "3 (planning/exec detection)"
+    target: "17 (+14 absorbed from workflows)"
+  - metric: "Status transitions enforced"
+    before: "0 (manual only)"
+    target: "5 (Draft→Ready→InProgress→InReview→Done — LOG mode)"
+  - metric: "T4 Hooks coverage"
+    before: "17/28 (61%)"
+    target: "17/28 (61%) — expanding existing, not new events"
+  - metric: "T10 Harness score"
+    before: "4.5"
+    target: "4.75"
+  - metric: "T3 Orchestration score"
+    before: "4.75"
+    target: "5.0 (orchestration-registry.js absorve wave-executor pattern)"
+  - metric: "T5 Quality Gates score"
+    before: "4.5"
+    target: "4.75 (IDS gates G4/G5 inline no pipeline)"
+  - metric: "T7 Workflows score"
+    before: "4.75"
+    target: "5.0 (workflow-intelligence learning registry)"
+  - metric: "T9 Knowledge score"
+    before: "4.5"
+    target: "4.75 (ideation engine + rag-lite integration)"
+  - metric: "Maturity média"
+    before: "4.61"
+    target: "4.8+ (fechar gaps AIOX + diet + hooks)"
+
+# ─── CHANGE SUMMARY (DE → PARA) ────────────────────────────────────────────
+
+change_summary:
+  - area: "story-section-guard.js"
+    before: "Valida seções editadas por role (AC, scope → @po only; File List → @dev only)"
+    after: "+Status transition enforcement: detecta mudanças de Status field, valida progressão legal (Draft→Ready→InProgress→InReview→Done), LOG mode"
+    risk: "medium"
+    notes: "LOG mode primeiro. Backward transitions bloqueadas (Pedro Valério: nada volta)."
+
+  - area: "dor-gate-checker.js"
+    before: "Detecta 3 comandos (sprint-exec, sprint-close, planning). Valida retro + stories Ready + brief."
+    after: "+14 VETOs: ceremony sequence (retro before planning), sprint gate (E2E before review), brownfield (every 4 sprints), freeze scope, QA sprint gate pre-reqs"
+    risk: "low"
+    notes: "Só VETOs ABSOLUTOS migram. Advisory permanece em docs."
+
+  - area: "12 agent files"
+    before: "5,102 linhas totais. Enforcement hardcoded: veto conditions, blocking rules, status rules repetidas dos .claude/rules/"
+    after: "~3,500 linhas. Agents mantêm: persona, voice DNA, thinking DNA, scope, commands, dependencies. Removido: enforcement text coberto por hooks/rules."
+    risk: "medium"
+    notes: "Padrão FB-007: @dev -59 linhas, @qa -73 linhas. Escalar para 12 agents."
+
+  - area: "Context window per activation"
+    before: "Agent ativado carrega ~400-590 linhas incluindo enforcement redundante"
+    after: "Agent ativado carrega ~190-400 linhas (só persona + behavior + commands)"
+    risk: "low"
+    notes: "Libera ~1,600 tokens médios. Hooks enforce em background sem consumir context."
+
+  - area: "Orchestration (T3 gap)"
+    before: "Pattern documentado em agent-authority.md (Master-Clone-Specialist). Sem registry runtime."
+    after: "scripts/orchestration-registry.js: wave-executor pattern, parallel-monitor, task routing com fallback. Absorve essência dos 31 modules AIOX."
+    risk: "medium"
+    notes: "Max 200 linhas. Extrair pattern, não portar. AIOX tem 31 files = over-engineering para AIOS."
+
+  - area: "IDS Gates (T5 gap)"
+    before: "ids-principles.md documenta G1-G6 mas enforcement é manual/aspiracional."
+    after: "scripts/ids-gate.js: circuit-breaker (2s timeout) + G4 (dev context reminder) + G5 (new entity without registry = WARN). Graceful degradation."
+    risk: "low"
+    notes: "G4 informational (não bloqueia). G5 soft-block com override. Timeout = warn-and-proceed."
+
+  - area: "Workflow Intelligence (T7 gap)"
+    before: "Workflows definidos em workflow-execution.md. Sem learning ou auto-suggest."
+    after: "scripts/workflow-intelligence.js: tracking de frequência (qual workflow após qual), auto-suggest next action baseado em histórico. Persiste em .claude/workflow-patterns.jsonl."
+    risk: "low"
+    notes: "Sugere, nunca impõe. Dados de tool-usage.jsonl alimentam. Pattern: 'após sprint-exec, 80% roda qa-gate'."
+
+  - area: "Ideation Engine (T9 gap)"
+    before: "rag-lite.js busca knowledge. Sem structured brainstorm ou ideation prompts."
+    after: "scripts/ideation-engine.js: structured brainstorm templates (5 Whys, SCAMPER, Assumption Mapping) integrados ao rag-lite. Comando: node scripts/ideation-engine.js 'problema'."
+    risk: "low"
+    notes: "Standalone script. Usa rag-lite como backend de busca. Output: structured suggestions com referências."
+
+# ─── WORKFLOW IMPACT ────────────────────────────────────────────────────────
+
+workflow_impact:
+  - workflow: "/framing"
+    impact: "none"
+    changes: "Nenhum — agents mantêm funcionalidade, só perdem texto redundante"
+
+  - workflow: "/sprint-exec"
+    impact: "low"
+    changes: "dor-gate-checker absorve VETOs que antes eram responsabilidade do agent lembrar"
+
+  - workflow: "/sprint-close"
+    impact: "low"
+    changes: "dor-gate-checker valida ceremony sequence automaticamente"
+
+  - workflow: "/kanban-exec"
+    impact: "low"
+    changes: "Mesmos hooks expandidos. Agents dietados funcionam igual."
+
+  - workflow: "/kanban-close"
+    impact: "low"
+    changes: "Ceremony sequence enforcement via hook"
+
+  - workflow: "/evolve-briefing"
+    impact: "none"
+    changes: "Nenhum"
+
+  - workflow: "/evolve-exec"
+    impact: "low"
+    changes: "Agents dietados. Hooks enforce. Funcionalidade idêntica."
+
+  - workflow: "/evolve-close"
+    impact: "none"
+    changes: "Nenhum"
+
+# ─── DIET RULES (PROTOCOL) ─────────────────────────────────────────────────
+
+diet_protocol:
+  principle: "Se hook enforce, texto SAI do agent"
+
+  remove_categories:
+    - category: "Veto conditions hardcoded"
+      example: "VETO: Sprint Planning sem Sprint Goal = planning inválido"
+      reason: "dor-gate-checker.js agora enforce via hook"
+    - category: "Status transition rules"
+      example: "Status progride: Draft → Ready → InProgress..."
+      reason: "story-section-guard.js agora enforce via hook"
+    - category: "Authority rules duplicated from agent-authority.md"
+      example: "@dev não pode editar AC, @po não pode editar File List"
+      reason: "story-section-guard.js + agent-authority.md enforce"
+    - category: "Workflow rules duplicated from workflow-execution.md"
+      example: "SDC Phase 3: implement, then CodeRabbit..."
+      reason: "workflow-execution.md é source of truth, agent segue"
+    - category: "Hook behavior descriptions"
+      example: "PostBash hook valida test results..."
+      reason: "Hook executa automaticamente, agent não precisa saber"
+
+  preserve_categories:
+    - "Persona, role, style, identity"
+    - "Voice DNA (signature phrases, never_says)"
+    - "Thinking DNA (frameworks, heuristics, diagnostic questions)"
+    - "Scope (what I do / don't do)"
+    - "Commands and dependencies"
+    - "Collaboration rules (who to delegate to)"
+    - "Core principles (1-liners, não enforcement blocks)"
+
+# ─── GATE NOTES ─────────────────────────────────────────────────────────────
+
+gate_notes: |
+  Nenhum workflow com impact=high.
+  Todos impactos são LOW (enforcement MIGRA para hooks, não desaparece).
+  Diet não altera funcionalidade — apenas remove texto redundante.
+  Comitê 5/5 unânime em todas as decisões.
+  Princípio central aprovado: "hook enforce, agent executa."
+
+# ─── VALIDAÇÃO PO ───────────────────────────────────────────────────────────
+
+po_validation:
+  checklist:
+    - item: "Problema evidenciado com dados"
+      status: "GO"
+      notes: "5,102 linhas com enforcement redundante documentado. Pattern confirmado no FB-007."
+    - item: "Valor de negócio claro"
+      status: "GO"
+      notes: "-31% linhas, +14 VETOs em hooks, +status enforcement. Context window savings."
+    - item: "Escopo IN/OUT definido"
+      status: "GO"
+      notes: "5 stories, 2 waves. IN/OUT claro. Não toca dev/qa já dietados."
+    - item: "Riscos documentados com mitigação"
+      status: "GO"
+      notes: "3 riscos medium/low. LOG mode antes de BLOCK. Preserve protocol claro."
+    - item: "Dependencies satisfeitas"
+      status: "GO"
+      notes: "FB-007 e FB-008 Done. Scripts existem e funcionam."
+    - item: "Waves partitioned"
+      status: "GO"
+      notes: "Wave 1: expand hooks PRIMEIRO. Wave 2: diet DEPOIS (ordem correta)."
+  score: "6/6"
+  verdict: "GO"
+  status: "approved"

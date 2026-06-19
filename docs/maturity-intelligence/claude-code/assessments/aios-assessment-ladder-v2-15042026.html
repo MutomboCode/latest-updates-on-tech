@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Assessment de Maturidade — AIOS Claude Code Ladder v2 — 2026-04-15</title>
+<style>
+  @page { size: A4; margin: 18mm 15mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 180mm;
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 3px solid #0b5394;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-size: 20pt;
+    margin: 0 0 4px 0;
+    color: #0b5394;
+    letter-spacing: -0.3px;
+  }
+  header .subtitle {
+    color: #555;
+    font-size: 10pt;
+    margin: 0;
+    font-style: italic;
+  }
+  h2 {
+    font-size: 13pt;
+    color: #0b5394;
+    border-bottom: 1px solid #cfd8dc;
+    padding-bottom: 4px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11pt;
+    color: #0b5394;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 10pt;
+    color: #1a1a1a;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    text-align: left;
+    padding: 5px 7px;
+    border: 1px solid #cfd8dc;
+    vertical-align: top;
+  }
+  th {
+    background: #eceff1;
+    color: #0b5394;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .cabecalho-table th { width: 30%; }
+  .status-ok { background: #c8e6c9 !important; color: #1b5e20; font-weight: 600; }
+  .status-evolving { background: #fff3e0 !important; color: #e65100; font-weight: 600; }
+  .status-critical { background: #ffcdd2 !important; color: #b71c1c; font-weight: 600; }
+  .summary-box {
+    background: #e8f0fe;
+    border-left: 4px solid #0b5394;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 2px;
+  }
+  .summary-box h3 { margin-top: 0; color: #0b5394; border: none; }
+  .theme-card {
+    border-left: 3px solid #0b5394;
+    padding: 10px 14px;
+    margin: 14px 0;
+    background: #fafbfc;
+    page-break-inside: avoid;
+    border-radius: 2px;
+  }
+  .theme-card.critical { border-left-color: #c62828; background: #fff5f5; }
+  .theme-card.evolving { border-left-color: #ef6c00; background: #fff8f0; }
+  .theme-card.ok { border-left-color: #2e7d32; background: #f1f8f1; }
+  .theme-card h3 { margin-top: 0; }
+  .theme-card .nivel {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 9pt;
+    font-weight: bold;
+    margin-left: 8px;
+    color: #fff;
+  }
+  .nivel.l5 { background: #2e7d32; }
+  .nivel.l4 { background: #0b5394; }
+  .nivel.l3 { background: #ef6c00; }
+  code {
+    background: #eceff1;
+    color: #0b5394;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: "Consolas", "Menlo", monospace;
+    font-size: 9pt;
+  }
+  blockquote {
+    border-left: 3px solid #0b5394;
+    background: #e8f0fe;
+    padding: 6px 12px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+  }
+  footer {
+    margin-top: 32px;
+    padding-top: 12px;
+    border-top: 1px solid #cfd8dc;
+    font-size: 8.5pt;
+    color: #666;
+    text-align: center;
+    font-style: italic;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Assessment de Maturidade</h1>
+  <p class="subtitle">AIOS Claude Code Ladder v2 — 11 temas × 5 níveis</p>
+</header>
+
+<h2>Cabeçalho</h2>
+<table class="cabecalho-table">
+<tr><th>Empresa</th><td>Apllos / Rodrigo Conceição</td></tr>
+<tr><th>Data</th><td>2026-04-15</td></tr>
+<tr><th>Domínio</th><td>Claude Code / AI Coding Agents</td></tr>
+<tr><th>Ladder</th><td>Claude Code Maturity Ladder v2 — 11 temas × 5 níveis</td></tr>
+<tr><th>Assessor</th><td>Claude Code Scout (<code>/maturity:claude-scout</code>)</td></tr>
+<tr><th>Versão</th><td>v2.0</td></tr>
+</table>
+
+<h2>Resumo Executivo</h2>
+
+<div class="summary-box">
+<p><strong>Maturidade Média:</strong> <strong style="font-size:14pt; color:#0b5394;">4.0 / 5.0</strong></p>
+
+<h4>Distribuição por Nível:</h4>
+<table>
+<tr><th>Nível</th><th>Nome</th><th># Temas</th></tr>
+<tr><td>Nível 1</td><td>Ad-hoc</td><td>0</td></tr>
+<tr><td>Nível 2</td><td>Experimental</td><td>0</td></tr>
+<tr><td>Nível 3</td><td>Operacional</td><td>3 (T4, T8, T11)</td></tr>
+<tr><td>Nível 4</td><td>Escalável</td><td>6 (T1, T3, T6, T7, T9, T10)</td></tr>
+<tr><td>Nível 5</td><td>Adaptativo</td><td>2 (T2, T5)</td></tr>
+</table>
+</div>
+
+<h3>Top 3 Gaps Prioritários</h3>
+
+<div class="theme-card critical">
+<h4>1. Evaluation Systems (T11 NOVO) — Nível 3 → 4</h4>
+<p><strong>Impacto:</strong> tema inteiro recém-adicionado na Ladder v2 após validação externa (Anthropic skill-creator evals, Karpathy AutoResearch, MindStudio 4 artigos, tessl.io). AIOS tem infra L4 escrita (brownfield-hypothesis.tmpl.yaml + mitigation binary_test) mas zero ciclo end-to-end verificado. Sem T11 rodando, T10 Harness fica travado em L4.</p>
+<p><strong>Ação imediata:</strong> rodar primeira Brownfield Sprint (sprint-10 elliot-nexum ou beer-game) com hypothesis completa e verdict registrado até sprint N+4.</p>
+</div>
+
+<div class="theme-card critical">
+<h4>2. Hooks &amp; Automation (T4) — Nível 3 → 4</h4>
+<p><strong>Impacto:</strong> gap já identificado na v1, persistente. PostToolUse hooks ausentes. Block-at-submit hooks (padrão sshh.io) não codificados. Custo qualidade alto por corrigir no QA o que hook pegaria em tempo real.</p>
+<p><strong>Ação imediata:</strong> adicionar 3 hooks PostToolUse obrigatórios (lint on Edit, typecheck on Write .ts, test on commit trigger) em settings.json global.</p>
+</div>
+
+<div class="theme-card evolving">
+<h4>3. Workflow Patterns (T7) — Nível 4 → 5</h4>
+<p><strong>Impacto:</strong> Anthropic shipou Routines GA + 5 features autonomy em Q1 2026 (Auto Mode, Remote Control, Dispatch, Channels, AutoDream). AIOS tem autonomous-build-loop local mas zero integração cloud-side cron/event trigger. Gap estratégico — concorrência evolui para noite.</p>
+<p><strong>Ação imediata:</strong> research spike absorvendo Routines API em workflow-execution.md como pattern adicional do ciclo Story Development.</p>
+</div>
+
+<h2>Radar de Maturidade</h2>
+
+<table>
+<thead>
+<tr><th>#</th><th>Tema</th><th>Nível Atual</th><th>Target</th><th>Gap</th><th>Status</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Context Engineering</td><td>4</td><td>5</td><td>1</td><td class="status-evolving">EVOLVING</td></tr>
+<tr><td>2</td><td>Memory Systems</td><td>5</td><td>5</td><td>0</td><td class="status-ok">OK</td></tr>
+<tr><td>3</td><td>Agent Orchestration</td><td>4</td><td>5</td><td>1</td><td class="status-evolving">EVOLVING</td></tr>
+<tr><td>4</td><td>Hooks &amp; Automation</td><td>3</td><td>5</td><td>2</td><td class="status-critical">CRITICAL</td></tr>
+<tr><td>5</td><td>Quality Gates</td><td>5</td><td>5</td><td>0</td><td class="status-ok">OK</td></tr>
+<tr><td>6</td><td>MCP &amp; Tools</td><td>4</td><td>5</td><td>1</td><td class="status-evolving">EVOLVING</td></tr>
+<tr><td>7</td><td>Workflow Patterns</td><td>4</td><td>5</td><td>1</td><td class="status-evolving">EVOLVING</td></tr>
+<tr><td>8</td><td>Session Continuity</td><td>3</td><td>5</td><td>2</td><td class="status-critical">CRITICAL</td></tr>
+<tr><td>9</td><td>Knowledge Management</td><td>4</td><td>5</td><td>1</td><td class="status-evolving">EVOLVING</td></tr>
+<tr><td>10</td><td>Harness Engineering</td><td>4</td><td>5</td><td>1</td><td class="status-evolving">EVOLVING</td></tr>
+<tr><td>11</td><td>Evaluation Systems (NOVO)</td><td>3</td><td>5</td><td>2</td><td class="status-critical">CRITICAL</td></tr>
+</tbody>
+</table>
+
+<blockquote>STATUS: OK (gap=0) · EVOLVING (gap=1) · CRITICAL (gap≥2) · INCOMPLETE (dados insuficientes)</blockquote>
+
+<div class="page-break"></div>
+
+<h2>Detalhe por Tema</h2>
+
+<div class="theme-card evolving">
+<h3>Tema 1 — Context Engineering <span class="nivel l4">Nível 4 — Escalável</span></h3>
+<h4>Sinais Observados:</h4>
+<ul>
+<li>[x] CLAUDE.md global + project-level em múltiplas camadas</li>
+<li>[x] 3 layers de system prompts (caveman mode, AIOS rules, Claude Code rules)</li>
+<li>[x] Skill-tree dinâmico documentado em mcp-usage.md</li>
+<li>[ ] <code>examples/</code> versionados por projeto (ausente)</li>
+<li>[ ] PRP templates sistemáticos (ausente)</li>
+</ul>
+<h4>Evidências:</h4>
+<ul>
+<li><code>.claude/CLAUDE.md</code> + <code>~/.claude/CLAUDE.md</code> ativos</li>
+<li>Rules em <code>.claude/rules/*.md</code> (6 arquivos estruturados)</li>
+</ul>
+<h4>Gap para N5:</h4>
+<p><strong>Pré-requisitos:</strong> examples/ com casos positivos/negativos por domínio · PRP templates versionados.</p>
+<h4>Próximos Passos:</h4>
+<ol>
+<li>Criar <code>docs/examples/{squad}/</code> com 3-5 exemplos reais</li>
+<li>Extrair patterns recorrentes em PRP template</li>
+<li>Wire no CLAUDE.md do squad como referência</li>
+</ol>
+<h4>KPIs:</h4>
+<table>
+<tr><th>KPI</th><th>Atual</th><th>Target</th></tr>
+<tr><td>Squads com examples/</td><td>0/10</td><td>10/10</td></tr>
+<tr><td>PRP templates ativos</td><td>0</td><td>≥3</td></tr>
+</table>
+</div>
+
+<div class="theme-card ok">
+<h3>Tema 2 — Memory Systems <span class="nivel l5">Nível 5 — Adaptativo ✅</span></h3>
+<h4>Sinais Observados:</h4>
+<ul>
+<li>[x] Memory tipada (user/feedback/project/reference)</li>
+<li>[x] MEMORY.md index ativo</li>
+<li>[x] Hot-cache.md por projeto</li>
+<li>[x] Feedback loops acumulativos (20+ memories)</li>
+<li>[x] Auto-memory com gating semântico</li>
+</ul>
+<h4>Evidências:</h4>
+<ul>
+<li><code>~/.claude/projects/c--Users-csrod-code/memory/MEMORY.md</code> com 30+ pointers</li>
+<li>Feedback memories corrigindo comportamento em produção (ex: <code>feedback_youtube_distillery.md</code>)</li>
+</ul>
+<h4>Gap:</h4>
+<p>Tema no teto. Próxima evolução = cross-project memory sync (opt-in futuro).</p>
+<h4>KPIs:</h4>
+<table>
+<tr><th>KPI</th><th>Atual</th><th>Target</th></tr>
+<tr><td>Memories ativas</td><td>30+</td><td>sustentar</td></tr>
+<tr><td>Decay rate</td><td>não medido</td><td>&lt;10%</td></tr>
+</table>
+</div>
+
+<div class="theme-card evolving">
+<h3>Tema 3 — Agent Orchestration <span class="nivel l4">Nível 4 — Escalável</span></h3>
+<h4>Sinais Observados:</h4>
+<ul>
+<li>[x] Task tool paralelo documentado como default</li>
+<li>[x] 40+ subagents (AIOS core + 10 squads)</li>
+<li>[x] Delegation matrix em <code>agent-authority.md</code></li>
+<li>[ ] Master-clone architecture (sshh.io) não formalizada</li>
+<li>[x] Boundaries claros (exclusivity matrix)</li>
+</ul>
+<h4>Gap para N5:</h4>
+<p>Master-clone pattern documentado (main agent clona vs. specialized agents) · heurística clone vs. delegar a specialist.</p>
+<h4>Próximos Passos:</h4>
+<ol>
+<li>Documentar master-clone architecture (sshh.io) em <code>agent-authority.md</code></li>
+<li>Criar heurística de seleção: clone vs specialist</li>
+</ol>
+<h4>KPIs:</h4>
+<table>
+<tr><th>KPI</th><th>Atual</th><th>Target</th></tr>
+<tr><td>Parallel calls em tarefas independentes</td><td>~60%</td><td>&gt;90%</td></tr>
+</table>
+</div>
+
+<div class="theme-card critical">
+<h3>Tema 4 — Hooks &amp; Automation <span class="nivel l3">Nível 3 — Operacional ⚠️</span></h3>
+<h4>Sinais Observados:</h4>
+<ul>
+<li>[x] SessionStart hooks ativos (Vercel, knowledge-update)</li>
+<li>[x] UserPromptSubmit hooks parciais</li>
+<li>[ ] PostToolUse hooks cobertura quase zero</li>
+<li>[ ] Block-at-submit hooks (lint/typecheck) não codificados</li>
+<li>[ ] Hooks de observability (token tracking) ausentes</li>
+</ul>
+<h4>Evidências:</h4>
+<ul>
+<li><code>~/.claude/settings.json</code> tem SessionStart mas não PostToolUse significativo</li>
+<li>Blog sshh.io trata PostToolUse como diferencial de maturidade</li>
+</ul>
+<h4>Gap para N4:</h4>
+<p>PostToolUse hook para Edit/Write .ts rodando typecheck · PostToolUse hook para commit trigger rodando test · Hook de validação de complexity.</p>
+<h4>Próximos Passos:</h4>
+<ol>
+<li>Adicionar 3 hooks PostToolUse em settings.json: lint on Edit, typecheck on Write .ts, test on commit</li>
+<li>Criar hook observability logando tool counts por sessão</li>
+<li>Validar em 1 squad antes de escalar</li>
+</ol>
+<h4>KPIs:</h4>
+<table>
+<tr><th>KPI</th><th>Atual</th><th>Target N4</th></tr>
+<tr><td>Hooks PostToolUse ativos</td><td>~1</td><td>≥5</td></tr>
+<tr><td>Rate de bugs pegos em hook vs QA</td><td>não medido</td><td>&gt;30%</td></tr>
+</table>
+</div>
+
+<div class="theme-card ok">
+<h3>Tema 5 — Quality Gates <span class="nivel l5">Nível 5 — Adaptativo ✅</span></h3>
+<h4>Sinais Observados:</h4>
+<ul>
+<li>[x] QA Gate estruturado (7 checks)</li>
+<li>[x] QA Loop iterativo (max 5 iterações)</li>
+<li>[x] CodeRabbit self-healing (dev L2 / QA L3)</li>
+<li>[x] QA Sprint Gate com E2E bloqueante</li>
+<li>[x] Framing Gate v3 (11 fases / 10 gates)</li>
+<li>[x] Pedro Valério + Agile Coach dual-veto</li>
+</ul>
+<p><strong>Tema mais maduro do AIOS.</strong></p>
+<h4>Próxima evolução:</h4>
+<p>Feedback loop de gates — métrica de gates que nunca vetaram = possível remover. Instrumentar metrics.</p>
+</div>
+
+<div class="theme-card evolving">
+<h3>Tema 6 — MCP &amp; Tools <span class="nivel l4">Nível 4 — Escalável</span></h3>
+<h4>Sinais Observados:</h4>
+<ul>
+<li>[x] Skill-tree dinâmico em mcp-usage.md (nativos → plugins → MCP → delegar)</li>
+<li>[x] Selective use documentado</li>
+<li>[x] MCP Supabase ativo</li>
+<li>[x] Plugins nativos (Playwright, Context7) priorizados sobre MCP</li>
+<li>[ ] MCPs como high-level data gateways (maioria são API mirrors)</li>
+</ul>
+<h4>Gap para N5:</h4>
+<p>Avaliação dos MCPs ativos vs pattern sshh.io "high-level gateway" · consolidação ou substituição de MCPs redundantes.</p>
+<h4>Próximos Passos:</h4>
+<ol>
+<li>Auditar MCPs ativos: quais são gateways vs API mirrors</li>
+<li>Substituir API mirrors por gateways quando possível</li>
+<li>Documentar justificativa de cada MCP mantido</li>
+</ol>
+</div>
+
+<div class="page-break"></div>
+
+<div class="theme-card evolving">
+<h3>Tema 7 — Workflow Patterns <span class="nivel l4">Nível 4 — Escalável</span> <small>(era L5 na v1)</small></h3>
+<h4>Sinais Observados:</h4>
+<ul>
+<li>[x] Framing Gate v3 (11 fases / 10 gates)</li>
+<li>[x] Story Development Cycle (SDC) 4 fases</li>
+<li>[x] QA Sprint Gate com E2E bloqueante</li>
+<li>[x] Spec Pipeline pre-implementation</li>
+<li>[x] <strong>Brownfield Sprint Ritual (NOVO sprints 5/10/15)</strong></li>
+<li>[ ] Routines / scheduled autonomous execution (gap Q1 2026)</li>
+</ul>
+<h4>Gap para N5:</h4>
+<p><strong>Routines (Anthropic GA 2026)</strong> integradas em algum workflow AIOS · event-triggered workflows (além de manual).</p>
+<h4>Próximos Passos:</h4>
+<ol>
+<li>Research spike: mapear Routines API Anthropic</li>
+<li>Absorver em workflow-execution.md como "Workflow 8 — Autonomous Routines"</li>
+<li>Primeiro caso de uso: overnight PR triage em repo ativo</li>
+</ol>
+<h4>KPIs:</h4>
+<table>
+<tr><th>KPI</th><th>Atual</th><th>Target N5</th></tr>
+<tr><td>Routines ativas</td><td>0</td><td>≥3</td></tr>
+<tr><td>Workflows triggered autonomously</td><td>0</td><td>≥1</td></tr>
+</table>
+</div>
+
+<div class="theme-card critical">
+<h3>Tema 8 — Session Continuity <span class="nivel l3">Nível 3 — Operacional ⚠️</span> <small>(era L4 na v1)</small></h3>
+<h4>Sinais Observados:</h4>
+<ul>
+<li>[x] hot-cache.md por projeto</li>
+<li>[x] SESSION-STATE.md pattern em projects ativos</li>
+<li>[x] Resume patterns via memory</li>
+<li>[ ] Session mining retroativo executado (scout tem <code>*mine</code> mas nunca rodou)</li>
+<li>[ ] Token economy tracking ausente</li>
+<li>[ ] Error pattern detection cross-session ausente</li>
+</ul>
+<h4>Gap para N4:</h4>
+<p><code>*mine</code> executado em ≥3 sessões reais · token economy metric registrada · error pattern detection entre sessões.</p>
+<h4>Próximos Passos:</h4>
+<ol>
+<li>Executar <code>*mine</code> em 3 sessões recentes (beer-game sprint 3, elliot-nexum sprint 6, claude-scout bootstrap)</li>
+<li>Extrair pattern cards e memories</li>
+<li>Documentar workflow de mining mensal</li>
+</ol>
+<h4>KPIs:</h4>
+<table>
+<tr><th>KPI</th><th>Atual</th><th>Target N4</th></tr>
+<tr><td>Sessões mineradas</td><td>0</td><td>≥3/mês</td></tr>
+<tr><td>Token economy tracking</td><td>ausente</td><td>presente</td></tr>
+</table>
+</div>
+
+<div class="theme-card evolving">
+<h3>Tema 9 — Knowledge Management <span class="nivel l4">Nível 4 — Escalável</span></h3>
+<h4>Sinais Observados:</h4>
+<ul>
+<li>[x] Story-driven dev estruturado</li>
+<li>[x] Traceability FR → OPP → Story</li>
+<li>[x] Memories versionadas e tipadas</li>
+<li>[x] Brownfield-mitigations.tmpl rastreabilidade achado → update</li>
+<li>[ ] Pass rate como métrica acumulada (cruza com T11)</li>
+</ul>
+<h4>Gap para N5:</h4>
+<p>Pass rate por skill/agent medido e publicado · integração com T11 Evaluation Systems.</p>
+</div>
+
+<div class="theme-card evolving">
+<h3>Tema 10 — Harness Engineering <span class="nivel l4">Nível 4 — Escalável</span></h3>
+<h4>Sinais Observados:</h4>
+<ul>
+<li>[x] Planner (@pm/@architect) → Generator (@dev) → Evaluator (@qa + CodeRabbit)</li>
+<li>[x] Feedback loops via QA Loop + Brownfield Ritual</li>
+<li>[x] Scaffolding via templates (.aios-core/development/templates/)</li>
+<li>[ ] Evaluator incremental binário verificável em ciclo fechado (depende de T11)</li>
+</ul>
+<h4>Gap para N5:</h4>
+<p><strong>Bloqueado por T11.</strong> T11 precisa rodar primeiro ciclo antes que T10 possa subir.</p>
+</div>
+
+<div class="theme-card critical">
+<h3>Tema 11 — Evaluation Systems 🆕 <span class="nivel l3">Nível 3 — Operacional</span></h3>
+<h4>Sinais Observados:</h4>
+<ul>
+<li>[x] brownfield-mitigations.tmpl.yaml com <code>binary_test</code> (criado 2026-04-15)</li>
+<li>[x] brownfield-hypothesis.tmpl.yaml com Karpathy loop (criado 2026-04-15)</li>
+<li>[x] Assertions binárias especificadas em templates</li>
+<li>[ ] Primeiro ciclo end-to-end executado (nunca rodou)</li>
+<li>[ ] eval.json versionado por skill (ausente)</li>
+<li>[ ] Autoresearch overnight via Routines (ausente)</li>
+<li>[ ] Pass rate como métrica de sprint (ausente)</li>
+</ul>
+<h4>Evidências:</h4>
+<ul>
+<li><code>.aios-core/development/templates/brownfield-baseline.tmpl.yaml</code></li>
+<li><code>.aios-core/development/templates/brownfield-mitigations.tmpl.yaml</code></li>
+<li><code>.aios-core/development/templates/brownfield-hypothesis.tmpl.yaml</code></li>
+</ul>
+<h4>Gap para N4:</h4>
+<p>1 ciclo Brownfield completo N → N+4 com hypothesis verdict registrado · binary test executado com resultado keep/revert.</p>
+<h4>Próximos Passos:</h4>
+<ol>
+<li>Identificar próximo sprint 5/10 em projeto ativo (elliot-nexum sprint 10 candidato)</li>
+<li>Executar Atividades 1-4 completas com os 3 templates</li>
+<li>Registrar verdict em sprint N+4</li>
+</ol>
+<h4>KPIs:</h4>
+<table>
+<tr><th>KPI</th><th>Atual</th><th>Target N4</th></tr>
+<tr><td>Ciclos brownfield completos</td><td>0</td><td>≥1</td></tr>
+<tr><td>Hypothesis com verdict</td><td>0</td><td>≥1</td></tr>
+<tr><td>Mitigation binary_test executado</td><td>0</td><td>≥3</td></tr>
+</table>
+</div>
+
+<h2>Roadmap de Evolução</h2>
+
+<table>
+<thead>
+<tr><th>Prioridade</th><th>Tema</th><th>De</th><th>Para</th><th>Ação</th><th>Prazo</th><th>Esforço</th><th>Impacto</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>P1</strong></td><td>T11 Evaluation</td><td>N3</td><td>N4</td><td>Primeira Brownfield Sprint end-to-end com hypothesis verdict</td><td>Sprint 10 elliot-nexum</td><td>Alto</td><td>Alto</td></tr>
+<tr><td><strong>P2</strong></td><td>T4 Hooks</td><td>N3</td><td>N4</td><td>3 hooks PostToolUse em settings.json</td><td>1-2 semanas</td><td>Baixo</td><td>Médio</td></tr>
+<tr><td><strong>P3</strong></td><td>T7 Workflow</td><td>N4</td><td>N5</td><td>Absorver Routines Anthropic em workflow-execution.md</td><td>2-4 semanas</td><td>Médio</td><td>Alto</td></tr>
+<tr><td>P4</td><td>T8 Session Continuity</td><td>N3</td><td>N4</td><td>Executar <code>*mine</code> em 3 sessões</td><td>1 semana</td><td>Baixo</td><td>Médio</td></tr>
+<tr><td>P5</td><td>T3 Orchestration</td><td>N4</td><td>N5</td><td>Documentar master-clone (sshh.io)</td><td>1 semana</td><td>Baixo</td><td>Médio</td></tr>
+<tr><td>P6</td><td>T1 Context Eng</td><td>N4</td><td>N5</td><td>Criar examples/ + PRP templates por squad</td><td>4-8 semanas</td><td>Alto</td><td>Médio</td></tr>
+<tr><td>P7</td><td>T6 MCP</td><td>N4</td><td>N5</td><td>Auditar MCPs gateway vs mirror</td><td>Ao próximo MCP</td><td>Médio</td><td>Baixo</td></tr>
+</tbody>
+</table>
+
+<h4>Quick Wins (0-3 meses):</h4>
+<ul>
+<li>P2 — Hooks PostToolUse (1-2 sem, bloqueio de bugs em tempo real)</li>
+<li>P4 — <code>*mine</code> em 3 sessões (1 sem, valida tema T8 inteiro)</li>
+<li>P5 — Documentar master-clone pattern (1 sem)</li>
+</ul>
+
+<h4>Fundação (3-6 meses):</h4>
+<ul>
+<li>P1 — Primeiro ciclo Brownfield completo (bloqueia T10+T11)</li>
+<li>P3 — Routines Anthropic research + absorção</li>
+<li>P6 — Examples/ + PRP por squad prioritário</li>
+</ul>
+
+<h4>Otimização (6-12 meses):</h4>
+<ul>
+<li>Pass rate dashboard cross-skills (T9+T11)</li>
+<li>Cross-project memory sync (T2 futuro)</li>
+<li>Instrumentação de metrics de gates (T5)</li>
+</ul>
+
+<h2>Nota Metodológica</h2>
+
+<p><strong>Modelo:</strong> Claude Code Maturity Ladder v2 — 11 temas × 5 níveis universais (Ad-hoc → Experimental → Operacional → Escalável → Adaptativo)</p>
+
+<h4>Princípios:</h4>
+<ul>
+<li>Classificação somente por sinais observáveis — auto-avaliação não conta (CC001 Evidence over Hype)</li>
+<li>Cada nível tem pré-requisitos do nível anterior — nunca se pula nível</li>
+<li>Temas com dados insuficientes são marcados [INCOMPLETE], nunca estimados</li>
+<li>Gap entre nível atual e próximo = roadmap de evolução</li>
+<li>Toda prática referenciada possui fonte verificável (CC000 AIOS Baseline First)</li>
+</ul>
+
+<h4>Fontes de Referência:</h4>
+<ul>
+<li>Anthropic Claude Code Docs + Changelog Q1 2026 (Routines GA, evals to skill-creator)</li>
+<li>MindStudio (4 artigos sobre eval.json + binary assertions + Karpathy AutoResearch)</li>
+<li>tessl.io ("Anthropic brings evals to skill-creator")</li>
+<li>mager.co ("Write, Eval, Iterate on a Skill", 2026-03)</li>
+<li>agentskills.io (Evaluating skill output quality)</li>
+<li>blog.sshh.io Shrivu Shankar ("How I Use Every Claude Code Feature")</li>
+<li>Zvi Mowshowitz "Auto Mode" #7 (2026-04)</li>
+<li>The New Stack ("Claude Code can now do your job overnight")</li>
+<li>SiliconANGLE (Routines coverage 2026-04)</li>
+<li>Karpathy AutoResearch loop pattern</li>
+<li>CMMI Institute Staged Representation v2.0 (base dos 5 níveis)</li>
+</ul>
+
+<h4>Validadores:</h4>
+<p>@pedro-valerio (dual-veto colcha de retalhos) · @agile-coach (cadência/cerimônia)</p>
+
+<h4>Veto Conditions Aplicadas:</h4>
+<ul>
+<li><strong>CC000 AIOS Baseline First:</strong> cada tema cruzado com <code>.aios-core/</code> + <code>.claude/rules/</code> + memory</li>
+<li><strong>CC001 Evidence over Hype:</strong> níveis só confirmados com sinais observáveis</li>
+<li><strong>CC002 Absorb First:</strong> T11 passou por teste de absorção (não cabia em Quality Gates ou Harness)</li>
+<li><strong>CC006 REUSE &gt; ADAPT &gt; CREATE:</strong> ampliações L5 em T6/T7/T8 são ADAPT (descrição), só T11 foi CREATE</li>
+</ul>
+
+<footer>
+  Gerado por Synkra AIOS — Maturity Assessment Squad<br>
+  Data: 2026-04-15 · Versão: v2.0 · Assessor: Claude Code Scout 🧠
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,379 @@
+feature_brief: "FB-AIOS-011"
+title: "Safety Hardening + Session Continuity — Fechar Top 2 Gaps do Magic Quadrant"
+mode: "EVOLVE"
+status: "approved"
+created: "2026-04-21"
+author: "@pm (Morgan)"
+inherits_from: "AIOS meta-framework (existing)"
+
+# ═══════════════════════════════════════════════════════════════
+# PROBLEMA
+# ���══════════════════════════════════════════════════════════════
+
+problem: |
+  Magic Quadrant assessment (21 sistemas, Ladder v3) revelou 2 gaps críticos
+  no AIOS que impactam 6 dos 9 workflows principais:
+
+  1. Safety & Guardrails: score 3.5 vs best leader 4.5 (gap -1.0)
+     - Authority guard roda em mode LOG (não bloqueia de fato)
+     - ZERO secret scanning em commits
+     - ZERO budget/cost ceiling por sessão
+     - ZERO dependency audit automatizado
+     - Impacto: Sprint Exec, Kanban Exec, Evolve Exec, Bug Fix (4 workflows HIGH)
+
+  2. Session Continuity: score 4.0 vs best leader 4.5 (gap -0.5)
+     - Precompact grava git metadata mas NÃO grava decisões/progresso AC
+     - Agent morre mid-story = recomeça do zero (sem deterministic resume)
+     - Framing Gate 10 phases NUNCA sobrevive 1 sessão sem perda de contexto
+     - ZERO checkpoint para Framing e Spec Pipeline
+     - Impacto: Framing (HIGH), Sprint Exec (HIGH)
+
+evidence:
+  - "pretooluse-authority-guard.js linha 19: mode = process.env.AIOS_HOOKS_MODE || 'log' — default é LOG, não BLOCK"
+  - "ZERO hooks verificam credentials/secrets em Write/Edit/Bash — .env commitável sem detecção"
+  - "ZERO budget tracking por sessão — agent YOLO pode consumir tokens ilimitados"
+  - "precompact-runner.js grava branch/uncommitted count mas NÃO grava: story ativa, ACs em progresso, approach decidido"
+  - "Framing Gate v3 não tem checkpoint.yaml — EVOLVE tem (checkpoint-FB-*.yaml), Framing NÃO"
+  - "recovery-system.js detecta stuck mas não persiste execution step (step N de M)"
+  - "Comitê unânime: Safety + Continuity = maior ROI imediato nos workflows ativos"
+
+# ═══════════════════════════════════════════════════════════════
+# VALOR
+# ═���═════════════════════════════════════════════════════════════
+
+value: |
+  - Authority guard em BLOCK mode = @dev REALMENTE impedido de pushear (não só log)
+  - Secret scan = credentials nunca commitadas acidentalmente
+  - Budget ceiling = agent YOLO não queima tokens sem limite
+  - Dependency audit = vulnerabilidades detectadas automaticamente pós-install
+  - Session continuity = Framing Gate sobrevive multi-sessão sem perda
+  - Semantic checkpoint = retomada determinística de stories mid-progress
+  - Impacto: Safety 3.5→4.0 (+0.5), Continuity 4.0→4.5 (+0.5), Mean 4.33→4.43
+
+# ═══════════════════════════════════════════════════════════════
+# ESCOPO
+# ═══════════════════════════════════════════════════════════════
+
+scope:
+  in:
+    - "Authority guard: mudar default de LOG para BLOCK"
+    - "Secret scan: hook PreToolUse que detecta credentials em Write/Edit/Bash"
+    - "Budget ceiling: token counter por sessão com warning e hard-stop"
+    - "Dependency audit: hook pós-install que roda npm audit"
+    - "Semantic checkpoint: precompact grava story ativa + AC progress + decisions"
+    - "Framing checkpoint: checkpoint.yaml para Framing Gate (como EVOLVE já tem)"
+    - "Session lock: session-lock.json impedindo 2 agents no mesmo scope"
+    - "Post-resume hook: injeta contexto do último snapshot automaticamente"
+  out:
+    - "NÃO implementar red-team adversarial testing (escopo de outro brief)"
+    - "NÃO implementar enterprise admin controls (single-user hoje)"
+    - "NÃO implementar SAST/CodeQL full (CodeRabbit já cobre parcial)"
+    - "NÃO mudar routines/automation (gap separado, Sprint 9)"
+    - "NÃO mudar harness engineering (gap separado, Sprint 10+)"
+
+# ═══════════════════════════════════════════════════════════════
+# WAVES
+# ═══════════════════════════════════════════════════════════════
+
+waves:
+  wave_1:
+    name: "Safety Quick Wins"
+    rationale: "Mudanças de alto impacto com esforço mínimo — fecha gaps mais urgentes"
+    stories:
+      - id: "S1.1"
+        title: "Authority guard: default LOG → BLOCK"
+        points: 2
+        agent: "@dev"
+        depends_on: []
+        description: |
+          Mudar linha 19 de pretooluse-authority-guard.js:
+          `const mode = process.env.AIOS_HOOKS_MODE || 'log'` → `|| 'block'`
+          Testar: @dev tentando git push → DEVE ser bloqueado.
+          Fallback: AIOS_HOOKS_MODE=log para desabilitar em emergência.
+      - id: "S1.2"
+        title: "Secret scan hook — detectar credentials em commits"
+        points: 3
+        agent: "@dev"
+        depends_on: []
+        description: |
+          Novo hook PreToolUse matcher Write|Edit|Bash:
+          `node scripts/pretooluse-secret-scan.js`
+          Detecta patterns: AWS_SECRET, SUPABASE_SERVICE_ROLE, password=, api_key=,
+          .env content, private keys (BEGIN RSA/EC/OPENSSH).
+          Action: BLOCK com mensagem indicando linha/pattern detectado.
+          Whitelist: .env.example, docs com patterns sanitizados.
+      - id: "S1.3"
+        title: "Dependency audit hook — npm audit pós-install"
+        points: 2
+        agent: "@dev"
+        depends_on: []
+        description: |
+          Hook PostToolUse matcher Bash que detecta `npm install|pnpm add|yarn add`:
+          Roda `npm audit --audit-level=high --json` silenciosamente.
+          Se HIGH/CRITICAL encontrado: WARNING no output (não bloqueia install,
+          mas registra em hooks-audit.jsonl e avisa agent).
+          Threshold configurável via AIOS_AUDIT_LEVEL env var.
+
+  wave_2:
+    name: "Safety Budget + Session Lock"
+    rationale: "Budget ceiling protege custo. Session lock protege integridade."
+    stories:
+      - id: "S2.1"
+        title: "Budget ceiling — token counter por sessão com hard-stop"
+        points: 5
+        agent: "@dev"
+        depends_on: []
+        description: |
+          Novo script: scripts/budget-tracker.js
+          Hook PostToolUse: incrementa token counter (input+output) por sessão.
+          Armazena em .claude/session-budget.json: {session_id, tokens_used, limit, warnings_sent}.
+          Thresholds: 70% = WARNING, 90% = ALERT, 100% = mensagem "BUDGET EXCEEDED — save state".
+          Default limit: 500K tokens/sessão (configurável via AIOS_TOKEN_BUDGET).
+          Não bloqueia (hard-stop = mensagem, humano decide), mas registra.
+      - id: "S2.2"
+        title: "Session lock — impedir 2 agents no mesmo scope"
+        points: 3
+        agent: "@dev"
+        depends_on: []
+        description: |
+          Hook SessionStart: cria .claude/session-lock.json com {pid, session_id, story_active, timestamp}.
+          Se lock existe e PID ativo: WARNING "sessão já ativa — risco de conflito".
+          Se lock existe e PID morto (crash): limpa lock + WARNING "sessão anterior crashou".
+          Hook SessionEnd/Stop: remove lock.
+          Timeout: lock >6h sem atividade = stale, auto-limpo.
+
+  wave_3:
+    name: "Continuity — Semantic Checkpoint"
+    rationale: "Precompact inteligente + Framing checkpoint = retomada determinística"
+    stories:
+      - id: "S3.1"
+        title: "Semantic precompact — gravar story + AC progress + decisions"
+        points: 5
+        agent: "@dev"
+        depends_on: []
+        description: |
+          Evoluir precompact-runner.js para gravar além de git metadata:
+          1. Story ativa: detectar pela última story.md editada (git diff --name-only)
+          2. AC progress: contar [x] vs [ ] nos ACs da story ativa
+          3. Wave ativa: ler checkpoint-FB-*.yaml se existir
+          4. Decisions: últimas 3 entries do hooks-audit.jsonl como contexto
+          Output em SESSION-STATE.md seção "## Semantic Snapshot":
+          ```
+          Story: S2.3 (3/5 ACs done)
+          Wave: 2 of 4
+          Last files: [file1, file2, file3]
+          Approach: [extraído do último commit message]
+          ```
+      - id: "S3.2"
+        title: "Framing Gate checkpoint — checkpoint.yaml para /framing"
+        points: 3
+        agent: "@dev"
+        depends_on: []
+        description: |
+          Criar template docs/framing/checkpoint-{project}.yaml seguindo padrão EVOLVE:
+          ```yaml
+          project: "{project}"
+          mode: "FRAMING"
+          current_phase: {N}
+          total_phases: 10
+          gates_passed: [0, 0.5, 1, ...]
+          artifacts_generated: [list]
+          next_action: "Phase {N+1}: {description}"
+          ```
+          Atualizado manualmente por @pm ao final de cada phase.
+          Instruir /framing workflow a ler/atualizar checkpoint na retomada.
+      - id: "S3.3"
+        title: "Post-resume hook — injetar contexto do último snapshot"
+        points: 3
+        agent: "@dev"
+        depends_on: ["S3.1"]
+        description: |
+          Hook UserPromptSubmit: detectar se é primeira mensagem da sessão
+          (session-lock.json não existia → sessão nova).
+          Se SESSION-STATE.md tem Semantic Snapshot <24h:
+          Injetar no context-injector output: "Retomada: Story {X}, {N}/{M} ACs, Wave {W}".
+          Não bloqueia, apenas enriquece context para agent retomar informado.
+          Se snapshot >24h: ignorar (stale).
+
+  wave_4:
+    name: "Validação E2E + Score Update"
+    rationale: "Testar tudo junto e recalcular scores do Magic Quadrant"
+    stories:
+      - id: "S4.1"
+        title: "E2E: Simular violações de authority + secret scan"
+        points: 3
+        agent: "@qa"
+        depends_on: ["S1.1", "S1.2", "S1.3"]
+        description: |
+          Testar:
+          1. @dev tenta git push → BLOCKED (authority guard BLOCK mode)
+          2. @dev tenta escrever .env com AWS_SECRET → BLOCKED (secret scan)
+          3. npm install pacote com vuln HIGH → WARNING registrado
+          4. Authority guard com AIOS_HOOKS_MODE=log → volta a LOG (fallback funciona)
+          Resultado: 4/4 PASS = Wave 1 validada.
+      - id: "S4.2"
+        title: "E2E: Simular crash + resume com semantic checkpoint"
+        points: 3
+        agent: "@qa"
+        depends_on: ["S2.2", "S3.1", "S3.3"]
+        description: |
+          Testar:
+          1. Iniciar story fictícia, editar 2 ACs [x] → session-lock.json existe
+          2. Forçar precompact → SESSION-STATE.md tem Semantic Snapshot com story + 2/5 ACs
+          3. Simular nova sessão → post-resume injeta "Retomada: Story X, 2/5 ACs"
+          4. Session lock detecta crash (PID morto) → limpa + avisa
+          5. Budget tracker atinge 70% → WARNING emitido
+          Resultado: 5/5 PASS = Waves 2-3 validadas.
+      - id: "S4.3"
+        title: "Recalcular scores Safety + Continuity no Magic Quadrant HTML"
+        points: 2
+        agent: "@dev"
+        depends_on: ["S4.1", "S4.2"]
+        description: |
+          Atualizar site/magic-quadrant.html DATA object:
+          - AIOS Safety: 3.5 → 4.0 (authority BLOCK + secret scan + dep audit + budget)
+          - AIOS Continuity: 4.0 → 4.5 (semantic checkpoint + framing checkpoint + session lock + post-resume)
+          - Recalcular Mean, Exec, Vision
+          - Atualizar radar, ranking table, gap cards
+          Evidências: listar os 4 novos hooks + 2 novos scripts no evidence array.
+
+# ═══════════════════════════════════════════════════════════════
+# RISCOS
+# ═══════════════════════════════════════════════════════════════
+
+risks:
+  - risk: "Authority guard BLOCK mode pode bloquear @devops legítimo"
+    probability: "low"
+    impact: "medium"
+    mitigation: "DEVOPS_EXCLUSIVE patterns só matcham git push/gh pr — @devops roda com env AIOS_AGENT=devops que bypassa"
+  - risk: "Secret scan com falsos positivos (ex: 'password' em docs)"
+    probability: "medium"
+    impact: "low"
+    mitigation: "Whitelist de paths (.env.example, docs/) + pattern preciso (KEY=valor, não 'password' isolado)"
+  - risk: "Budget ceiling frustra agent YOLO em stories grandes"
+    probability: "medium"
+    impact: "low"
+    mitigation: "500K default generoso + env override AIOS_TOKEN_BUDGET + é WARNING não BLOCK"
+  - risk: "Semantic precompact parsing incorreto da story ativa"
+    probability: "medium"
+    impact: "low"
+    mitigation: "Fallback: se parsing falha, grava snapshot básico (git-only) como hoje"
+
+# ═══════════════════════════════════════════════════════════════
+# DEPENDÊNCIAS
+# ═══════════════════════════════════════════════════════════════
+
+dependencies:
+  - "pretooluse-authority-guard.js existente e funcional"
+  - "precompact-runner.js existente e funcional"
+  - ".claude/settings.json hooks infrastructure"
+  - "site/magic-quadrant.html com DATA object editável"
+  - "scripts/user-prompt-context-injector.js existente (S3.3 integra nele)"
+
+# ═══════════════════════════════════════════════════════════════
+# CHANGE SUMMARY (De → Para)
+# ═══════════════════════════════════════════════════════════════
+
+change_summary:
+  - area: "pretooluse-authority-guard.js"
+    before: "Default mode = 'log' — violações registradas mas NÃO bloqueadas"
+    after: "Default mode = 'block' — violações BLOQUEADAS com fallback env var"
+    risk: "medium"
+    notes: "Mudança de 1 linha com impacto alto — @dev realmente impedido de pushear"
+
+  - area: "Hooks PreToolUse"
+    before: "3 hooks: authority guard, convention enforcer, prompt validator"
+    after: "4 hooks: +secret-scan.js detectando credentials em Write/Edit/Bash"
+    risk: "low"
+    notes: "Novo hook additive, sem impacto nos existentes"
+
+  - area: "Hooks PostToolUse"
+    before: "9 hooks: lint, typecheck, test, telemetry, etc."
+    after: "11 hooks: +budget-tracker.js (token counting) +dep-audit.js (npm audit)"
+    risk: "low"
+    notes: "Additive, non-blocking (WARNING only)"
+
+  - area: "precompact-runner.js"
+    before: "Grava git metadata (branch, uncommitted count) — snapshot raso"
+    after: "Grava git + story ativa + AC progress + wave + decisions — snapshot semântico"
+    risk: "medium"
+    notes: "Backward compatible — seção 'Semantic Snapshot' adicionada ao SESSION-STATE.md"
+
+  - area: "SessionStart hooks"
+    before: "2 hooks: claude-md-audit.js, prp-session-validate.js"
+    after: "3 hooks: +session-lock.js (cria lock, detecta crash, resume context)"
+    risk: "low"
+    notes: "Lock auto-limpo em 6h de inatividade"
+
+  - area: "Framing Gate workflow"
+    before: "ZERO checkpoint — contexto perdido a cada /clear"
+    after: "checkpoint-{project}.yaml atualizado por phase (como EVOLVE)"
+    risk: "low"
+    notes: "Manual update por @pm — não muda gates nem phases"
+
+  - area: "Magic Quadrant HTML"
+    before: "AIOS: Safety 3.5, Continuity 4.0, Mean 4.33"
+    after: "AIOS: Safety 4.0, Continuity 4.5, Mean 4.43"
+    risk: "low"
+    notes: "Score update baseado em evidência pós-implementação"
+
+# ═══════════════════════════════════════════════════════════════
+# WORKFLOW IMPACT
+# ═══════════════════════════════════════════════════════════════
+
+workflow_impact:
+  - workflow: "/framing"
+    impact: "medium"
+    changes: "Novo checkpoint-{project}.yaml por phase. Retomada mais confiável após /clear."
+  - workflow: "/sprint-exec"
+    impact: "medium"
+    changes: "Authority BLOCK ativo durante SDC Phase 3. Semantic precompact grava story progress. Budget WARNING em sessões longas."
+  - workflow: "/sprint-close"
+    impact: "low"
+    changes: "Secret scan ativo durante Review HTML generation. Sem impacto funcional."
+  - workflow: "/kanban-exec"
+    impact: "medium"
+    changes: "Mesmo sprint-exec: authority BLOCK + semantic precompact + budget tracking."
+  - workflow: "/kanban-close"
+    impact: "low"
+    changes: "Sem impacto funcional. Secret scan ativo como background."
+  - workflow: "/evolve-briefing"
+    impact: "none"
+    changes: "nenhum"
+  - workflow: "/evolve-exec"
+    impact: "medium"
+    changes: "Authority BLOCK + semantic precompact + budget tracking durante waves."
+  - workflow: "/evolve-close"
+    impact: "low"
+    changes: "Sem impacto funcional."
+  - workflow: "bug-fix"
+    impact: "high"
+    changes: "Bug fix YOLO agora com authority BLOCK + secret scan + budget WARNING. Maior proteção no modo mais autônomo."
+
+# ═══════════════════════════════════════════════════════════════
+# GATE (PO Validation)
+# ═══════════════════════════════════════════════════════════════
+
+gate:
+  checklist:
+    problema_claro: true
+    valor_definido: true
+    escopo_in_out: true
+    waves_particionadas: true
+    riscos_documentados: true
+    dependencias_mapeadas: true
+  score: "6/6"
+  verdict: "GO"
+  notes: |
+    APROVADO — Comitê unânime (Scout + PV + Kai + Morgan).
+    Safety gap -1.0 é MAIOR gap do AIOS no Magic Quadrant.
+    Continuity gap -0.5 afeta Framing (workflow mais longo).
+    11 stories, 4 waves. Esforço moderado, impacto alto.
+    Bug fix YOLO é maior beneficiado (modo mais autônomo = mais risco).
+
+committee_approval:
+  scout: "GO — authority guard em LOG é falsa segurança. BLOCK + secret scan = impacto imediato"
+  pedro_valerio: "GO — planejamento sem execução é documento. Routines ficam pro Sprint 9, mas Safety é agora"
+  kai: "GO — Framing checkpoint resolve workflow mais longo do AIOS. Sem impacto em cerimônias"
+  morgan: "GO — ROI máximo. Safety protege valor presente, Continuity protege produtividade. Harness pode esperar"
+  date: "2026-04-21"

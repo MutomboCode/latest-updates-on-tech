@@ -1,0 +1,121 @@
+feature_brief: "FB-DESIGN-001"
+mode: "EVOLVE"
+current_wave: 3
+total_waves: 3
+stories_done: 11
+stories_total: 11
+status: "complete"
+
+wave_pulse:
+  wave_1:
+    broke: []
+    expensive: ["D1.2 — 149k tokens, 109 tool uses (7 agent format complexity)"]
+    action: "RULE: ghost fix agrupar por formato de agent, não por tier"
+  wave_2:
+    broke: []
+    expensive: []
+    action: "MEMORY: handoff spec referência pendente — absorver no E2E"
+  wave_3:
+    broke: ["D3.2 agent bloqueado por permissões — fix manual"]
+    expensive: []
+    action: "RULE: agents que editam .claude/rules/ precisam permissão explícita"
+
+stories:
+  # Wave 1 — Fundação
+  - id: "D1.1"
+    title: "Criar DESIGN.md Template (9 Seções)"
+    wave: 1
+    points: 5
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "D1.2"
+    title: "Corrigir Ghost Commands /design (Tier 0-1)"
+    wave: 1
+    points: 5
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "D1.3"
+    title: "Corrigir Ghost Commands /design (Tier 2 + Orchestrator)"
+    wave: 1
+    points: 5
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["D1.2"]
+  - id: "D1.4"
+    title: "Criar Aesthetic Families Taxonomy"
+    wave: 1
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+
+  # Wave 2 — Integra��ão
+  - id: "D2.1"
+    title: "Adicionar Phase 3.5 (Brand Identity) ao Framing Gate v3"
+    wave: 2
+    points: 8
+    status: "Done"
+    agent: "@dev"
+    depends_on: []
+  - id: "D2.2"
+    title: "DESIGN.md Obrigatório no Framing Gate Phase 4a"
+    wave: 2
+    points: 5
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["D1.1", "D2.1"]
+  - id: "D2.3"
+    title: "Handoff Spec: Identity Prism → DESIGN.md"
+    wave: 2
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["D1.1", "D2.1"]
+  - id: "D2.4"
+    title: "Atualizar Connections design/config.yaml e brand/config.yaml"
+    wave: 2
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["D2.1"]
+
+  # Wave 3 — Validação
+  - id: "D3.1"
+    title: "Teste E2E: Framing Gate com Brand + DESIGN.md"
+    wave: 3
+    points: 5
+    status: "Done"
+    agent: "@qa"
+    depends_on: ["D2.1", "D2.2", "D2.3"]
+  - id: "D3.2"
+    title: "Atualizar workflow-execution.md com Phase 3.5"
+    wave: 3
+    points: 3
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["D2.1", "D2.2"]
+  - id: "D3.3"
+    title: "Atualizar Maturity Ladder Score /design + /brand"
+    wave: 3
+    points: 2
+    status: "Done"
+    agent: "@dev"
+    depends_on: ["D3.1"]
+
+summary:
+  total_points: 46
+  wave_1_points: 18
+  wave_2_points: 18
+  wave_3_points: 10
+  parallel_in_wave_1: ["D1.1", "D1.2", "D1.4"]
+  parallel_in_wave_2: ["D2.1"]
+  parallel_in_wave_3: ["D3.1", "D3.2"]
+
+committee_approval:
+  scout: "GO"
+  pedro_valerio: "GO — 3 veto conditions incorporadas"
+  kai: "GO — Phase 3.5 paralela confirmada"
+  morgan: "GO — wave 1 first, validate, then wave 2"
+  date: "2026-04-21"

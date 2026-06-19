@@ -1,0 +1,267 @@
+feature_brief:
+  id: "FB-AIOS-006"
+  project: "claude-code-aios"
+  created_at: "2026-04-20"
+  created_by: "@pm"
+  approved_by: "Rodrigo Conceicao (@po)"
+  approved_at: "2026-04-20"
+  status: "approved"
+
+  # ── CONTEXTO HERDADO ──
+  inherits_from:
+    previous_evolve_5: "docs/maturity-intelligence/claude-code/evolve/checkpoint-FB-AIOS-005.yaml"
+    ladder_v2: "squads/maturity-assessment/agents/claude-code-scout.md"
+    aiox_research: "ADE Guide (SynkraAI/aiox-core) — 7 Epics analisados"
+    gap_analysis: "Assessment v2 — T10 Harness (N4.0→N4.5 target) + T11 Scheduling (N3.5→N4.0 target)"
+
+  # ── ORIGEM ──
+  origin:
+    source: "Scout *assess --vs aiox — ADE Epic 4/5 como gaps T10 Harness"
+    committee_verdict: |
+      Scout: Recovery (Epic 5) e unico gap real. Worktree/Spec/QA Loop ja existem no AIOS.
+      PV: Recovery SIM — fluxo unidirecional, max 3 tentativas, nao sobreescreve QA aprovado. 1 step no SDC, NAO workflow novo.
+      Kai: Nao impacta cerimonias. Precisa log de recovery no Story Log. Velocity +15-20% estimada.
+      Morgan: ROI alto. Recovery primeiro, stuck-detector segundo, memory auto terceiro. NAO tudo junto.
+    priorities:
+      P1: "T10 Harness — Recovery System (stuck-detect + rollback + retry max 3)"
+      P2: "T11 Scheduling — /schedule real deployed (auto-eval persistente)"
+      P3: "T10 Harness — Pattern extractor leve (memory auto-capture pós-story)"
+
+  # ── PROBLEMA ──
+  problem:
+    statement: |
+      AIOS atingiu N4.12 (v2 ladder) mas T10 Harness e T11 Scheduling limitam evolucao:
+      1. T10 Harness (N4.0) — Sem recovery automatico. Agent falha mid-task = humano intervem.
+         ~20% das stories travam em algum ponto. Sem stuck-detector, loop infinito passa despercebido.
+      2. T11 Scheduling (N3.5) — CronCreate e session-only (7 dias max). /schedule documentado mas
+         NAO deployed. Auto-eval nao roda sozinho de verdade.
+      3. T10 Harness (N4.0) — Patterns descobertos durante execucao nao sao capturados automaticamente.
+         PRP existe mas precisa humano adicionando entries manualmente.
+    impact: |
+      - Recovery ausente: velocity reduzida, humano intervem em 20% das stories
+      - Scheduling nao-persistente: auto-eval manual, degradacao nao detectada entre sessoes
+      - Pattern capture manual: conhecimento se perde, PRP fica desatualizado
+      - Score T10 estagnado em N4.0 (falta auto-correcao e cadencia)
+    evidence:
+      - "Zero recovery attempts logged (nenhum mecanismo existe)"
+      - "CronCreate session-only confirmado (teste 2026-04-20, job fb32e9c5)"
+      - "/schedule nao executed (apenas documentado em routine-auto-eval.md)"
+      - "PRP entries adicionadas manualmente (11 entries, 5 evolve cycles = ~2 por ciclo)"
+      - "ADE Epic 5 do AIOX implementa recovery-tracker + stuck-detector + rollback-manager"
+
+  # ── VALOR ──
+  value:
+    business: |
+      Recovery automatico = velocity +15-20% (menos stories travadas).
+      Scheduling real = harness auto-evolutivo verdadeiro (detecta degradacao sem humano).
+      Pattern capture = PRP auto-alimentado (compound learning).
+      T10: N4.0→N4.5. T11: N3.5→N4.0. Score geral: N4.12→~N4.35.
+    user: |
+      Rodrigo ganha: menos intervencoes em stories travadas,
+      auto-eval rodando de verdade toda semana (cloud),
+      PRP crescendo sozinho com patterns aprendidos.
+    priority: "P1-Alta"
+
+  # ── ESCOPO ──
+  scope:
+    in:
+      - "Recovery step no SDC Phase 3: stuck-detect → rollback → retry (max 3) → escalate"
+      - "Story Log format para recovery: recovery: [attempt N: reason, action, result]"
+      - "Scheduling real: /schedule deployed com auto-eval semanal persistente"
+      - "Pattern extractor leve: pos-story capture de decisions/patterns para PRP candidates"
+      - "Veto condition: recovery NAO sobrescreve trabalho ja validado por QA"
+    out:
+      - "ADE completo (7 epics) — absorvemos so Epic 4/5 parcial"
+      - "Memory Layer full (Epic 7) — PRP + rag-lite ja cobrem 70%"
+      - "Worktree Manager (Epic 1) — ja temos, igual ou melhor"
+      - "Agent Teams (feature experimental Claude Code)"
+      - "Multi-IDE support (decisao: Claude Code exclusivo)"
+      - "Budget caps programaticos (Agent SDK feature)"
+    estimated_stories: "5"
+    estimated_waves: 2
+
+  # ── WAVE PARTITIONING ──
+  waves:
+    - id: 1
+      name: "Recovery System + Scheduling Real"
+      goal: "Stuck-detector + rollback + retry no SDC + /schedule deployed"
+      stories_estimate: 3
+      deps: []
+      blocking: false
+      notes: |
+        Recovery como 1 step adicional no SDC Phase 3 (nao workflow novo):
+        - stuck-detector: verifica se task progride (timeout ou output repetido)
+        - rollback: git stash/reset ao estado pre-tentativa
+        - retry: max 3 tentativas com approach rotation
+        - escalate: apos 3 falhas → humano notificado
+        Scheduling: /schedule create com auto-eval semanal (cloud, persistente)
+
+    - id: 2
+      name: "Pattern Capture + Harness Integration"
+      goal: "Auto-capture de patterns pos-story + integracao com PRP"
+      stories_estimate: 2
+      deps: ["Wave 1"]
+      blocking: false
+      notes: |
+        Apos story Done:
+        - Script analisa diff + decisions no story log
+        - Identifica patterns candidatos (decisoes repetidas, workarounds)
+        - Sugere PRP entry (nao adiciona automaticamente — humano aprova)
+        - Feed para rag-lite (novo dir: .claude/pattern-candidates/)
+
+  # ── RISCOS ──
+  risks:
+    - risk: "Recovery mascara bugs (agent 'resolve' problema errado 3x)"
+      probability: "Media"
+      impact: "Alto"
+      mitigation: "Log OBRIGATORIO de cada tentativa no Story Log. QA gate verifica se recovery nao criou regressao."
+    - risk: "Stuck-detector falso positivo (agent pensando != stuck)"
+      probability: "Alta"
+      impact: "Medio"
+      mitigation: "Threshold conservador: 5min sem output = stuck. Timer reset a cada tool use."
+    - risk: "Recovery sobrescreve trabalho ja validado por QA"
+      probability: "Baixa"
+      impact: "Alto"
+      mitigation: "VETO ABSOLUTO: recovery so atua em work-in-progress, nunca em stories Done/InReview."
+    - risk: "/schedule tem custo por execucao desconhecido"
+      probability: "Media"
+      impact: "Baixo"
+      mitigation: "Modelo Haiku + frequencia semanal. Monitorar primeiro mes."
+    - risk: "Pattern extractor gera ruido (patterns falsos)"
+      probability: "Alta"
+      impact: "Baixo"
+      mitigation: "Sugere apenas — humano aprova antes de entrar no PRP. Dir separado (candidates)."
+
+  # ── DEPENDENCIAS ──
+  dependencies:
+    technical:
+      - "FB-AIOS-005 completo (hooks, scheduling docs, rag-lite TF-IDF)"
+      - "SDC Phase 3 existente (dev-develop-story workflow)"
+      - "QA Loop existente (max 5 iteracoes)"
+      - "PRP index funcional (11 entries validated)"
+      - "/schedule disponivel (Routines cloud-based, GA)"
+    external:
+      - "VALIDADO: AIOX ADE Epic 5 documenta recovery-tracker + stuck-detector + rollback-manager"
+      - "VALIDADO: /schedule funciona (cloud, min 1h, git access)"
+      - "PENDENTE: Verificar se approach rotation e viavel sem multiple model access"
+
+  # ── VETO CONDITIONS (Committee) ──
+  veto_conditions:
+    - trigger: "Recovery sem log no Story Log"
+      action: "BLOCK — toda tentativa de recovery DEVE ser logada com formato padrao"
+      source: "Kai"
+    - trigger: "Recovery sobrescreve trabalho validado por QA"
+      action: "BLOCK ABSOLUTO — recovery so atua em InProgress, nunca em Done/InReview"
+      source: "PV"
+    - trigger: "Recovery sem max tentativas definido"
+      action: "BLOCK — max 3 tentativas. Apos isso: escalar para humano. Sem excecao."
+      source: "PV"
+    - trigger: "Stuck-detector sem threshold documentado"
+      action: "BLOCK — definir threshold (5min default) ANTES de implementar"
+      source: "Scout"
+    - trigger: "/schedule criado sem kill switch documentado"
+      action: "BLOCK — como pausar/deletar routine ANTES de criar"
+      source: "PV"
+    - trigger: "Pattern extractor adicionando entries no PRP sem aprovacao humana"
+      action: "BLOCK — pattern-candidates dir separado. Humano aprova migração para PRP."
+      source: "Morgan"
+
+  # ── ESTIMATIVAS ──
+  estimates:
+    stories: 5
+    points: "~13 (5+3+5+3+2)"
+    hours: "~5h YOLO"
+    format: "Kanban-Lite (2 waves)"
+    target_maturity: "N4.35 (de N4.12)"
+
+  # ── CHANGE SUMMARY (DE → PARA) ──
+  change_summary:
+    - area: "SDC Phase 3 (@dev implementa)"
+      before: "Agent falha mid-task → humano intervem manualmente. Sem deteccao de stuck. Sem rollback automatico."
+      after: "Agent falha → stuck-detector (5min timeout) → rollback (git stash) → retry approach diferente (max 3) → escalate para humano so apos 3 falhas."
+      risk: "medium"
+      notes: "PV veto: recovery NAO atua em stories Done/InReview. So InProgress."
+
+    - area: "Story Log (formato)"
+      before: "Log de bugs/fixes apenas: bug: [SEVERITY] [CATEGORY] / fix: [SEVERITY] [CATEGORY]"
+      after: "Adiciona formato recovery: recovery: [attempt N: reason, action, result]. QA verifica."
+      risk: "low"
+      notes: "Kai exige log para retrospectiva capturar real effort."
+
+    - area: "Auto-eval scheduling"
+      before: "CronCreate session-only (morre ao fechar). Documentado mas NAO deployed. Auto-eval roda manual."
+      after: "/schedule deployed (cloud, persistente, sobrevive restart). Auto-eval roda toda segunda 9h sem intervencao."
+      risk: "low"
+      notes: "Kill switch: /schedule list + delete. Custo: ~$0.01/semana."
+
+    - area: "PRP entries (pattern discovery)"
+      before: "Humano adiciona entries manualmente. 11 entries em 5 evolve cycles (~2 por ciclo). Knowledge se perde."
+      after: "Script pos-story analisa diff + decisions, sugere candidates em .claude/pattern-candidates/. Humano aprova migracao para PRP."
+      risk: "low"
+      notes: "Morgan veto: NUNCA auto-adicionar ao PRP. Sempre humano aprova."
+
+    - area: "Velocity da squad"
+      before: "~20% stories travam em algum ponto necessitando intervencao humana."
+      after: "Recovery resolve ~50% dos travamentos (os causados por approach errado). Estimativa: velocity +15-20%."
+      risk: "medium"
+      notes: "Scout alerta: recovery pode mascarar bugs. Mitigacao: QA gate verifica regressao."
+
+  # ── WORKFLOW IMPACT ANALYSIS ──
+  workflow_impact:
+    - workflow: "/framing (Framing Gate v3)"
+      impact: "none"
+      changes: "Nenhum. Recovery nao se aplica a framing (decisional, nao execucional)."
+    - workflow: "/sprint-exec"
+      impact: "medium"
+      changes: |
+        SDC Phase 3 ganha step de recovery ANTES de escalar para humano:
+        @dev implementa → stuck? → rollback → retry (max 3) → escalate.
+        QA gate verifica se recovery nao criou regressao.
+        Story Log ganha formato recovery: [attempt N: reason, action, result].
+    - workflow: "/sprint-close"
+      impact: "low"
+      changes: "Retro pode capturar recovery stats (tentativas, success rate). Nenhuma mudanca estrutural."
+    - workflow: "/kanban-exec"
+      impact: "medium"
+      changes: "Mesmo que sprint-exec — wave execution com recovery step."
+    - workflow: "/kanban-close"
+      impact: "low"
+      changes: "Mesmo que sprint-close — retro captura stats."
+    - workflow: "/evolve-briefing"
+      impact: "none"
+      changes: "Nenhum."
+    - workflow: "/evolve-exec"
+      impact: "medium"
+      changes: "Mesmo que sprint-exec — stories com recovery step no SDC Phase 3."
+    - workflow: "/evolve-close"
+      impact: "low"
+      changes: "Review pode mostrar recovery stats. Nenhuma mudanca estrutural."
+
+  # ── GATE ──
+  gate:
+    checklist:
+      - field: "Problema claro e evidenciado"
+        status: "OK"
+        notes: "T10/T11 sub-N4.5, 20% stories travando, zero recovery, scheduling fake"
+      - field: "Valor de negocio articulado"
+        status: "OK"
+        notes: "Velocity +15-20%, scheduling real, pattern capture automatico"
+      - field: "Escopo IN/OUT definido"
+        status: "OK"
+        notes: "5 stories IN (recovery+scheduling+patterns). ADE full, Agent Teams, Multi-IDE OUT"
+      - field: "Wave partitioning feito"
+        status: "OK"
+        notes: "2 waves: recovery+scheduling, pattern capture"
+      - field: "Riscos documentados"
+        status: "OK"
+        notes: "5 riscos + 6 veto conditions. RISCO PRINCIPAL: recovery mascarando bugs"
+      - field: "Dependencias mapeadas"
+        status: "OK"
+        notes: "FB-AIOS-005 (DONE). AIOX ADE pesquisado. /schedule confirmado."
+    score: "6/6"
+    verdict: "GO"
+    notes: |
+      Brief com input dos 4 avaliadores (Scout+PV+Kai+Morgan).
+      Consenso: Recovery como step no SDC, nao workflow novo.
+      Medium impact em sprint-exec/kanban-exec/evolve-exec (mesmo mecanismo).
+      AIOX Epic 5 como referencia (ADAPT, nao REUSE — contexto diferente).

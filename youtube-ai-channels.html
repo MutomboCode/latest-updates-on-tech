@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube — Melhores Canais de IA, ML & Otimização</title>
+<style>
+  :root {
+    --yt-red: #FF0000;
+    --yt-dark: #0F0F0F;
+    --yt-dark2: #1A1A1A;
+    --yt-dark3: #212121;
+    --yt-border: #2D2D2D;
+    --yt-text: #F1F1F1;
+    --yt-muted: #AAAAAA;
+    --yt-faint: #717171;
+    --cat-agents: #FF6B35;
+    --cat-ml: #4A9EFF;
+    --cat-mlops: #2DD4A7;
+    --cat-opt: #B47FFF;
+    --radius: 10px;
+    --radius-sm: 7px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.4);
+    --shadow-hover: 0 6px 24px rgba(0,0,0,0.6);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    background: var(--yt-dark);
+    color: var(--yt-text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--yt-dark2);
+    border-bottom: 1px solid var(--yt-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.6);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-brand { display: flex; align-items: center; gap: 14px; }
+  .yt-logo {
+    background: var(--yt-red);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 900;
+    font-size: 13px;
+    color: #fff;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .header-titles h1 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--yt-text);
+    letter-spacing: -0.2px;
+  }
+  .header-titles p { font-size: 11.5px; color: var(--yt-muted); margin-top: 2px; }
+  .header-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .live-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,0,0,0.12);
+    border: 1px solid rgba(255,0,0,0.3);
+    color: #FF5555;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+  .live-dot {
+    width: 7px; height: 7px;
+    background: var(--yt-red);
+    border-radius: 50%;
+    animation: blink 1.4s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .timestamp-badge {
+    font-size: 11px;
+    color: var(--yt-muted);
+    background: var(--yt-dark3);
+    border: 1px solid var(--yt-border);
+    padding: 5px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--yt-dark3);
+    border-bottom: 1px solid var(--yt-border);
+  }
+  .stats-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .stat { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--yt-muted); }
+  .stat strong { color: var(--yt-red); font-weight: 700; }
+  .stat-sep { width: 1px; background: var(--yt-border); height: 14px; }
+
+  /* ── CATEGORY NAV ── */
+  .cat-nav {
+    max-width: 1400px;
+    margin: 24px auto 0;
+    padding: 0 28px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cat-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1px solid;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .cat-btn.agents  { color: var(--cat-agents);  border-color: rgba(255,107,53,0.35);  background: rgba(255,107,53,0.08);  }
+  .cat-btn.ml      { color: var(--cat-ml);       border-color: rgba(74,158,255,0.35);  background: rgba(74,158,255,0.08);  }
+  .cat-btn.mlops   { color: var(--cat-mlops);    border-color: rgba(45,212,167,0.35);  background: rgba(45,212,167,0.08);  }
+  .cat-btn.opt     { color: var(--cat-opt);      border-color: rgba(180,127,255,0.35); background: rgba(180,127,255,0.08); }
+  .cat-btn:hover { filter: brightness(1.2); transform: translateY(-1px); }
+  .cat-count {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* ── MAIN ── */
+  .main { max-width: 1400px; margin: 0 auto; padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 36px; }
+
+  /* ── SECTION ── */
+  .section {}
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--yt-border);
+  }
+  .section-color-bar { width: 4px; height: 28px; border-radius: 3px; flex-shrink: 0; }
+  .section-header h2 { font-size: 15px; font-weight: 700; color: var(--yt-text); }
+  .section-subtitle { font-size: 11.5px; color: var(--yt-muted); margin-top: 2px; }
+  .section-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* ── CHANNEL GRID ── */
+  .channel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+  }
+
+  /* ── CHANNEL CARD ── */
+  .ch-card {
+    background: var(--yt-dark2);
+    border: 1px solid var(--yt-border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .ch-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .ch-card:hover { border-color: #444; box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .ch-card:hover::before { opacity: 1; }
+
+  .ch-card.agents::before  { background: var(--cat-agents); }
+  .ch-card.ml::before      { background: var(--cat-ml); }
+  .ch-card.mlops::before   { background: var(--cat-mlops); }
+  .ch-card.opt::before     { background: var(--cat-opt); }
+
+  /* Card top row */
+  .ch-top { display: flex; align-items: flex-start; gap: 12px; }
+  .ch-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    letter-spacing: -0.5px;
+  }
+  .ch-info { flex: 1; min-width: 0; }
+  .ch-name {
+    font-size: 13.5px; font-weight: 700;
+    color: var(--yt-text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-decoration: none;
+  }
+  .ch-name:hover { text-decoration: underline; }
+  .ch-handle { font-size: 11px; color: var(--yt-faint); margin-top: 1px; }
+  .ch-subs {
+    margin-top: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--yt-muted);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--yt-border);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .ch-subs strong { color: var(--yt-text); font-weight: 700; }
+
+  /* Status badges */
+  .badge-hoje {
+    background: rgba(255,0,0,0.15);
+    color: #FF5555;
+    border: 1px solid rgba(255,0,0,0.3);
+    font-size: 9.5px; font-weight: 800;
+    padding: 2px 6px; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+    flex-shrink: 0;
+  }
+  .badge-recent {
+    background: rgba(45,212,167,0.12);
+    color: var(--cat-mlops);
+    border: 1px solid rgba(45,212,167,0.25);
+    font-size: 9.5px; font-weight: 800;
+    padding: 2px 6px; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+    flex-shrink: 0;
+  }
+  .badge-inactive {
+    background: rgba(255,255,255,0.05);
+    color: var(--yt-faint);
+    border: 1px solid var(--yt-border);
+    font-size: 9.5px; font-weight: 700;
+    padding: 2px 6px; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+    flex-shrink: 0;
+  }
+  .badge-discontinued {
+    background: rgba(239,68,68,0.08);
+    color: #EF4444;
+    border: 1px solid rgba(239,68,68,0.2);
+    font-size: 9.5px; font-weight: 700;
+    padding: 2px 6px; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+    flex-shrink: 0;
+  }
+
+  /* Latest video block */
+  .ch-video {
+    background: var(--yt-dark3);
+    border: 1px solid var(--yt-border);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .ch-video-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--yt-faint);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ch-video-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--yt-text);
+    line-height: 1.4;
+    text-decoration: none;
+    display: block;
+  }
+  .ch-video-title:hover { color: #3EA6FF; }
+  .ch-video-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ch-upload-time {
+    font-size: 11px;
+    color: var(--yt-faint);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ch-topic-tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.07);
+    color: var(--yt-muted);
+    border: 1px solid var(--yt-border);
+  }
+
+  /* Category color overrides */
+  .agents .ch-avatar  { background: linear-gradient(135deg, #FF6B35, #FF3B00); }
+  .ml .ch-avatar      { background: linear-gradient(135deg, #4A9EFF, #1565C0); }
+  .mlops .ch-avatar   { background: linear-gradient(135deg, #2DD4A7, #0D9488); }
+  .opt .ch-avatar     { background: linear-gradient(135deg, #B47FFF, #7C3AED); }
+
+  .agents .ch-video-label  { color: rgba(255,107,53,0.6); }
+  .ml .ch-video-label      { color: rgba(74,158,255,0.6); }
+  .mlops .ch-video-label   { color: rgba(45,212,167,0.6); }
+  .opt .ch-video-label     { color: rgba(180,127,255,0.6); }
+
+  /* ── FOOTER ── */
+  .footer {
+    max-width: 1400px;
+    margin: 0 auto 32px;
+    padding: 0 28px;
+  }
+  .footer-inner {
+    background: var(--yt-dark2);
+    border: 1px solid var(--yt-border);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-text { font-size: 11.5px; color: var(--yt-faint); }
+  .footer-text strong { color: var(--yt-muted); }
+  .footer-links { display: flex; gap: 14px; }
+  .footer-links a {
+    font-size: 11.5px;
+    color: var(--yt-red);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.15s;
+  }
+  .footer-links a:hover { opacity: 1; }
+
+  @media (max-width: 700px) {
+    .header-inner, .stats-inner, .cat-nav, .main { padding: 12px 14px; }
+    .channel-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="yt-logo">▶ YouTube</div>
+      <div class="header-titles">
+        <h1>Melhores Canais — IA, ML &amp; Otimização</h1>
+        <p>22 canais · AI Agents · Machine Learning · MLOps · Otimização Linear &amp; Não-Linear</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="live-pill"><div class="live-dot"></div>Dados ao vivo</div>
+      <div class="timestamp-badge" id="ts">📅 19 jun 2026</div>
+    </div>
+  </div>
+</header>
+
+<!-- ── STATS BAR ── -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><span>🎙 Canais mapeados:</span><strong>22</strong></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><span>🔴 Postaram hoje:</span><strong>8</strong></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><span>📅 Ativos (últimos 30d):</span><strong>17</strong></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><span>😴 Inativos / descontinuados:</span><strong>3</strong></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><span>📊 Fonte:</span><strong>YouTube RSS feeds · 19 jun 2026</strong></div>
+  </div>
+</div>
+
+<!-- ── CATEGORY NAV ── -->
+<nav class="cat-nav">
+  <a href="#agents"  class="cat-btn agents"> 🤖 AI Agents &amp; LLMs <span class="cat-count">6</span></a>
+  <a href="#ml"      class="cat-btn ml">     🧠 Machine Learning &amp; DL <span class="cat-count">7</span></a>
+  <a href="#mlops"   class="cat-btn mlops">  ⚙️ MLOps &amp; Optimization <span class="cat-count">5</span></a>
+  <a href="#opt"     class="cat-btn opt">    📐 Otimização Linear &amp; Não-Linear <span class="cat-count">6</span></a>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- ─── SECTION 1: AI AGENTS & LLMs ─── -->
+  <section id="agents">
+    <div class="section-header">
+      <div class="section-color-bar" style="background:var(--cat-agents)"></div>
+      <div>
+        <h2>🤖 AI Agents &amp; LLMs</h2>
+        <div class="section-subtitle">Agentes autônomos, frameworks (LangChain, CrewAI, n8n), tooling e notícias de modelos</div>
+      </div>
+      <span class="section-badge" style="background:rgba(255,107,53,0.12);color:var(--cat-agents);border:1px solid rgba(255,107,53,0.25)">6 canais</span>
+    </div>
+    <div class="channel-grid">
+
+      <!-- Matt Wolfe -->
+      <div class="ch-card agents">
+        <div class="ch-top">
+          <div class="ch-avatar">MW</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@mreflow" target="_blank" class="ch-name">Matt Wolfe</a>
+            <div class="ch-handle">@mreflow</div>
+            <div class="ch-subs">👥 <strong>~700K+</strong> inscritos</div>
+          </div>
+          <span class="badge-hoje">HOJE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label">
+            <span>▶ Último vídeo</span>
+          </div>
+          <a href="https://www.youtube.com/watch?v=Db260rUuKJg" target="_blank" class="ch-video-title">
+            AI News: Fable Banned, New Open-Source Leader, Midjourney Shocker
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 19 jun 2026 · 15:00 UTC</div>
+            <span class="ch-topic-tag">AI news roundup</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matthew Berman -->
+      <div class="ch-card agents">
+        <div class="ch-top">
+          <div class="ch-avatar">MB</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@matthew_berman" target="_blank" class="ch-name">Matthew Berman</a>
+            <div class="ch-handle">@matthew_berman</div>
+            <div class="ch-subs">👥 <strong>~400K+</strong> inscritos</div>
+          </div>
+          <span class="badge-hoje">HOJE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=F4a8aMLb678" target="_blank" class="ch-video-title">
+            You NEED to try these 7 loops
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 19 jun 2026 · 17:43 UTC</div>
+            <span class="ch-topic-tag">AI agents / workflows</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- David Ondrej -->
+      <div class="ch-card agents">
+        <div class="ch-top">
+          <div class="ch-avatar">DO</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@DavidOndrej" target="_blank" class="ch-name">David Ondrej</a>
+            <div class="ch-handle">@DavidOndrej</div>
+            <div class="ch-subs">👥 <strong>~190K+</strong> inscritos</div>
+          </div>
+          <span class="badge-hoje">HOJE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=WRRvnFP3t2Q" target="_blank" class="ch-video-title">
+            Why ChatGPT isn't good at building automations
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 19 jun 2026 · 15:17 UTC</div>
+            <span class="ch-topic-tag">AI automation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cole Medin -->
+      <div class="ch-card agents">
+        <div class="ch-top">
+          <div class="ch-avatar">CM</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@ColeMedin" target="_blank" class="ch-name">Cole Medin</a>
+            <div class="ch-handle">@ColeMedin</div>
+            <div class="ch-subs">👥 <strong>~204K</strong> inscritos</div>
+          </div>
+          <span class="badge-hoje">HOJE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=JETG-4MmihY" target="_blank" class="ch-video-title">
+            My AI Memory Now Follows Me Across Every Tool!
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 19 jun 2026 · 14:00 UTC</div>
+            <span class="ch-topic-tag">AI agent memory</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LangChain -->
+      <div class="ch-card agents">
+        <div class="ch-top">
+          <div class="ch-avatar">LC</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@LangChain" target="_blank" class="ch-name">LangChain (oficial)</a>
+            <div class="ch-handle">@LangChain</div>
+            <div class="ch-subs">👥 <strong>~80K+</strong> inscritos</div>
+          </div>
+          <span class="badge-recent">RECENTE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=uCKhOmth2ms" target="_blank" class="ch-video-title">
+            The best AI agents are simpler than you think
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 18 jun 2026 · 14:00 UTC</div>
+            <span class="ch-topic-tag">AI agent design</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mervin Praison -->
+      <div class="ch-card agents">
+        <div class="ch-top">
+          <div class="ch-avatar">MP</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@MervinPraison" target="_blank" class="ch-name">Mervin Praison</a>
+            <div class="ch-handle">@MervinPraison</div>
+            <div class="ch-subs">👥 <strong>~60K+</strong> inscritos</div>
+          </div>
+          <span class="badge-recent">RECENTE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=ch3E8AaJ0jM" target="_blank" class="ch-video-title">
+            15 AI Updates You Missed This Week (Nemotron, Gemma 4, MAI &amp; More)
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 09 jun 2026 · 07:58 UTC</div>
+            <span class="ch-topic-tag">AI news roundup</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SECTION 2: MACHINE LEARNING & DEEP LEARNING ─── -->
+  <section id="ml">
+    <div class="section-header">
+      <div class="section-color-bar" style="background:var(--cat-ml)"></div>
+      <div>
+        <h2>🧠 Machine Learning &amp; Deep Learning</h2>
+        <div class="section-subtitle">Fundamentos, papers, tutoriais técnicos, redes neurais, transformers e LLMs</div>
+      </div>
+      <span class="section-badge" style="background:rgba(74,158,255,0.1);color:var(--cat-ml);border:1px solid rgba(74,158,255,0.25)">7 canais</span>
+    </div>
+    <div class="channel-grid">
+
+      <!-- 3Blue1Brown -->
+      <div class="ch-card ml">
+        <div class="ch-top">
+          <div class="ch-avatar">3B</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@3blue1brown" target="_blank" class="ch-name">3Blue1Brown</a>
+            <div class="ch-handle">@3blue1brown</div>
+            <div class="ch-subs">👥 <strong>~8.1M</strong> inscritos</div>
+          </div>
+          <span class="badge-recent">RECENTE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=wGffBCfrAsE" target="_blank" class="ch-video-title">
+            100 random chords, how many intersections?
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 16 jun 2026 · 18:04 UTC</div>
+            <span class="ch-topic-tag">Mathematics</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Minute Papers -->
+      <div class="ch-card ml">
+        <div class="ch-top">
+          <div class="ch-avatar">2M</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@TwoMinutePapers" target="_blank" class="ch-name">Two Minute Papers</a>
+            <div class="ch-handle">@TwoMinutePapers</div>
+            <div class="ch-subs">👥 <strong>~1.7M</strong> inscritos</div>
+          </div>
+          <span class="badge-hoje">HOJE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=dUmT0OIGoqE" target="_blank" class="ch-video-title">
+            Scientists Found A Better Language For AI Agents
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 19 jun 2026 · 14:06 UTC</div>
+            <span class="ch-topic-tag">AI research</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sentdex -->
+      <div class="ch-card ml">
+        <div class="ch-top">
+          <div class="ch-avatar">SX</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@sentdex" target="_blank" class="ch-name">Sentdex</a>
+            <div class="ch-handle">@sentdex</div>
+            <div class="ch-subs">👥 <strong>~1.4M</strong> inscritos</div>
+          </div>
+          <span class="badge-hoje">HOJE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=DA2E8szXjoA" target="_blank" class="ch-video-title">
+            There has been a situation in AI
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 19 jun 2026 · 16:42 UTC</div>
+            <span class="ch-topic-tag">AI commentary</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Krish Naik -->
+      <div class="ch-card ml">
+        <div class="ch-top">
+          <div class="ch-avatar">KN</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@krishnaik06" target="_blank" class="ch-name">Krish Naik</a>
+            <div class="ch-handle">@krishnaik06</div>
+            <div class="ch-subs">👥 <strong>~1.3M</strong> inscritos</div>
+          </div>
+          <span class="badge-recent">RECENTE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=rQE3w8Qjx98" target="_blank" class="ch-video-title">
+            The Complete AI Security Course In 8 Hours — AI Guardrails, LLM Evals &amp; Memory And AgentOps
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 18 jun 2026 · 06:39 UTC</div>
+            <span class="ch-topic-tag">AI security / LLMOps</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- StatQuest -->
+      <div class="ch-card ml">
+        <div class="ch-top">
+          <div class="ch-avatar">SQ</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@statquest" target="_blank" class="ch-name">StatQuest (Josh Starmer)</a>
+            <div class="ch-handle">@statquest</div>
+            <div class="ch-subs">👥 <strong>~1.3M</strong> inscritos</div>
+          </div>
+          <span class="badge-recent">RECENTE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=mIlw5j3WyVk" target="_blank" class="ch-video-title">
+            StatQuest: Random Forests Part 2: Missing data and clustering
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 08 jun 2026 · 15:02 UTC</div>
+            <span class="ch-topic-tag">ML fundamentals</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yannic Kilcher -->
+      <div class="ch-card ml">
+        <div class="ch-top">
+          <div class="ch-avatar">YK</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@YannicKilcher" target="_blank" class="ch-name">Yannic Kilcher</a>
+            <div class="ch-handle">@YannicKilcher</div>
+            <div class="ch-subs">👥 <strong>~290K+</strong> inscritos</div>
+          </div>
+          <span class="badge-inactive">INATIVO</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=xHi8PUIVyoo" target="_blank" class="ch-video-title">
+            I BUILT A FULLY AUTOMATIC MANSPLAINER
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 06 mar 2026 · 22:07 UTC</div>
+            <span class="ch-topic-tag">AI projects</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Andrej Karpathy -->
+      <div class="ch-card ml">
+        <div class="ch-top">
+          <div class="ch-avatar">AK</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@AndrejKarpathy" target="_blank" class="ch-name">Andrej Karpathy</a>
+            <div class="ch-handle">@AndrejKarpathy</div>
+            <div class="ch-subs">👥 <strong>~700K+</strong> inscritos</div>
+          </div>
+          <span class="badge-inactive">DORMANT</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=EWvNQjAaOHw" target="_blank" class="ch-video-title">
+            How I use LLMs
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 27 fev 2025 · 22:29 UTC</div>
+            <span class="ch-topic-tag">LLMs</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SECTION 3: MLOPS & OPTIMIZATION ─── -->
+  <section id="mlops">
+    <div class="section-header">
+      <div class="section-color-bar" style="background:var(--cat-mlops)"></div>
+      <div>
+        <h2>⚙️ MLOps &amp; Optimization</h2>
+        <div class="section-subtitle">Deployment, experiment tracking, fine-tuning, avaliação de modelos e infraestrutura de ML</div>
+      </div>
+      <span class="section-badge" style="background:rgba(45,212,167,0.1);color:var(--cat-mlops);border:1px solid rgba(45,212,167,0.25)">5 canais</span>
+    </div>
+    <div class="channel-grid">
+
+      <!-- DeepLearning.AI -->
+      <div class="ch-card mlops">
+        <div class="ch-top">
+          <div class="ch-avatar">DL</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@Deeplearningai" target="_blank" class="ch-name">DeepLearning.AI</a>
+            <div class="ch-handle">@Deeplearningai</div>
+            <div class="ch-subs">👥 <strong>~3.5M</strong> inscritos</div>
+          </div>
+          <span class="badge-recent">RECENTE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=z4gueKVs6Bo" target="_blank" class="ch-video-title">
+            Voice for AI Agents and Applications
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 17 jun 2026 · 15:00 UTC</div>
+            <span class="ch-topic-tag">Voice AI / agents</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IBM Technology -->
+      <div class="ch-card mlops">
+        <div class="ch-top">
+          <div class="ch-avatar">IBM</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@IBMTechnology" target="_blank" class="ch-name">IBM Technology</a>
+            <div class="ch-handle">@IBMTechnology</div>
+            <div class="ch-subs">👥 <strong>~1.0M+</strong> inscritos</div>
+          </div>
+          <span class="badge-hoje">HOJE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=SvBheXuKY8s" target="_blank" class="ch-video-title">
+            Microsoft's new AI models &amp; bots dominate the internet
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 19 jun 2026 · 10:00 UTC</div>
+            <span class="ch-topic-tag">AI / enterprise tech</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Abhishek Thakur -->
+      <div class="ch-card mlops">
+        <div class="ch-top">
+          <div class="ch-avatar">AT</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@abhishekkrthakur" target="_blank" class="ch-name">Abhishek Thakur</a>
+            <div class="ch-handle">@abhishekkrthakur</div>
+            <div class="ch-subs">👥 <strong>~100K+</strong> inscritos</div>
+          </div>
+          <span class="badge-inactive">INATIVO</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=XxIuJMNiqAE" target="_blank" class="ch-video-title">
+            Build your own RAG without code
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 19 jan 2026 · 13:51 UTC</div>
+            <span class="ch-topic-tag">RAG / applied ML</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AssemblyAI -->
+      <div class="ch-card mlops">
+        <div class="ch-top">
+          <div class="ch-avatar">AA</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@AssemblyAI" target="_blank" class="ch-name">AssemblyAI</a>
+            <div class="ch-handle">@AssemblyAI</div>
+            <div class="ch-subs">👥 <strong>~180K</strong> inscritos</div>
+          </div>
+          <span class="badge-recent">RECENTE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=QtDBjO4B_ug" target="_blank" class="ch-video-title">
+            Build a Voice Agent in an Hour with Claude Code | AssemblyAI Workshop
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 10 jun 2026 · 22:09 UTC</div>
+            <span class="ch-topic-tag">Voice agents / speech AI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weights & Biases -->
+      <div class="ch-card mlops">
+        <div class="ch-top">
+          <div class="ch-avatar">W&amp;B</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@WeightsBiases" target="_blank" class="ch-name">Weights &amp; Biases</a>
+            <div class="ch-handle">@WeightsBiases</div>
+            <div class="ch-subs">👥 <strong>~50K+</strong> inscritos</div>
+          </div>
+          <span class="badge-hoje">HOJE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=jm8b8WWtAMA" target="_blank" class="ch-video-title">
+            Every AI output is a hallucination
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 19 jun 2026 · 16:00 UTC</div>
+            <span class="ch-topic-tag">MLOps / LLM evaluation</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SECTION 4: LINEAR & NON-LINEAR OPTIMIZATION ─── -->
+  <section id="opt">
+    <div class="section-header">
+      <div class="section-color-bar" style="background:var(--cat-opt)"></div>
+      <div>
+        <h2>📐 Otimização Linear &amp; Não-Linear</h2>
+        <div class="section-subtitle">LP, convex opt, simplex, KKT, dualidade, MILP, metaheurísticas e operations research</div>
+      </div>
+      <span class="section-badge" style="background:rgba(180,127,255,0.1);color:var(--cat-opt);border:1px solid rgba(180,127,255,0.25)">6 canais</span>
+    </div>
+    <div class="channel-grid">
+
+      <!-- Stanford Boyd EE364A -->
+      <div class="ch-card opt">
+        <div class="ch-top">
+          <div class="ch-avatar">SB</div>
+          <div class="ch-info">
+            <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMJqxxviPa4AmDClvcbHi6h" target="_blank" class="ch-name">Stanford — Convex Opt (Boyd EE364A)</a>
+            <div class="ch-handle">Canal Stanford Online · playlist EE364A</div>
+            <div class="ch-subs">👥 <strong>~600K</strong> inscritos (canal)</div>
+          </div>
+          <span class="badge-recent">REFERÊNCIA</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Playlist completa (2023)</span></div>
+          <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMJqxxviPa4AmDClvcbHi6h" target="_blank" class="ch-video-title">
+            EE364A: Convex Optimization I — Boyd &amp; Vandenberghe (full course)
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">📚 Curso completo gratuito — padrão mundial</div>
+            <span class="ch-topic-tag">Convex opt / KKT / LP / QP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ahmad Bazzi -->
+      <div class="ch-card opt">
+        <div class="ch-top">
+          <div class="ch-avatar">AB</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/c/AhmadBazzi" target="_blank" class="ch-name">Ahmad Bazzi</a>
+            <div class="ch-handle">@AhmadBazzi</div>
+            <div class="ch-subs">👥 <strong>~270K</strong> inscritos</div>
+          </div>
+          <span class="badge-inactive">INATIVO</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=R8XUdsn7IW0" target="_blank" class="ch-video-title">
+            Soft &amp; Hard Margin Support Vector Machine (SVM) | ML with TensorFlow #13
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 25 abr 2026 · 10:53 UTC</div>
+            <span class="ch-topic-tag">ML / optimization</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Steve Brunton -->
+      <div class="ch-card opt">
+        <div class="ch-top">
+          <div class="ch-avatar">SB</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/c/Eigensteve" target="_blank" class="ch-name">Steve Brunton (eigensteve)</a>
+            <div class="ch-handle">@Eigensteve</div>
+            <div class="ch-subs">👥 <strong>~200K+</strong> inscritos</div>
+          </div>
+          <span class="badge-inactive">INATIVO</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=GiIxJ5tqGoE" target="_blank" class="ch-video-title">
+            Bayesian Linear Regression [Python Example]
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 27 abr 2026 · 13:00 UTC</div>
+            <span class="ch-topic-tag">Applied math / data science</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3Blue1Brown (shared) -->
+      <div class="ch-card opt">
+        <div class="ch-top">
+          <div class="ch-avatar">3B</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@3blue1brown" target="_blank" class="ch-name">3Blue1Brown</a>
+            <div class="ch-handle">@3blue1brown · também em ML &amp; DL</div>
+            <div class="ch-subs">👥 <strong>~8.1M</strong> inscritos</div>
+          </div>
+          <span class="badge-recent">RECENTE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=wGffBCfrAsE" target="_blank" class="ch-video-title">
+            100 random chords, how many intersections?
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 16 jun 2026 · 18:04 UTC</div>
+            <span class="ch-topic-tag">Mathematics / gradient descent</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gurobi -->
+      <div class="ch-card opt">
+        <div class="ch-top">
+          <div class="ch-avatar">GU</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/@GurobiVideos" target="_blank" class="ch-name">Gurobi Optimization</a>
+            <div class="ch-handle">@GurobiVideos</div>
+            <div class="ch-subs">👥 <strong>~20K</strong> inscritos</div>
+          </div>
+          <span class="badge-recent">RECENTE</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo</span></div>
+          <a href="https://www.youtube.com/watch?v=qz2-ZCZKtKk" target="_blank" class="ch-video-title">
+            How do you turn digital transformation into measurable business impact?
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 03 jun 2026 · 20:45 UTC</div>
+            <span class="ch-topic-tag">MILP / LP / solver</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Me Salva! (discontinued) -->
+      <div class="ch-card opt" style="opacity:0.65">
+        <div class="ch-top">
+          <div class="ch-avatar">MS</div>
+          <div class="ch-info">
+            <a href="https://youtube.com/c/MeSalva" target="_blank" class="ch-name">Me Salva! (PT-BR)</a>
+            <div class="ch-handle">@MeSalva</div>
+            <div class="ch-subs">👥 <strong>~1M+</strong> inscritos</div>
+          </div>
+          <span class="badge-discontinued">ENCERRADO</span>
+        </div>
+        <div class="ch-video">
+          <div class="ch-video-label"><span>▶ Último vídeo (encerramento)</span></div>
+          <a href="https://www.youtube.com/watch?v=cWSCZlVJX2Y" target="_blank" class="ch-video-title">
+            Um recado para os alunos do Me Salva!
+          </a>
+          <div class="ch-video-meta">
+            <div class="ch-upload-time">🕐 11 nov 2024 · Canal encerrado</div>
+            <span class="ch-topic-tag">Pesquisa Operacional / PL</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-text">
+      Gerado em <strong>19 junho 2026</strong> · Dados via YouTube RSS feeds · AIOX Framework ·
+      <strong>22 canais</strong> mapeados · 8 postaram hoje
+    </div>
+    <div class="footer-links">
+      <a href="https://youtube.com" target="_blank">YouTube ↗</a>
+      <a href="https://www.youtube.com/results?search_query=ai+agents+2026" target="_blank">Buscar AI Agents ↗</a>
+      <a href="https://www.youtube.com/results?search_query=convex+optimization" target="_blank">Buscar Convex Opt ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var d = new Date();
+  var m = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  var el = document.getElementById('ts');
+  if (el) el.textContent = '📅 ' + d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear();
+})();
+</script>
+
+</body>
+</html>
